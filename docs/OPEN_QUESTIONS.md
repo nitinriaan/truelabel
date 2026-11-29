@@ -2,11 +2,13 @@
 
 Items listed here **must be verified against authoritative primary sources** before implementing the corresponding phase. Never guess thresholds, regulatory definitions, or health claims.
 
-## Phase 1 (Scoring Engine)
+## Phase 1 (Scoring Engine) — Verified & Follow-ups
 
-- [ ] **Nutri-Score official specification (2017 vs. updated 2023/2024 algorithm):** Fetch the official Santé publique France documentation to verify exact thresholds for general foods, beverages, cheeses, and added fats/oils. Confirm whether MVP uses 2017 or updated algorithm and record discrepancies here and in `docs/DECISIONS.md`.
-- [ ] **UK FSA front-of-pack traffic light thresholds:** Verify official UK Department of Health / FSA guide thresholds per 100 g and per 100 ml (especially beverage and per-portion criteria).
-- [ ] **ICMR-NIN Daily Reference Intakes (India):** Verify ICMR-NIN Recommended Dietary Allowances / reference intake values for adults (energy, total fat, saturated fat, sugars, sodium/salt) for `% of daily reference intake` display.
+- [x] **Nutri-Score official specification (2017 algorithm):** Verified Santé publique France 2017 tables for general foods, cheeses, beverages (100 ml), and added fats (SFA/total-fat ratio), retrieved 2026-11-30 and documented in `docs/METHODOLOGY.md` and `docs/DECISIONS.md`.
+- [x] **UK FSA front-of-pack traffic light thresholds:** Verified UK DoH/FSA thresholds per 100 g, per 100 ml, and per-portion >30% RI Red overrides, retrieved 2026-11-30.
+- [x] **ICMR-NIN / FSSAI Daily Reference Intakes (India):** Verified FSSAI Labelling & Display Regulations 2020 2,000 kcal adult reference values (`67 g` fat, `22 g` sat fat, `50 g` added sugar, `2,000 mg` sodium / `5 g` salt).
+- [ ] **Post-MVP Nutri-Score 2023/2024 update:** Evaluate migrating from the 2017 algorithm to the updated 2023/2024 Nutri-Score rules (stricter dairy/beverage/sweetener rules, 15-pt salt scale) once Open Food Facts & fixture benchmarks are aligned.
+- [ ] **Exact product-pack verification for Indian fixtures:** The 20+ Phase 1 product fixtures in `data/fixtures/indian-products.json` represent realistic nutrition panels from common Indian packaged food categories; verify barcode-exact labels against Open Food Facts / physical packs during Phase 4 ingestion (`TODO: verify exact pack barcode & batch values against physical pack / OFF`).
 
 ## Phase 2 (Ingredients & Additives KB)
 

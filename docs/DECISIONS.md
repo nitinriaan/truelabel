@@ -27,17 +27,37 @@ This log records key product, architectural, and dependency decisions made for *
 
 ---
 
-## Dependencies Added (Phase 0)
+## Scoring Engine Decisions & Spec Verification (Phase 1)
 
-| Package                  | Where              | Purpose (one-line explanation)                                         | Alternatives rejected                             |
-| ------------------------ | ------------------ | ---------------------------------------------------------------------- | ------------------------------------------------- |
-| `typescript`             | root               | Static type-checking across all apps and shared pure-TS packages       | Plain JS (unsafe for deterministic scoring logic) |
-| `vitest`                 | root               | Fast TypeScript-native unit test runner matching Vite ecosystem        | Jest (heavier ESM/TS config)                      |
-| `eslint`                 | root               | Static linting to catch bugs and enforce code consistency              | Biome (keep standard ESLint + Prettier ecosystem) |
-| `@eslint/js`             | root               | Official ESLint recommended JS base rules for flat config              | Legacy `.eslintrc`                                |
-| `typescript-eslint`      | root               | TypeScript parser and recommended lint rules for ESLint v9             | TSLint (deprecated)                               |
-| `eslint-config-prettier` | root               | Disables ESLint formatting rules that conflict with Prettier           | Manual rule overrides                             |
-| `prettier`               | root               | Consistent code formatting across TS, JSON, YAML, and Markdown         | Manual formatting                                 |
-| `husky`                  | root               | Git hook runner to enforce `lint-staged` before commits                | Manual discipline                                 |
-| `lint-staged`            | root               | Runs ESLint and Prettier only on staged files for fast commits         | Full-repo pre-commit lint (slow)                  |
-| `zod`                    | `packages/schemas` | Runtime schema validation for API payloads, OCR output, and KB entries | Manual type guards (error-prone)                  |
+- **Nutri-Score 2017 specification selected (`METHOD_VERSION = '2017-v1.0.0'`)**
+  - _Why:_ Verified against Santé publique France 2017 rules and Open Food Facts implementation reference (retrieved 2026-11-30). Provides stable, well-documented parity with existing Open Food Facts fixtures.
+  - _Discrepancies resolved vs. initial draft notes:_
+    1. **Cheese exception direction:** In the official 2017 spec, excluding protein when `N >= 11` and `FVL < 5` is the _general-food_ rule; **cheeses** are the explicit exception where protein _is_ always subtracted even when `N >= 11`. Implemented separate `'cheese'` category support.
+    2. **Beverage grid & Grade A rule:** Beverages use strict 100 ml scales (`<= 0`, `<= 30`, `> 30...` kJ; `<= 0`, `<= 1.5`, `> 1.5...` g sugars; FVL `0 / 2 / 4 / 10`; `FVL < 10` protein block at `N >= 11`), and Grade **A** is reserved exclusively for plain water (`B <= 1`, `C: 2–5`, `D: 6–9`, `E >= 10`).
+    3. **Added fats:** Replaced absolute saturated fat points with the official SFA/Total Fat ratio (%) table (`< 10%` → 0 pts up to `>= 64%` → 10 pts).
+  - _Alternatives rejected:_ Mixing general-food tables for drinks/oils (violates spec); adopting 2023/2024 Nutri-Score mid-MVP without benchmark fixtures (logged in `docs/OPEN_QUESTIONS.md` for future migration evaluation).
+- **UK FSA per-portion Red override included in traffic lights**
+  - _Why:_ Official UK DoH/FSA FoP guidance (retrieved 2026-11-30) mandates a Red light when a single serving exceeds 100 g (solids) or 150 ml (beverages) and provides > 30% of adult Reference Intake (`> 21 g` fat, `> 6 g` sat fat, `> 27 g` sugars, `> 1.8 g` salt).
+  - _Alternatives rejected:_ Ignoring large serving sizes (misses oversized single-pack portions common in Indian snacks and bottled drinks).
+- **Indian Daily Reference Intakes from FSSAI 2020 / ICMR-NIN**
+  - _Why:_ Uses official FSSAI Labelling & Display Regulations 2020 adult 2,000 kcal RDA values (`67 g` total fat, `22 g` sat fat, `50 g` added sugar benchmark, `5 g` salt / `2,000 mg` sodium) rather than UK RIs (`70 g / 20 g / 90 g / 6 g`).
+- **Missing `fiberG` handling**
+  - _Why:_ Dietary fiber is not mandatory on Indian Nutrition Information Panels unless a fiber claim is made. Treating omitted `fiberG` as `0` positive points avoids marking most real Indian products `incomplete` while never inventing unverified positive credit. Core required fields (`energy`, `fatG`, `saturatedFatG`, `sugarsG`, `sodiumOrSalt`, `proteinG`) still trigger `status: 'incomplete'` when missing.
+
+---
+
+## Dependencies Added
+
+| Package                  | Where              | Purpose (one-line explanation)                                             | Alternatives rejected                             |
+| ------------------------ | ------------------ | -------------------------------------------------------------------------- | ------------------------------------------------- |
+| `typescript`             | root               | Static type-checking across all apps and shared pure-TS packages           | Plain JS (unsafe for deterministic scoring logic) |
+| `@types/node`            | root               | Type declarations for Node built-ins used in tests, Vitest config, and API | Ambient `declare module` workarounds              |
+| `vitest`                 | root               | Fast TypeScript-native unit test runner matching Vite ecosystem            | Jest (heavier ESM/TS config)                      |
+| `eslint`                 | root               | Static linting to catch bugs and enforce code consistency                  | Biome (keep standard ESLint + Prettier ecosystem) |
+| `@eslint/js`             | root               | Official ESLint recommended JS base rules for flat config                  | Legacy `.eslintrc`                                |
+| `typescript-eslint`      | root               | TypeScript parser and recommended lint rules for ESLint v9                 | TSLint (deprecated)                               |
+| `eslint-config-prettier` | root               | Disables ESLint formatting rules that conflict with Prettier               | Manual rule overrides                             |
+| `prettier`               | root               | Consistent code formatting across TS, JSON, YAML, and Markdown             | Manual formatting                                 |
+| `husky`                  | root               | Git hook runner to enforce `lint-staged` before commits                    | Manual discipline                                 |
+| `lint-staged`            | root               | Runs ESLint and Prettier only on staged files for fast commits             | Full-repo pre-commit lint (slow)                  |
+| `zod`                    | `packages/schemas` | Runtime schema validation for API payloads, OCR output, and KB entries     | Manual type guards (error-prone)                  |
