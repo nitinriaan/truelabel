@@ -1,6 +1,17 @@
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  resolve: {
+    alias: {
+      '@truelabel/schemas': fileURLToPath(
+        new URL('./packages/schemas/src/index.ts', import.meta.url),
+      ),
+      '@truelabel/scoring': fileURLToPath(
+        new URL('./packages/scoring/src/index.ts', import.meta.url),
+      ),
+    },
+  },
   test: {
     include: ['packages/*/src/**/*.test.ts', 'apps/*/src/**/*.test.ts'],
     passWithNoTests: false,
