@@ -1,0 +1,824 @@
+[
+  {
+    "id": "rolled-oats",
+    "sourceNote": "Representative Indian plain rolled oats panel (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000001",
+      "name": "100% Wholegrain Rolled Oats",
+      "category": "general",
+      "servingSizeG": 40,
+      "nutritionPer100g": {
+        "energyKcal": 374,
+        "fatG": 7.4,
+        "saturatedFatG": 1.3,
+        "sugarsG": 1.1,
+        "sodiumMg": 4,
+        "fiberG": 10.0,
+        "proteinG": 13.0
+      },
+      "fruitVegNutPct": 0,
+      "ingredientsText": "100% Wholegrain Rolled Oats"
+    },
+    "expected": {
+      "nutriPoints": -5,
+      "grade": "A",
+      "baseStars": 4.5,
+      "adjustedStars": 4.5,
+      "novaGroup": 1,
+      "trafficLights": {
+        "fat": "yellow",
+        "saturatedFat": "green",
+        "sugars": "green",
+        "salt": "green"
+      }
+    }
+  },
+  {
+    "id": "plain-curd",
+    "sourceNote": "Representative packaged toned-milk curd/dahi (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000002",
+      "name": "Packaged Toned Milk Dahi (Curd)",
+      "category": "general",
+      "servingSizeG": 100,
+      "nutritionPer100g": {
+        "energyKcal": 60,
+        "fatG": 3.0,
+        "saturatedFatG": 1.9,
+        "sugarsG": 4.5,
+        "sodiumMg": 50,
+        "fiberG": 0,
+        "proteinG": 3.5
+      },
+      "fruitVegNutPct": 0,
+      "ingredientsText": "Pasteurized Toned Milk, Active Lactic Culture"
+    },
+    "expected": {
+      "nutriPoints": -1,
+      "grade": "A",
+      "baseStars": 4.5,
+      "adjustedStars": 4.5,
+      "novaGroup": 1,
+      "trafficLights": {
+        "fat": "green",
+        "saturatedFat": "yellow",
+        "sugars": "green",
+        "salt": "green"
+      }
+    }
+  },
+  {
+    "id": "unsweetened-peanut-butter",
+    "sourceNote": "Representative 100% roasted peanut butter (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000003",
+      "name": "Unsweetened Natural Peanut Butter",
+      "category": "general",
+      "servingSizeG": 32,
+      "nutritionPer100g": {
+        "energyKcal": 630,
+        "fatG": 50.0,
+        "saturatedFatG": 7.0,
+        "sugarsG": 4.0,
+        "sodiumMg": 10,
+        "fiberG": 8.5,
+        "proteinG": 28.0
+      },
+      "fruitVegNutPct": 100,
+      "ingredientsText": "100% Roasted Peanuts"
+    },
+    "expected": {
+      "nutriPoints": -2,
+      "grade": "A",
+      "baseStars": 4.5,
+      "adjustedStars": 4.5,
+      "novaGroup": 1,
+      "trafficLights": {
+        "fat": "red",
+        "saturatedFat": "red",
+        "sugars": "green",
+        "salt": "green"
+      }
+    }
+  },
+  {
+    "id": "mineral-water",
+    "sourceNote": "Representative packaged drinking water (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000004",
+      "name": "Packaged Mineral Water",
+      "category": "beverage",
+      "isBeverage": true,
+      "isPlainWater": true,
+      "servingSizeG": 250,
+      "nutritionPer100g": {
+        "energyKcal": 0,
+        "fatG": 0,
+        "saturatedFatG": 0,
+        "sugarsG": 0,
+        "saltG": 0,
+        "proteinG": 0
+      },
+      "ingredientsText": "Purified Water, Minerals (Magnesium Sulphate, Potassium Bicarbonate)"
+    },
+    "expected": {
+      "nutriPoints": 0,
+      "grade": "A",
+      "baseStars": 5.0,
+      "adjustedStars": 5.0,
+      "novaGroup": 1,
+      "trafficLights": {
+        "fat": "green",
+        "saturatedFat": "green",
+        "sugars": "green",
+        "salt": "green"
+      }
+    }
+  },
+  {
+    "id": "glucose-biscuits",
+    "sourceNote": "Representative Indian glucose biscuit panel (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000005",
+      "name": "Classic Glucose Biscuits",
+      "category": "general",
+      "servingSizeG": 25,
+      "nutritionPer100g": {
+        "energyKcal": 451,
+        "fatG": 12.5,
+        "saturatedFatG": 5.8,
+        "sugarsG": 26.0,
+        "sodiumMg": 310,
+        "fiberG": 1.5,
+        "proteinG": 6.5
+      },
+      "fruitVegNutPct": 0,
+      "ingredientsText": "Refined Wheat Flour (Maida), Sugar, Edible Vegetable Oil (Palm), Invert Sugar Syrup, Raising Agents (500(ii), 503(ii)), Salt, Emulsifiers (322), Artificial Flavouring"
+    },
+    "expected": {
+      "nutriPoints": 17,
+      "grade": "D",
+      "baseStars": 1.5,
+      "adjustedStars": 1.0,
+      "novaGroup": 4,
+      "trafficLights": {
+        "fat": "yellow",
+        "saturatedFat": "red",
+        "sugars": "red",
+        "salt": "yellow"
+      }
+    }
+  },
+  {
+    "id": "cream-chocolate-biscuits",
+    "sourceNote": "Representative cream sandwich biscuits (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000006",
+      "name": "Chocolate Cream Sandwich Biscuits",
+      "category": "general",
+      "servingSizeG": 29,
+      "nutritionPer100g": {
+        "energyKcal": 482,
+        "fatG": 20.0,
+        "saturatedFatG": 9.8,
+        "sugarsG": 37.5,
+        "sodiumMg": 420,
+        "fiberG": 2.2,
+        "proteinG": 4.9
+      },
+      "fruitVegNutPct": 0,
+      "ingredientsText": "Refined Wheat Flour, Sugar, Edible Vegetable Oil (Palm), Cocoa Solids, Invert Sugar Syrup, Emulsifier (INS 322), Artificial Vanilla Flavour"
+    },
+    "expected": {
+      "nutriPoints": 25,
+      "grade": "E",
+      "baseStars": 1.0,
+      "adjustedStars": 1.0,
+      "novaGroup": 4,
+      "trafficLights": {
+        "fat": "red",
+        "saturatedFat": "red",
+        "sugars": "red",
+        "salt": "yellow"
+      }
+    }
+  },
+  {
+    "id": "digestive-biscuits",
+    "sourceNote": "Representative Indian wheat digestive biscuits (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000007",
+      "name": "Whole Wheat Digestive Biscuits",
+      "category": "general",
+      "servingSizeG": 30,
+      "nutritionPer100g": {
+        "energyKcal": 484,
+        "fatG": 20.5,
+        "saturatedFatG": 9.5,
+        "sugarsG": 18.5,
+        "sodiumMg": 480,
+        "fiberG": 4.9,
+        "proteinG": 7.0
+      },
+      "fruitVegNutPct": 0,
+      "ingredientsText": "Whole Wheat Flour (Atta) (56%), Edible Vegetable Oil (Palm), Sugar, Invert Sugar Syrup, Malt Extract, Raising Agents, Emulsifier (INS 471)"
+    },
+    "expected": {
+      "nutriPoints": 19,
+      "grade": "E",
+      "baseStars": 1.0,
+      "adjustedStars": 1.0,
+      "novaGroup": 4,
+      "trafficLights": {
+        "fat": "red",
+        "saturatedFat": "red",
+        "sugars": "yellow",
+        "salt": "yellow"
+      }
+    }
+  },
+  {
+    "id": "instant-masala-noodles",
+    "sourceNote": "Representative instant masala noodles dry pack (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000008",
+      "name": "Instant Masala Noodles",
+      "category": "general",
+      "servingSizeG": 70,
+      "nutritionPer100g": {
+        "energyKcal": 427,
+        "fatG": 15.7,
+        "saturatedFatG": 7.5,
+        "sugarsG": 2.5,
+        "sodiumMg": 1020,
+        "fiberG": 2.8,
+        "proteinG": 8.2
+      },
+      "fruitVegNutPct": 0,
+      "ingredientsText": "Refined Wheat Flour (Maida), Palm Oil, Salt, Mixed Spices, Hydrolysed Groundnut Protein, Sugar, Flavour Enhancers (627, 631), Colour (150d), Acidity Regulator (330)"
+    },
+    "expected": {
+      "nutriPoints": 20,
+      "grade": "E",
+      "baseStars": 1.0,
+      "adjustedStars": 1.0,
+      "novaGroup": 4,
+      "trafficLights": {
+        "fat": "yellow",
+        "saturatedFat": "red",
+        "sugars": "green",
+        "salt": "red"
+      }
+    }
+  },
+  {
+    "id": "salted-potato-chips",
+    "sourceNote": "Representative classic salted potato chips (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000009",
+      "name": "Classic Salted Potato Chips",
+      "category": "general",
+      "servingSizeG": 30,
+      "nutritionPer100g": {
+        "energyKcal": 540,
+        "fatG": 34.0,
+        "saturatedFatG": 14.5,
+        "sugarsG": 0.8,
+        "sodiumMg": 580,
+        "fiberG": 3.8,
+        "proteinG": 6.8
+      },
+      "fruitVegNutPct": 62,
+      "ingredientsText": "Potatoes (62%), Edible Vegetable Oil (Palmolein), Iodized Salt"
+    },
+    "expected": {
+      "nutriPoints": 16,
+      "grade": "D",
+      "baseStars": 1.5,
+      "adjustedStars": 1.5,
+      "novaGroup": 3,
+      "trafficLights": {
+        "fat": "red",
+        "saturatedFat": "red",
+        "sugars": "green",
+        "salt": "yellow"
+      }
+    }
+  },
+  {
+    "id": "masala-potato-chips",
+    "sourceNote": "Representative spiced masala potato chips (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000010",
+      "name": "Magic Masala Potato Chips",
+      "category": "general",
+      "servingSizeG": 28,
+      "nutritionPer100g": {
+        "energyKcal": 530,
+        "fatG": 33.0,
+        "saturatedFatG": 14.0,
+        "sugarsG": 3.2,
+        "sodiumMg": 790,
+        "fiberG": 3.5,
+        "proteinG": 6.5
+      },
+      "fruitVegNutPct": 58,
+      "ingredientsText": "Potatoes (58%), Edible Vegetable Oil (Palmolein), Spices & Condiments, Maltodextrin, Salt, Flavour Enhancers (627, 631), Nature-Identical Flavouring"
+    },
+    "expected": {
+      "nutriPoints": 20,
+      "grade": "E",
+      "baseStars": 1.0,
+      "adjustedStars": 1.0,
+      "novaGroup": 4,
+      "trafficLights": {
+        "fat": "red",
+        "saturatedFat": "red",
+        "sugars": "green",
+        "salt": "red"
+      }
+    }
+  },
+  {
+    "id": "cola-soft-drink",
+    "sourceNote": "Representative carbonated cola soft drink per 100 ml (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000011",
+      "name": "Carbonated Cola Soft Drink",
+      "category": "beverage",
+      "isBeverage": true,
+      "servingSizeG": 250,
+      "nutritionPer100g": {
+        "energyKcal": 44,
+        "fatG": 0,
+        "saturatedFatG": 0,
+        "sugarsG": 10.6,
+        "sodiumMg": 12,
+        "fiberG": 0,
+        "proteinG": 0
+      },
+      "fruitVegNutPct": 0,
+      "ingredientsText": "Carbonated Water, Sugar, Colour (150d), Acidity Regulator (338), Caffeine, Added Flavours"
+    },
+    "expected": {
+      "nutriPoints": 15,
+      "grade": "E",
+      "baseStars": 1.0,
+      "adjustedStars": 1.0,
+      "novaGroup": 4,
+      "trafficLights": {
+        "fat": "green",
+        "saturatedFat": "green",
+        "sugars": "yellow",
+        "salt": "green"
+      }
+    }
+  },
+  {
+    "id": "diet-cola",
+    "sourceNote": "Representative zero-sugar diet cola with artificial sweeteners (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000012",
+      "name": "Zero Sugar Diet Cola",
+      "category": "beverage",
+      "isBeverage": true,
+      "servingSizeG": 300,
+      "nutritionPer100g": {
+        "energyKcal": 0.4,
+        "fatG": 0,
+        "saturatedFatG": 0,
+        "sugarsG": 0,
+        "sodiumMg": 15,
+        "fiberG": 0,
+        "proteinG": 0
+      },
+      "fruitVegNutPct": 0,
+      "ingredientsText": "Carbonated Water, Colour (150d), Acidity Regulators (338, 331), Sweeteners (Aspartame INS 951, Acesulfame K INS 950), Caffeine, Added Flavours",
+      "claimsOnPack": ["Zero Sugar", "Diet"]
+    },
+    "expected": {
+      "nutriPoints": 1,
+      "grade": "B",
+      "baseStars": 3.5,
+      "adjustedStars": 3.0,
+      "novaGroup": 4,
+      "trafficLights": {
+        "fat": "green",
+        "saturatedFat": "green",
+        "sugars": "green",
+        "salt": "green"
+      }
+    }
+  },
+  {
+    "id": "pure-orange-juice",
+    "sourceNote": "Representative 100% reconstituted orange juice per 100 ml (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000013",
+      "name": "100% Orange Juice (No Added Sugar)",
+      "category": "beverage",
+      "isBeverage": true,
+      "servingSizeG": 200,
+      "nutritionPer100g": {
+        "energyKcal": 45,
+        "fatG": 0.1,
+        "saturatedFatG": 0,
+        "sugarsG": 9.2,
+        "sodiumMg": 5,
+        "fiberG": 0.2,
+        "proteinG": 0.7
+      },
+      "fruitVegNutPct": 100,
+      "ingredientsText": "Orange Juice from Concentrate (100%)"
+    },
+    "expected": {
+      "nutriPoints": 4,
+      "grade": "C",
+      "baseStars": 2.5,
+      "adjustedStars": 2.5,
+      "novaGroup": 1,
+      "trafficLights": {
+        "fat": "green",
+        "saturatedFat": "green",
+        "sugars": "yellow",
+        "salt": "green"
+      }
+    }
+  },
+  {
+    "id": "mango-fruit-drink",
+    "sourceNote": "Representative Indian packaged mango fruit beverage (~16% pulp) (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000014",
+      "name": "Sweetened Mango Fruit Drink",
+      "category": "beverage",
+      "isBeverage": true,
+      "servingSizeG": 200,
+      "nutritionPer100g": {
+        "energyKcal": 56,
+        "fatG": 0,
+        "saturatedFatG": 0,
+        "sugarsG": 13.5,
+        "sodiumMg": 10,
+        "fiberG": 0,
+        "proteinG": 0.1
+      },
+      "fruitVegNutPct": 16,
+      "ingredientsText": "Water, Mango Pulp (16%), Sugar, Acidity Regulator (330), Stabilizer (466), Antioxidant (300), Nature-Identical Flavouring, Colour (110)"
+    },
+    "expected": {
+      "nutriPoints": 17,
+      "grade": "E",
+      "baseStars": 1.0,
+      "adjustedStars": 1.0,
+      "novaGroup": 4,
+      "trafficLights": {
+        "fat": "green",
+        "saturatedFat": "green",
+        "sugars": "red",
+        "salt": "green"
+      }
+    }
+  },
+  {
+    "id": "protein-bar",
+    "sourceNote": "Representative chocolate protein bar (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000015",
+      "name": "30g Protein Chocolate Bar",
+      "category": "general",
+      "servingSizeG": 50,
+      "nutritionPer100g": {
+        "energyKcal": 360,
+        "fatG": 10.0,
+        "saturatedFatG": 4.5,
+        "sugarsG": 6.0,
+        "sodiumMg": 260,
+        "fiberG": 8.0,
+        "proteinG": 30.0
+      },
+      "fruitVegNutPct": 12,
+      "ingredientsText": "Whey Protein Isolate, Almonds (12%), Chicory Root Fiber, Cocoa Butter, Sweetener (Sucralose INS 955), Emulsifier (INS 322), Added Flavours",
+      "claimsOnPack": ["High Protein", "No Added Sugar"]
+    },
+    "expected": {
+      "nutriPoints": 6,
+      "grade": "C",
+      "baseStars": 3.0,
+      "adjustedStars": 2.5,
+      "novaGroup": 4,
+      "trafficLights": {
+        "fat": "yellow",
+        "saturatedFat": "yellow",
+        "sugars": "yellow",
+        "salt": "yellow"
+      }
+    }
+  },
+  {
+    "id": "milk-chocolate",
+    "sourceNote": "Representative milk chocolate bar (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000016",
+      "name": "Classic Milk Chocolate",
+      "category": "general",
+      "servingSizeG": 24,
+      "nutritionPer100g": {
+        "energyKcal": 532,
+        "fatG": 29.5,
+        "saturatedFatG": 18.5,
+        "sugarsG": 56.0,
+        "sodiumMg": 110,
+        "fiberG": 1.5,
+        "proteinG": 7.5
+      },
+      "fruitVegNutPct": 0,
+      "ingredientsText": "Sugar, Milk Solids, Cocoa Butter, Cocoa Solids, Emulsifiers (442, 476), Artificial Flavouring"
+    },
+    "expected": {
+      "nutriPoints": 26,
+      "grade": "E",
+      "baseStars": 1.0,
+      "adjustedStars": 1.0,
+      "novaGroup": 4,
+      "trafficLights": {
+        "fat": "red",
+        "saturatedFat": "red",
+        "sugars": "red",
+        "salt": "green"
+      }
+    }
+  },
+  {
+    "id": "dark-chocolate-70",
+    "sourceNote": "Representative 70% dark chocolate bar (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000017",
+      "name": "70% Cocoa Dark Chocolate",
+      "category": "general",
+      "servingSizeG": 25,
+      "nutritionPer100g": {
+        "energyKcal": 565,
+        "fatG": 41.0,
+        "saturatedFatG": 25.0,
+        "sugarsG": 28.0,
+        "sodiumMg": 20,
+        "fiberG": 9.0,
+        "proteinG": 8.5
+      },
+      "fruitVegNutPct": 0,
+      "ingredientsText": "Cocoa Solids (70%), Sugar, Cocoa Butter, Emulsifier (INS 322), Natural Vanilla Flavour"
+    },
+    "expected": {
+      "nutriPoints": 18,
+      "grade": "D",
+      "baseStars": 1.5,
+      "adjustedStars": 1.0,
+      "novaGroup": 4,
+      "trafficLights": {
+        "fat": "red",
+        "saturatedFat": "red",
+        "sugars": "red",
+        "salt": "green"
+      }
+    }
+  },
+  {
+    "id": "block-cheddar-cheese",
+    "sourceNote": "Representative natural block cheddar cheese (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000018",
+      "name": "Cheddar Cheese Block",
+      "category": "cheese",
+      "servingSizeG": 20,
+      "nutritionPer100g": {
+        "energyKcal": 310,
+        "fatG": 25.0,
+        "saturatedFatG": 16.0,
+        "sugarsG": 1.5,
+        "sodiumMg": 1200,
+        "fiberG": 0,
+        "proteinG": 20.0
+      },
+      "fruitVegNutPct": 0,
+      "ingredientsText": "Pasteurized Milk, Common Salt, Microbial Rennet, Lactic Cultures"
+    },
+    "expected": {
+      "nutriPoints": 18,
+      "grade": "D",
+      "baseStars": 1.5,
+      "adjustedStars": 1.5,
+      "novaGroup": 3,
+      "trafficLights": {
+        "fat": "red",
+        "saturatedFat": "red",
+        "sugars": "green",
+        "salt": "red"
+      }
+    }
+  },
+  {
+    "id": "extra-virgin-olive-oil",
+    "sourceNote": "Representative extra virgin olive oil (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000019",
+      "name": "Extra Virgin Olive Oil",
+      "category": "added_fat",
+      "servingSizeG": 15,
+      "nutritionPer100g": {
+        "energyKcal": 884,
+        "fatG": 100.0,
+        "saturatedFatG": 14.0,
+        "sugarsG": 0,
+        "sodiumMg": 0,
+        "fiberG": 0,
+        "proteinG": 0
+      },
+      "fruitVegNutPct": 100,
+      "ingredientsText": "Extra Virgin Olive Oil"
+    },
+    "expected": {
+      "nutriPoints": 6,
+      "grade": "C",
+      "baseStars": 3.0,
+      "adjustedStars": 3.0,
+      "novaGroup": 2,
+      "trafficLights": {
+        "fat": "red",
+        "saturatedFat": "red",
+        "sugars": "green",
+        "salt": "green"
+      }
+    }
+  },
+  {
+    "id": "pure-cow-ghee",
+    "sourceNote": "Representative Indian pure cow ghee (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000020",
+      "name": "Pure Cow Ghee",
+      "category": "added_fat",
+      "servingSizeG": 15,
+      "nutritionPer100g": {
+        "energyKcal": 897,
+        "fatG": 99.7,
+        "saturatedFatG": 65.0,
+        "sugarsG": 0,
+        "sodiumMg": 0,
+        "fiberG": 0,
+        "proteinG": 0
+      },
+      "fruitVegNutPct": 0,
+      "ingredientsText": "Milk Fat"
+    },
+    "expected": {
+      "nutriPoints": 20,
+      "grade": "E",
+      "baseStars": 1.0,
+      "adjustedStars": 1.0,
+      "novaGroup": 2,
+      "trafficLights": {
+        "fat": "red",
+        "saturatedFat": "red",
+        "sugars": "green",
+        "salt": "green"
+      }
+    }
+  },
+  {
+    "id": "aloo-bhujia-namkeen",
+    "sourceNote": "Representative fried Indian Aloo Bhujia namkeen (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000021",
+      "name": "Aloo Bhujia Namkeen",
+      "category": "general",
+      "servingSizeG": 30,
+      "nutritionPer100g": {
+        "energyKcal": 575,
+        "fatG": 39.0,
+        "saturatedFatG": 16.5,
+        "sugarsG": 1.5,
+        "sodiumMg": 860,
+        "fiberG": 3.0,
+        "proteinG": 9.0
+      },
+      "fruitVegNutPct": 45,
+      "ingredientsText": "Tepary Bean Flour, Edible Vegetable Oil (Palmolein), Potato Flakes, Salt, Spices, Acidity Regulator (330)"
+    },
+    "expected": {
+      "nutriPoints": 22,
+      "grade": "E",
+      "baseStars": 1.0,
+      "adjustedStars": 1.0,
+      "novaGroup": 3,
+      "trafficLights": {
+        "fat": "red",
+        "saturatedFat": "red",
+        "sugars": "green",
+        "salt": "red"
+      }
+    }
+  },
+  {
+    "id": "malt-health-drink-powder",
+    "sourceNote": "Representative chocolate malt health drink powder per 100 g (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000022",
+      "name": "Chocolate Malt Health Drink Powder",
+      "category": "general",
+      "servingSizeG": 20,
+      "nutritionPer100g": {
+        "energyKcal": 396,
+        "fatG": 2.5,
+        "saturatedFatG": 1.5,
+        "sugarsG": 32.0,
+        "sodiumMg": 240,
+        "fiberG": 2.0,
+        "proteinG": 11.0
+      },
+      "fruitVegNutPct": 0,
+      "ingredientsText": "Malted Barley Extract, Sugar, Milk Solids, Liquid Glucose, Cocoa Powder, Minerals, Vitamins, Emulsifier (322), Artificial Flavouring"
+    },
+    "expected": {
+      "nutriPoints": 12,
+      "grade": "D",
+      "baseStars": 2.0,
+      "adjustedStars": 1.5,
+      "novaGroup": 4,
+      "trafficLights": {
+        "fat": "green",
+        "saturatedFat": "green",
+        "sugars": "red",
+        "salt": "yellow"
+      }
+    }
+  },
+  {
+    "id": "salted-roasted-peanuts",
+    "sourceNote": "Representative salted roasted peanuts (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000023",
+      "name": "Salted Roasted Peanuts",
+      "category": "general",
+      "servingSizeG": 30,
+      "nutritionPer100g": {
+        "energyKcal": 590,
+        "fatG": 48.0,
+        "saturatedFatG": 6.8,
+        "sugarsG": 4.2,
+        "sodiumMg": 380,
+        "fiberG": 8.0,
+        "proteinG": 26.0
+      },
+      "fruitVegNutPct": 98,
+      "ingredientsText": "Peanuts (98%), Iodized Salt"
+    },
+    "expected": {
+      "nutriPoints": 2,
+      "grade": "B",
+      "baseStars": 3.5,
+      "adjustedStars": 3.5,
+      "novaGroup": 3,
+      "trafficLights": {
+        "fat": "red",
+        "saturatedFat": "red",
+        "sugars": "green",
+        "salt": "yellow"
+      }
+    }
+  },
+  {
+    "id": "masala-oats",
+    "sourceNote": "Representative instant masala oats (TODO: verify exact pack barcode & batch values against physical pack / OFF)",
+    "input": {
+      "barcode": "8901000000024",
+      "name": "Classic Masala Instant Oats",
+      "category": "general",
+      "servingSizeG": 40,
+      "nutritionPer100g": {
+        "energyKcal": 382,
+        "fatG": 6.5,
+        "saturatedFatG": 1.2,
+        "sugarsG": 2.8,
+        "sodiumMg": 850,
+        "fiberG": 8.2,
+        "proteinG": 11.5
+      },
+      "fruitVegNutPct": 5,
+      "ingredientsText": "Oats (72%), Salt, Dehydrated Vegetables (5%), Spices, Maltodextrin, Yeast Extract, Natural-Identical Flavouring"
+    },
+    "expected": {
+      "nutriPoints": 9,
+      "grade": "C",
+      "baseStars": 2.5,
+      "adjustedStars": 2.0,
+      "novaGroup": 4,
+      "trafficLights": {
+        "fat": "yellow",
+        "saturatedFat": "green",
+        "sugars": "green",
+        "salt": "red"
+      }
+    }
+  }
+]
