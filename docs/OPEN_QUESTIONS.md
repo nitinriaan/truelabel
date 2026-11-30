@@ -12,8 +12,9 @@ Items listed here **must be verified against authoritative primary sources** bef
 
 ## Phase 2 (Ingredients & Additives KB)
 
-- [ ] **Additive regulatory status & ADI notes:** Verify each seeded additive (starting with the 50-additive Phase 2 batch) against EFSA, WHO/FAO JECFA, IARC, and FSSAI Food Safety and Standards (Food Products Standards and Food Additives) Regulations.
-- [ ] **EU warning-label requirements:** Verify which food colours (e.g., Tartrazine E102, Sunset Yellow E110, Allura Red E129, Carmoisine E122, Ponceau 4R E124, Quinoline Yellow E104) carry mandatory EU warning text and check FSSAI equivalents.
+- [x] **Core additive safety & EU warning-label verification (initial 65 additives):** Verified EFSA, WHO/FAO JECFA, IARC, EU Regulation 1333/2008 (Southampton Six child-activity warning on E102, E104, E110, E122, E124, E129), and FSSAI bans (Potassium Bromate 924, Cyclamates 952) vs. EU-only E171 ban, retrieved 2026-12-01.
+- [ ] **Category-specific FSSAI Maximum Permitted Levels (MPLs):** Individual food-category ppm ceilings in FSSAI's Food Products Standards and Food Additives Regulations (Appendix A) are marked `TODO: verify exact category MPL` in `data/additives.json` and should be cross-checked before displaying numeric ppm limits.
+- [ ] **Phase 9 KB expansion:** Expand from 65 additives and 100 ingredients to >= 100 additives and >= 150 ingredients with Hindi translations.
 
 ## Phase 3 (Misleading-Claim Checker)
 

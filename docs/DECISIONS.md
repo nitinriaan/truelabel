@@ -46,6 +46,20 @@ This log records key product, architectural, and dependency decisions made for *
 
 ---
 
+## Ingredient Parser & Knowledge Base Decisions (Phase 2)
+
+- **Pure, `fs`-free `@truelabel/ingredients` with injected KB data**
+  - _Why:_ Keeping `packages/ingredients` free of `node:fs` lets the browser PWA run ingredient parsing, KB matching, and hidden sugar/fat detection locally offline alongside the serverless API.
+  - _Alternatives rejected:_ Reading `data/*.json` via `node:fs` inside `packages/ingredients` (breaks browser bundling).
+- **Global longest-alias-first matching for sugar and fat detectors**
+  - _Why:_ Prevents short generic aliases (`"sugar"`, `"vegetable oil"`) from shadowing compound aliases (`"invert sugar syrup"`, `"hydrogenated vegetable oil"`).
+  - _Alternatives rejected:_ Rule-array-order matching (causes false classification of invert syrup as sucrose and hydrogenated vegetable fat as generic vegetable oil).
+- **CI KB validation gate (`pnpm validate:kb`)**
+  - _Why:_ Enforces Zod schema validation, unique INS/ID checks, non-empty `sources`, valid `last_reviewed` dates, and minimum seed counts (`>= 50` additives, `>= 75` ingredients) on every push/PR without adding new dependencies.
+  - _Alternatives rejected:_ Ad-hoc manual review only (risks un-cited KB edits).
+
+---
+
 ## Dependencies Added
 
 | Package                  | Where              | Purpose (one-line explanation)                                             | Alternatives rejected                             |

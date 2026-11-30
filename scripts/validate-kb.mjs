@@ -1,0 +1,28 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { assertValidKnowledgeBase } from '../packages/ingredients/dist/index.js';
+
+function readJson(relPath) {
+  return JSON.parse(readFileSync(resolve(process.cwd(), relPath), 'utf8'));
+}
+
+const kb = assertValidKnowledgeBase({
+  additives: readJson('data/additives.json'),
+  ingredients: readJson('data/ingredients.json'),
+  sugarAliases: readJson('data/sugar_aliases.json'),
+  fatAliases: readJson('data/fat_aliases.json'),
+});
+
+if (kb.additives.length < 50) {
+  throw new Error(`Expected >= 50 additives in data/additives.json, found ${kb.additives.length}`);
+}
+
+if (kb.ingredients.length < 75) {
+  throw new Error(
+    `Expected >= 75 ingredients in data/ingredients.json, found ${kb.ingredients.length}`,
+  );
+}
+
+console.log(
+  `KB validation passed: ${kb.additives.length} additives, ${kb.ingredients.length} ingredients, ${kb.sugarAliases.length} sugar alias groups, ${kb.fatAliases.length} fat alias groups (all entries cited and dated).`,
+);
