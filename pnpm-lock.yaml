@@ -47,7 +47,11 @@ importers:
 
   packages/i18n: {}
 
-  packages/ingredients: {}
+  packages/ingredients:
+    dependencies:
+      '@truelabel/schemas':
+        specifier: workspace:*
+        version: link:../schemas
 
   packages/schemas:
     dependencies:

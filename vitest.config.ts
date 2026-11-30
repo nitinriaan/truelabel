@@ -10,6 +10,9 @@ export default defineConfig({
       '@truelabel/scoring': fileURLToPath(
         new URL('./packages/scoring/src/index.ts', import.meta.url),
       ),
+      '@truelabel/ingredients': fileURLToPath(
+        new URL('./packages/ingredients/src/index.ts', import.meta.url),
+      ),
     },
   },
   test: {
