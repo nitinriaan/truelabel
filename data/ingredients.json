@@ -1,0 +1,2535 @@
+[
+  {
+    "id": "refined-wheat-flour",
+    "canonical_name": "Refined Wheat Flour (Maida)",
+    "aliases": [
+      "refined wheat flour",
+      "maida",
+      "wheat flour (maida)",
+      "enriched wheat flour",
+      "bleached wheat flour",
+      "all purpose flour",
+      "मैदा"
+    ],
+    "category": "grain_flour",
+    "processing_level": "processed",
+    "summary": "Finely milled wheat endosperm stripped of bran and germ; lower in fiber and micronutrients than whole wheat (atta).",
+    "merits": ["Provides light texture in biscuits, noodles, and bakery items"],
+    "demerits": [
+      "Low in dietary fiber (~2-3 g/100 g) and higher glycemic response than whole wheat"
+    ],
+    "allergen_tags": ["wheat", "gluten"],
+    "dietary_flags": ["refined_grain"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "whole-wheat-flour",
+    "canonical_name": "Whole Wheat Flour (Atta)",
+    "aliases": [
+      "whole wheat flour",
+      "atta",
+      "wholemeal wheat flour",
+      "chakki atta",
+      "whole grain wheat flour",
+      "आटा"
+    ],
+    "category": "grain_flour",
+    "processing_level": "minimally_processed",
+    "summary": "Whole-grain milled wheat retaining bran, germ, and endosperm with natural fiber and B vitamins.",
+    "merits": ["Higher dietary fiber, micronutrients, and slower digestion than maida"],
+    "demerits": ["Contains gluten; unsuitable for celiac disease or wheat allergy"],
+    "allergen_tags": ["wheat", "gluten"],
+    "dietary_flags": ["whole_grain"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Dietary Guidelines for Indians",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "rolled-oats",
+    "canonical_name": "Wholegrain Oats",
+    "aliases": [
+      "oats",
+      "rolled oats",
+      "wholegrain oats",
+      "whole grain oats",
+      "oat flour",
+      "instant oats"
+    ],
+    "category": "grain_flour",
+    "processing_level": "whole",
+    "summary": "Whole cereal grain rich in soluble beta-glucan fiber.",
+    "merits": ["Beta-glucan fiber helps moderate blood cholesterol and post-meal glucose spikes"],
+    "demerits": ["May contain trace gluten from cross-contact unless certified gluten-free"],
+    "allergen_tags": ["oats"],
+    "dietary_flags": ["whole_grain"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "EFSA Health Claim Opinion on Oat Beta-Glucan",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1885",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "rice-flour",
+    "canonical_name": "Rice / Rice Flour",
+    "aliases": ["rice", "rice flour", "white rice", "chawal", "rice meal", "puffed rice", "चावल"],
+    "category": "grain_flour",
+    "processing_level": "minimally_processed",
+    "summary": "Gluten-free cereal grain widely used in snacks, cereals, and batters.",
+    "merits": ["Naturally gluten-free and easy to digest"],
+    "demerits": [
+      "Polished white rice flour is lower in fiber and has a higher glycemic index than brown rice"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "semolina",
+    "canonical_name": "Semolina (Suji / Rava)",
+    "aliases": ["semolina", "suji", "sooji", "rava", "durum wheat semolina", "सूजी"],
+    "category": "grain_flour",
+    "processing_level": "minimally_processed",
+    "summary": "Coarse purified wheat middlings commonly used in pasta, upma mixes, and biscuits.",
+    "merits": ["Moderate protein content and slower digestion than fine maida"],
+    "demerits": ["Refined grain lower in bran fiber; contains gluten"],
+    "allergen_tags": ["wheat", "gluten"],
+    "dietary_flags": ["refined_grain"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "gram-flour",
+    "canonical_name": "Chickpea / Gram Flour (Besan)",
+    "aliases": ["gram flour", "besan", "bengal gram flour", "chickpea flour", "chana flour", "बेसन"],
+    "category": "nut_seed_legume",
+    "processing_level": "minimally_processed",
+    "summary": "Pulse flour milled from Bengal gram (chana dal), staple in Indian namkeen and snacks.",
+    "merits": [
+      "Good source of plant protein (~20 g/100 g), fiber, and lower glycemic impact than cereal flours"
+    ],
+    "demerits": ["Often deep-fried in namkeen products (check oil and salt content)"],
+    "allergen_tags": [],
+    "dietary_flags": ["legume"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "tepary-bean-flour",
+    "canonical_name": "Tepary / Moth Bean Flour",
+    "aliases": ["tepary bean flour", "moth bean flour", "moth flour", "matki flour"],
+    "category": "nut_seed_legume",
+    "processing_level": "minimally_processed",
+    "summary": "Pulse flour commonly used alongside gram flour in traditional bhujia namkeen.",
+    "merits": ["Provides plant protein and dietary fiber"],
+    "demerits": ["In commercial bhujia it is typically deep-fried in palmolein with high salt"],
+    "allergen_tags": [],
+    "dietary_flags": ["legume"],
+    "concern_level": "low",
+    "evidence_strength": "moderate",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "corn-starch",
+    "canonical_name": "Corn Starch / Maize Flour",
+    "aliases": [
+      "corn starch",
+      "cornstarch",
+      "maize starch",
+      "corn flour",
+      "maize flour",
+      "corn meal"
+    ],
+    "category": "starch_fiber",
+    "processing_level": "processed",
+    "summary": "Extracted starch or meal from maize used as a crispness enhancer and thickener.",
+    "merits": ["Gluten-free thickener"],
+    "demerits": ["Purified starch is energy-dense with minimal fiber or micronutrients"],
+    "allergen_tags": [],
+    "dietary_flags": ["refined_starch"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "millet-flour",
+    "canonical_name": "Millet Flour (Ragi / Jowar / Bajra)",
+    "aliases": [
+      "ragi",
+      "ragi flour",
+      "finger millet",
+      "jowar",
+      "jowar flour",
+      "sorghum",
+      "bajra",
+      "pearl millet",
+      "millet flour",
+      "millets"
+    ],
+    "category": "grain_flour",
+    "processing_level": "whole",
+    "summary": "Traditional Indian nutrient-dense whole grains (finger millet, sorghum, pearl millet).",
+    "merits": ["Rich in fiber, iron, calcium (especially ragi), and naturally gluten-free"],
+    "demerits": [
+      "In packaged snacks, verify percentage—millet claims often mask mostly maida or palm oil"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["whole_grain"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Millet & Dietary Guidelines for Indians",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "barley",
+    "canonical_name": "Barley / Malted Barley",
+    "aliases": ["barley", "malted barley", "barley flour", "pearl barley", "jau"],
+    "category": "grain_flour",
+    "processing_level": "minimally_processed",
+    "summary": "Cereal grain used whole or sprouted/malted in beverages and cereals.",
+    "merits": ["Whole barley provides beta-glucan soluble fiber"],
+    "demerits": ["Contains gluten; malted extracts have higher free sugar content"],
+    "allergen_tags": ["gluten", "barley"],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "FSSAI (Labelling and Display) Regulations, 2020 — Cereal Allergens",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "tapioca-starch",
+    "canonical_name": "Tapioca Starch (Sabudana)",
+    "aliases": ["tapioca", "tapioca starch", "cassava starch", "sabudana"],
+    "category": "starch_fiber",
+    "processing_level": "processed",
+    "summary": "Gluten-free starch extracted from cassava root.",
+    "merits": ["Naturally gluten-free and hypoallergenic"],
+    "demerits": ["Nearly pure carbohydrate starch with high glycemic index"],
+    "allergen_tags": [],
+    "dietary_flags": ["refined_starch"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "wheat-gluten",
+    "canonical_name": "Wheat Gluten (Vital Wheat Gluten)",
+    "aliases": ["wheat gluten", "vital wheat gluten", "gluten"],
+    "category": "protein",
+    "processing_level": "processed",
+    "summary": "Concentrated wheat protein fraction added to noodles and breads for elasticity.",
+    "merits": ["Increases protein and chewiness in bakery/noodle doughs"],
+    "demerits": ["Strict trigger for celiac disease and wheat allergy"],
+    "allergen_tags": ["wheat", "gluten"],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "FSSAI (Labelling and Display) Regulations, 2020 — Allergens",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "wheat-bran",
+    "canonical_name": "Wheat Bran",
+    "aliases": ["wheat bran", "bran"],
+    "category": "starch_fiber",
+    "processing_level": "minimally_processed",
+    "summary": "Outer fibrous layer of the wheat kernel.",
+    "merits": ["High in insoluble dietary fiber supporting digestive regularity"],
+    "demerits": [
+      "Contains gluten; high phytate content can modestly reduce mineral absorption if eaten in excess"
+    ],
+    "allergen_tags": ["wheat", "gluten"],
+    "dietary_flags": ["high_fiber"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "EFSA Scientific Opinion on Dietary Reference Values for Carbohydrates and Dietary Fibre",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1462",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "quinoa",
+    "canonical_name": "Quinoa",
+    "aliases": ["quinoa", "quinoa flour", "puffed quinoa"],
+    "category": "grain_flour",
+    "processing_level": "whole",
+    "summary": "Nutrient-dense pseudocereal seed with complete essential amino acid profile.",
+    "merits": ["Gluten-free, good source of protein, fiber, and minerals"],
+    "demerits": ["No significant health demerits"],
+    "allergen_tags": [],
+    "dietary_flags": ["whole_grain"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "FAO Quinoa Nutrition Reference",
+        "url": "https://www.fao.org/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "sugar",
+    "canonical_name": "Sugar (Sucrose)",
+    "aliases": [
+      "sugar",
+      "refined sugar",
+      "cane sugar",
+      "white sugar",
+      "sucrose",
+      "icing sugar",
+      "cheeni",
+      "चीनी"
+    ],
+    "category": "sugar_sweetener",
+    "processing_level": "culinary_ingredient",
+    "summary": "Purified crystalline sucrose providing energy without essential micronutrients.",
+    "merits": ["Quick energy and culinary palatability"],
+    "demerits": [
+      "Excess free sugar intake increases risk of dental caries, weight gain, and type 2 diabetes; WHO recommends keeping free sugars below 10% (ideally <5%) of daily calories"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["added_sugar"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "jaggery",
+    "canonical_name": "Jaggery (Gur)",
+    "aliases": ["jaggery", "gur", "gud", "palm jaggery", "cane jaggery", "गुड़"],
+    "category": "sugar_sweetener",
+    "processing_level": "culinary_ingredient",
+    "summary": "Unrefined concentrated sugarcane or palm sap sugar (still counts as an added free sugar).",
+    "merits": ["Retains trace minerals like iron and potassium compared to white sugar"],
+    "demerits": [
+      "Still ~80-90% sucrose/free sugar with high glycemic and caloric load; does not make a high-sugar snack safe for diabetes"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["added_sugar"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Dietary Guidelines for Indians",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "honey",
+    "canonical_name": "Honey",
+    "aliases": ["honey", "shahad", "शहद"],
+    "category": "sugar_sweetener",
+    "processing_level": "culinary_ingredient",
+    "summary": "Natural bee nectar sugar (still classified as a free sugar).",
+    "merits": ["Contains trace antioxidants and flavour compounds"],
+    "demerits": [
+      "Counts toward daily free-sugar limits; never give honey to infants under 12 months due to infant botulism spore risk"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["added_sugar"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "invert-sugar-syrup",
+    "canonical_name": "Invert Sugar Syrup",
+    "aliases": ["invert sugar syrup", "invert sugar", "invert syrup"],
+    "category": "sugar_sweetener",
+    "processing_level": "ultra_processed_marker",
+    "summary": "Industrial liquid sweetener formed by splitting sucrose into glucose and fructose.",
+    "merits": ["Prevents crystallization and keeps biscuits moist"],
+    "demerits": [
+      "Added free sugar frequently combined with table sugar, splitting sugar weight down the ingredient list"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["added_sugar"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "liquid-glucose",
+    "canonical_name": "Liquid Glucose / Glucose Syrup",
+    "aliases": ["liquid glucose", "glucose syrup", "corn syrup", "corn syrup solids"],
+    "category": "sugar_sweetener",
+    "processing_level": "ultra_processed_marker",
+    "summary": "Concentrated starch-hydrolysis sugar syrup common in candies, biscuits, and drink mixes.",
+    "merits": ["Provides chewiness and sweetness without sucrose crystallization"],
+    "demerits": ["High glycemic load added sugar; ultra-processed formulation marker"],
+    "allergen_tags": [],
+    "dietary_flags": ["added_sugar"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "FAO / Monteiro NOVA Ultra-Processed Food Markers",
+        "url": "https://www.fao.org/3/ca5644en/ca5644en.pdf",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "dextrose",
+    "canonical_name": "Dextrose (Glucose)",
+    "aliases": ["dextrose", "dextrose monohydrate", "glucose powder", "glucose"],
+    "category": "sugar_sweetener",
+    "processing_level": "ultra_processed_marker",
+    "summary": "Pure glucose sugar derived from starch.",
+    "merits": ["Rapidly restores blood glucose during medical hypoglycemia"],
+    "demerits": ["Spikes blood glucose rapidly (GI ~100); adds free sugars"],
+    "allergen_tags": [],
+    "dietary_flags": ["added_sugar"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "maltodextrin",
+    "canonical_name": "Maltodextrin",
+    "aliases": ["maltodextrin", "corn maltodextrin", "tapioca maltodextrin"],
+    "category": "sugar_sweetener",
+    "processing_level": "ultra_processed_marker",
+    "summary": "Partially hydrolysed starch powder used as a bulking agent, flavour carrier, and calorie filler.",
+    "merits": ["Dissolves easily and improves mouthfeel in powders"],
+    "demerits": [
+      "Very high glycemic index (often ~85-105) despite low sweetness; marker of ultra-processed food"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["hidden_sugar_alias"],
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "sources": [
+      {
+        "title": "FAO / Monteiro NOVA Ultra-Processed Food Markers",
+        "url": "https://www.fao.org/3/ca5644en/ca5644en.pdf",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "malt-extract",
+    "canonical_name": "Malt Extract / Barley Malt Extract",
+    "aliases": [
+      "malt extract",
+      "malted barley extract",
+      "barley malt extract",
+      "barley malt",
+      "malt syrup"
+    ],
+    "category": "sugar_sweetener",
+    "processing_level": "processed",
+    "summary": "Sweet, dark syrup extracted from malted barley used in malt drinks and biscuits.",
+    "merits": ["Imparts toasted flavour and trace B vitamins"],
+    "demerits": ["Primarily maltose and glucose sugars; contains barley gluten"],
+    "allergen_tags": ["gluten", "barley"],
+    "dietary_flags": ["added_sugar"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "FSSAI (Labelling and Display) Regulations, 2020 — Added Sugars",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "fruit-juice-concentrate",
+    "canonical_name": "Fruit Juice Concentrate",
+    "aliases": [
+      "fruit juice concentrate",
+      "apple juice concentrate",
+      "grape juice concentrate",
+      "mango juice concentrate",
+      "date syrup",
+      "date paste"
+    ],
+    "category": "sugar_sweetener",
+    "processing_level": "processed",
+    "summary": "Dehydrated fruit juice used as a concentrated sweetener.",
+    "merits": ["Derived from fruit rather than cane sugar"],
+    "demerits": [
+      "Counts as free sugar under WHO guidelines; often marketed as 'no refined sugar' while still high in sugar"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["added_sugar"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "high-fructose-corn-syrup",
+    "canonical_name": "High-Fructose Corn Syrup (HFCS)",
+    "aliases": ["high fructose corn syrup", "high-fructose corn syrup", "hfcs", "isoglucose"],
+    "category": "sugar_sweetener",
+    "processing_level": "ultra_processed_marker",
+    "summary": "Industrial corn-derived glucose-fructose syrup.",
+    "merits": ["Low-cost liquid sweetener"],
+    "demerits": [
+      "Added free sugar linked to elevated triglycerides and metabolic risk when consumed in excess"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["added_sugar"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "lactose",
+    "canonical_name": "Lactose",
+    "aliases": ["lactose"],
+    "category": "sugar_sweetener",
+    "processing_level": "processed",
+    "summary": "Milk sugar extracted from whey.",
+    "merits": ["Mild sweetness and browning in baked goods"],
+    "demerits": ["Triggers gastrointestinal symptoms in lactose-intolerant individuals"],
+    "allergen_tags": ["milk"],
+    "dietary_flags": ["added_sugar"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "EFSA Scientific Opinion on Lactose Thresholds in Lactose Intolerance",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1777",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "palm-oil",
+    "canonical_name": "Palm Oil / Palmolein",
+    "aliases": [
+      "palm oil",
+      "palmolein",
+      "palm olein",
+      "refined palm oil",
+      "refined palmolein",
+      "refined palmolein oil",
+      "palm kernel oil",
+      "palm fat"
+    ],
+    "category": "oil_fat",
+    "processing_level": "processed",
+    "summary": "High-saturation tropical vegetable oil widely used for frying chips, noodles, and baking biscuits.",
+    "merits": [
+      "High smoke point and semi-solid stability without partial hydrogenation (trans-fat free)"
+    ],
+    "demerits": [
+      "High in saturated fat (~50% palmitic acid in palm oil, ~80% in palm kernel oil), which raises LDL cholesterol when replacing unsaturated oils; refining at high heat can form 3-MCPD/glycidyl esters (monitored by regulators)"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["palm_oil"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "WHO Saturated Fatty Acid Intake Guidelines",
+        "url": "https://www.who.int/publications/i/item/9789240073630",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "EFSA Risk Assessment of 3-MCPD and Glycidyl Esters in Refined Vegetable Oils",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4426",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "edible-vegetable-oil-unspecified",
+    "canonical_name": "Edible Vegetable Oil (Source Unspecified)",
+    "aliases": [
+      "edible vegetable oil",
+      "edible vegetable oils",
+      "refined vegetable oil",
+      "vegetable oil",
+      "vegetable fat",
+      "edible oil"
+    ],
+    "category": "oil_fat",
+    "processing_level": "processed",
+    "summary": "Generic oil declaration without naming the botanical oil source—frequently palm oil/palmolein in Indian snacks.",
+    "merits": ["Provides dietary fat and cooking medium"],
+    "demerits": [
+      "Hides exact fatty acid profile (may be high-saturated palm oil) unless source oil is specified"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["unspecified_vegetable_oil"],
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "sources": [
+      {
+        "title": "FSSAI (Labelling and Display) Regulations, 2020",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "vanaspati-hydrogenated-fat",
+    "canonical_name": "Vanaspati / Hydrogenated Vegetable Fat",
+    "aliases": [
+      "vanaspati",
+      "vanaspati ghee",
+      "partially hydrogenated vegetable oil",
+      "partially hydrogenated oil",
+      "hydrogenated vegetable oil",
+      "hydrogenated vegetable fat",
+      "hydrogenated fat",
+      "bakery shortening",
+      "shortening",
+      "वनस्पति"
+    ],
+    "category": "oil_fat",
+    "processing_level": "ultra_processed_marker",
+    "summary": "Hydrogenated semi-solid vegetable fat historically high in industrial trans fats.",
+    "merits": ["Creates flaky pastry and crisp biscuit texture at low cost"],
+    "demerits": [
+      "Partial hydrogenation produces industrial trans fats strongly linked to coronary heart disease; FSSAI caps industrial trans fat at <=2% in oils/fats"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["trans_fat_risk"],
+    "concern_level": "high",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "WHO REPLACE Trans Fat Elimination Framework",
+        "url": "https://www.who.int/teams/nutrition-and-food-safety/replace-trans-fat",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "interesterified-fat",
+    "canonical_name": "Interesterified Vegetable Fat",
+    "aliases": [
+      "interesterified vegetable fat",
+      "interesterified fat",
+      "interesterified oil",
+      "interesterified vegetable oil"
+    ],
+    "category": "oil_fat",
+    "processing_level": "ultra_processed_marker",
+    "summary": "Industrial fat whose fatty acids are chemically or enzymatically rearranged to solidify without trans fats.",
+    "merits": ["Eliminates industrial trans fats compared with partially hydrogenated oils"],
+    "demerits": ["Ultra-processed fat; often rich in palmitic/stearic saturated fatty acids"],
+    "allergen_tags": [],
+    "dietary_flags": ["interesterified_fat"],
+    "concern_level": "moderate",
+    "evidence_strength": "limited",
+    "sources": [
+      {
+        "title": "FAO / Monteiro NOVA Ultra-Processed Food Markers",
+        "url": "https://www.fao.org/3/ca5644en/ca5644en.pdf",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "sunflower-oil",
+    "canonical_name": "Sunflower Oil",
+    "aliases": ["sunflower oil", "refined sunflower oil", "high oleic sunflower oil"],
+    "category": "oil_fat",
+    "processing_level": "culinary_ingredient",
+    "summary": "Vegetable oil low in saturated fat (~10-12%) and rich in unsaturated fatty acids.",
+    "merits": ["Low in saturated fat and rich in Vitamin E"],
+    "demerits": [
+      "Standard linoleic sunflower oil is high in omega-6 and less stable under repeated deep-frying than high-oleic oils"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["unsaturated_plant_oil"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Dietary Guidelines for Indians — Fats & Oils",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "mustard-oil",
+    "canonical_name": "Mustard Oil (Sarson Tel)",
+    "aliases": ["mustard oil", "sarson oil", "sarson tel", "kachi ghani mustard oil"],
+    "category": "oil_fat",
+    "processing_level": "culinary_ingredient",
+    "summary": "Traditional Indian cooking oil rich in monounsaturated fats and alpha-linolenic acid (omega-3).",
+    "merits": ["Very low saturated fat (~6-8%) and provides plant omega-3 (ALA)"],
+    "demerits": [
+      "Natural erucic acid levels are regulated/monitored in food-grade varieties; mustard seed is an allergen in some jurisdictions"
+    ],
+    "allergen_tags": ["mustard"],
+    "dietary_flags": ["unsaturated_plant_oil"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Dietary Guidelines for Indians — Fats & Oils",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "groundnut-oil",
+    "canonical_name": "Groundnut / Peanut Oil",
+    "aliases": ["groundnut oil", "peanut oil", "refined groundnut oil"],
+    "category": "oil_fat",
+    "processing_level": "culinary_ingredient",
+    "summary": "Traditional Indian cooking oil high in monounsaturated oleic acid.",
+    "merits": ["Good heat stability and heart-friendly monounsaturated fat profile"],
+    "demerits": [
+      "Unrefined/cold-pressed peanut oil can retain trace peanut allergens (highly refined peanut oil typically removes proteins)"
+    ],
+    "allergen_tags": ["peanut"],
+    "dietary_flags": ["unsaturated_plant_oil"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Dietary Guidelines for Indians — Fats & Oils",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "rice-bran-oil",
+    "canonical_name": "Rice Bran Oil",
+    "aliases": ["rice bran oil", "refined rice bran oil"],
+    "category": "oil_fat",
+    "processing_level": "culinary_ingredient",
+    "summary": "Cooking oil extracted from the outer rice bran layer, rich in oryzanol and balanced MUFA/PUFA.",
+    "merits": ["High smoke point, contains gamma-oryzanol, moderate saturated fat (~20%)"],
+    "demerits": ["Calorie-dense like all oils; use in moderation"],
+    "allergen_tags": [],
+    "dietary_flags": ["unsaturated_plant_oil"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Dietary Guidelines for Indians — Fats & Oils",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "olive-oil",
+    "canonical_name": "Olive Oil",
+    "aliases": ["olive oil", "extra virgin olive oil", "virgin olive oil", "olive pomace oil"],
+    "category": "oil_fat",
+    "processing_level": "culinary_ingredient",
+    "summary": "Mediterranean oil rich in monounsaturated oleic acid and (when extra virgin) polyphenols.",
+    "merits": ["Strong evidence supporting cardiovascular benefits when replacing saturated fats"],
+    "demerits": ["Energy-dense (884 kcal/100 g); use in measured portions"],
+    "allergen_tags": [],
+    "dietary_flags": ["unsaturated_plant_oil"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "EFSA Health Claim Opinion on Olive Oil Polyphenols",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/2033",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "coconut-oil",
+    "canonical_name": "Coconut Oil",
+    "aliases": ["coconut oil", "virgin coconut oil", "copra oil"],
+    "category": "oil_fat",
+    "processing_level": "culinary_ingredient",
+    "summary": "Traditional South Indian oil composed of ~85-90% saturated fatty acids (largely lauric acid).",
+    "merits": ["Heat-stable natural culinary fat"],
+    "demerits": [
+      "Very high in saturated fat, which raises LDL cholesterol compared with liquid unsaturated oils"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["high_saturated_fat"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "WHO Saturated Fatty Acid Intake Guidelines",
+        "url": "https://www.who.int/publications/i/item/9789240073630",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "butter",
+    "canonical_name": "Butter",
+    "aliases": ["butter", "pasteurized butter", "salted butter", "unsalted butter", "makkhan"],
+    "category": "oil_fat",
+    "processing_level": "culinary_ingredient",
+    "summary": "Churned dairy fat (~80% fat, ~50% saturated fat).",
+    "merits": ["Natural culinary fat containing fat-soluble vitamins A and D"],
+    "demerits": ["High in saturated fat and dietary cholesterol; salted butter also adds sodium"],
+    "allergen_tags": ["milk"],
+    "dietary_flags": ["high_saturated_fat"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "WHO Saturated Fatty Acid Intake Guidelines",
+        "url": "https://www.who.int/publications/i/item/9789240073630",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "ghee",
+    "canonical_name": "Ghee (Clarified Milk Fat)",
+    "aliases": [
+      "ghee",
+      "cow ghee",
+      "desi ghee",
+      "milk fat",
+      "clarified butter",
+      "anhydrous milk fat"
+    ],
+    "category": "oil_fat",
+    "processing_level": "culinary_ingredient",
+    "summary": "Traditional Indian clarified butterfat (~99.5% milk fat, ~62-65% saturated fat).",
+    "merits": ["High smoke point and negligible lactose/casein compared with butter"],
+    "demerits": [
+      "Very high in saturated fat and calories; limit intake in high cholesterol or cardiovascular risk"
+    ],
+    "allergen_tags": ["milk"],
+    "dietary_flags": ["high_saturated_fat"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Dietary Guidelines for Indians — Fats & Oils",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "soybean-oil",
+    "canonical_name": "Soybean Oil",
+    "aliases": ["soybean oil", "soya oil", "soyabean oil", "refined soyabean oil"],
+    "category": "oil_fat",
+    "processing_level": "culinary_ingredient",
+    "summary": "Polyunsaturated vegetable oil containing both omega-6 and omega-3 fatty acids.",
+    "merits": ["Low saturated fat (~15%) and provides alpha-linolenic acid (omega-3)"],
+    "demerits": [
+      "Unrefined soy oil contains trace soy proteins; refined oil is usually protein-free"
+    ],
+    "allergen_tags": ["soy"],
+    "dietary_flags": ["unsaturated_plant_oil"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "milk",
+    "canonical_name": "Milk (Toned / Whole)",
+    "aliases": [
+      "milk",
+      "pasteurized milk",
+      "toned milk",
+      "double toned milk",
+      "cow milk",
+      "buffalo milk",
+      "full cream milk",
+      "doodh"
+    ],
+    "category": "dairy",
+    "processing_level": "whole",
+    "summary": "Nutrient-rich dairy base providing complete protein, calcium, and vitamin B12.",
+    "merits": ["High-quality protein and bioavailable calcium"],
+    "demerits": [
+      "Common allergen (milk protein) and contains lactose; full-cream milk is higher in saturated fat"
+    ],
+    "allergen_tags": ["milk"],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Dietary Guidelines for Indians",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "milk-solids",
+    "canonical_name": "Milk Solids / Skimmed Milk Powder",
+    "aliases": [
+      "milk solids",
+      "skimmed milk powder",
+      "skim milk powder",
+      "smp",
+      "whole milk powder",
+      "dried milk"
+    ],
+    "category": "dairy",
+    "processing_level": "processed",
+    "summary": "Dehydrated dairy protein, lactose, and minerals used in chocolates, biscuits, and tea/coffee mixes.",
+    "merits": ["Supplies dairy protein and calcium"],
+    "demerits": ["Contains lactose and milk allergens; whole milk powder adds saturated fat"],
+    "allergen_tags": ["milk"],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "FSSAI (Food Products Standards) — Milk & Milk Products",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "whey-protein",
+    "canonical_name": "Whey Protein (Concentrate / Isolate)",
+    "aliases": [
+      "whey protein",
+      "whey protein concentrate",
+      "whey protein isolate",
+      "whey powder",
+      "whey solids"
+    ],
+    "category": "protein",
+    "processing_level": "processed",
+    "summary": "Fast-digesting milk protein fraction high in branched-chain amino acids.",
+    "merits": ["Complete, highly bioavailable protein supporting muscle synthesis"],
+    "demerits": ["Dairy allergen; whey concentrate retains some lactose"],
+    "allergen_tags": ["milk"],
+    "dietary_flags": ["high_protein"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "EFSA Scientific Opinion on Dietary Reference Values for Protein",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/2557",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "cheese",
+    "canonical_name": "Cheese / Paneer",
+    "aliases": [
+      "cheese",
+      "cheddar cheese",
+      "mozzarella",
+      "cheese powder",
+      "paneer",
+      "cottage cheese"
+    ],
+    "category": "dairy",
+    "processing_level": "processed",
+    "summary": "Coagulated dairy curd rich in protein and calcium.",
+    "merits": ["Dense source of complete protein and calcium"],
+    "demerits": [
+      "Typically high in saturated fat; aged/processed cheeses are often high in sodium"
+    ],
+    "allergen_tags": ["milk"],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "active-lactic-cultures",
+    "canonical_name": "Active Lactic / Yogurt Cultures",
+    "aliases": [
+      "active lactic culture",
+      "active cultures",
+      "lactic cultures",
+      "probiotic cultures",
+      "yogurt cultures"
+    ],
+    "category": "ferment_culture",
+    "processing_level": "minimally_processed",
+    "summary": "Beneficial starter bacteria (such as Lactobacillus and Streptococcus) used to ferment curd/dahi.",
+    "merits": ["Breaks down part of milk lactose and supports fermented dairy nutrition"],
+    "demerits": ["None for healthy consumers"],
+    "allergen_tags": [],
+    "dietary_flags": ["fermented"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "FAO/WHO Probiotics and Fermented Foods Reference",
+        "url": "https://www.fao.org/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "casein",
+    "canonical_name": "Casein / Sodium Caseinate",
+    "aliases": [
+      "casein",
+      "micellar casein",
+      "sodium caseinate",
+      "calcium caseinate",
+      "milk protein"
+    ],
+    "category": "protein",
+    "processing_level": "processed",
+    "summary": "Primary slow-digesting dairy protein used in protein bars, creamers, and sports nutrition.",
+    "merits": ["Complete, sustained-release protein"],
+    "demerits": ["Major milk allergen"],
+    "allergen_tags": ["milk"],
+    "dietary_flags": ["high_protein"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "EFSA Scientific Opinion on Milk Proteins",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/2557",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "peanuts",
+    "canonical_name": "Peanuts (Groundnuts)",
+    "aliases": [
+      "peanuts",
+      "roasted peanuts",
+      "groundnuts",
+      "groundnut",
+      "moongphali",
+      "peanut paste"
+    ],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Protein- and monounsaturated-fat-rich legume eaten whole or ground into peanut butter.",
+    "merits": [
+      "High in plant protein (~25-28%), fiber, niacin, and heart-healthy unsaturated fats"
+    ],
+    "demerits": ["Potent life-threatening allergen for peanut-allergic individuals; energy-dense"],
+    "allergen_tags": ["peanut"],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "almonds",
+    "canonical_name": "Almonds (Badam)",
+    "aliases": ["almonds", "almond", "roasted almonds", "badam", "almond flour"],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Nutrient-dense tree nut high in Vitamin E, fiber, and monounsaturated fats.",
+    "merits": ["Supports cardiovascular health and satiety"],
+    "demerits": ["Tree-nut allergen; calorie-dense"],
+    "allergen_tags": ["tree_nut"],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "cashews",
+    "canonical_name": "Cashews (Kaju)",
+    "aliases": ["cashews", "cashew", "cashew nuts", "kaju", "cashew paste"],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Creamy tree nut rich in copper, magnesium, and monounsaturated fats.",
+    "merits": ["Good source of minerals and plant fats"],
+    "demerits": ["Tree-nut allergen; higher in saturated fat than almonds"],
+    "allergen_tags": ["tree_nut"],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "soy-protein",
+    "canonical_name": "Soybeans / Soy Protein Isolate",
+    "aliases": [
+      "soy",
+      "soya",
+      "soybeans",
+      "soybean flour",
+      "soy protein",
+      "soy protein isolate",
+      "soy nuggets",
+      "defatted soy flour"
+    ],
+    "category": "protein",
+    "processing_level": "processed",
+    "summary": "High-protein legume ingredient used in bars, noodles, and high-protein snacks.",
+    "merits": ["Complete plant protein with low saturated fat"],
+    "demerits": ["Major food allergen (soy)"],
+    "allergen_tags": ["soy"],
+    "dietary_flags": ["high_protein"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "FSSAI (Labelling and Display) Regulations, 2020 — Allergens",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "green-gram",
+    "canonical_name": "Green Gram / Moong Dal",
+    "aliases": ["moong dal", "mung bean", "green gram", "moong", "split green gram"],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Staple Indian pulse rich in easily digestible plant protein and fiber.",
+    "merits": ["High protein, fiber, and folate"],
+    "demerits": ["In packaged namkeen, often deep-fried with excess salt"],
+    "allergen_tags": [],
+    "dietary_flags": ["legume"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "lentils",
+    "canonical_name": "Lentils / Black Gram (Masoor / Urad Dal)",
+    "aliases": ["lentils", "masoor dal", "urad dal", "black gram", "toor dal"],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Traditional Indian pulses providing plant protein, fiber, and iron.",
+    "merits": ["Nutrient-dense low-GI legumes"],
+    "demerits": ["Check oil and sodium when used in fried papads or namkeen"],
+    "allergen_tags": [],
+    "dietary_flags": ["legume"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "flax-chia-seeds",
+    "canonical_name": "Flaxseeds & Chia Seeds",
+    "aliases": ["flaxseed", "flaxseeds", "flax seeds", "alsi", "chia seeds", "chia"],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Tiny oilseeds rich in plant omega-3 (ALA), lignans, and soluble fiber.",
+    "merits": ["Excellent source of fiber and plant omega-3 fatty acids"],
+    "demerits": [
+      "Often used in small decorative amounts (<2%) in 'multigrain' crackers—check percentage"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "sesame-seeds",
+    "canonical_name": "Sesame Seeds (Til)",
+    "aliases": ["sesame", "sesame seeds", "til", "white sesame", "black sesame", "tahini"],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Oilseed rich in calcium, iron, and unsaturated fats.",
+    "merits": ["Good mineral and healthy-fat source"],
+    "demerits": ["Recognized major food allergen in many regions"],
+    "allergen_tags": ["sesame"],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "pumpkin-sunflower-seeds",
+    "canonical_name": "Pumpkin & Sunflower Seeds",
+    "aliases": ["pumpkin seeds", "pepitas", "sunflower seeds", "watermelon seeds", "magaj"],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Edible seeds providing magnesium, zinc, Vitamin E, and unsaturated fats.",
+    "merits": ["Nutrient-dense whole seeds"],
+    "demerits": ["Check added salt or sugar coatings in trail mixes"],
+    "allergen_tags": [],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "potato",
+    "canonical_name": "Potatoes / Potato Flakes",
+    "aliases": ["potato", "potatoes", "potato flakes", "dehydrated potato", "aloo"],
+    "category": "fruit_veg",
+    "processing_level": "minimally_processed",
+    "summary": "Starchy tuber forming the base of chips and extruded snacks.",
+    "merits": ["Source of potassium and Vitamin C when minimally cooked"],
+    "demerits": [
+      "High-heat frying of potatoes creates acrylamide (monitored food process contaminant) and absorbs significant frying oil"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "EFSA Scientific Opinion on Acrylamide in Food",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4104",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "tomato-paste",
+    "canonical_name": "Tomato / Tomato Paste",
+    "aliases": ["tomato", "tomatoes", "tomato paste", "tomato puree", "tomato powder"],
+    "category": "fruit_veg",
+    "processing_level": "minimally_processed",
+    "summary": "Concentrated tomato solids used in ketchups, noodle seasonings, and sauces.",
+    "merits": ["Rich in lycopene, potassium, and Vitamin C"],
+    "demerits": ["Packaged ketchups often pair tomato paste with substantial added sugar and salt"],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "mango-pulp",
+    "canonical_name": "Mango Pulp / Puree",
+    "aliases": ["mango pulp", "mango puree", "alphonso mango pulp", "mango juice"],
+    "category": "fruit_veg",
+    "processing_level": "minimally_processed",
+    "summary": "Pulped mango fruit used in packaged fruit drinks and yogurts.",
+    "merits": ["Contains carotenoids (provitamin A) and natural fruit flavour"],
+    "demerits": [
+      "In commercial mango drinks, fruit pulp is often only 10-20% with added sugar syrup and water"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "orange-juice",
+    "canonical_name": "Orange Juice (100% / Reconstituted)",
+    "aliases": ["orange juice", "orange juice from concentrate", "reconstituted orange juice"],
+    "category": "fruit_veg",
+    "processing_level": "minimally_processed",
+    "summary": "Fruit juice providing Vitamin C and potassium, though lacking whole-fruit fiber.",
+    "merits": ["Rich in Vitamin C, folate, and citrus flavonoids"],
+    "demerits": [
+      "Free sugars in liquid juice (~9 g/100 ml) digest much faster than eating a whole orange"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "dates-raisins",
+    "canonical_name": "Dates & Raisins",
+    "aliases": ["dates", "raisins", "khajoor", "kishmish", "dried grapes"],
+    "category": "fruit_veg",
+    "processing_level": "whole",
+    "summary": "Naturally sweet dried fruits used in muesli, energy bars, and biscuits.",
+    "merits": ["Retain whole-fruit fiber, potassium, and polyphenols"],
+    "demerits": [
+      "Concentrated natural sugars (~60-70% sugar by weight) — portion size matters for blood sugar"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "dehydrated-vegetables",
+    "canonical_name": "Dehydrated Vegetables (Carrot / Peas / Corn)",
+    "aliases": [
+      "dehydrated vegetables",
+      "dried vegetables",
+      "dehydrated carrot",
+      "dehydrated peas",
+      "sweet corn"
+    ],
+    "category": "fruit_veg",
+    "processing_level": "minimally_processed",
+    "summary": "Air- or freeze-dried vegetable pieces used in instant noodles and masala oats.",
+    "merits": ["Adds real vegetable micronutrients and texture"],
+    "demerits": ["Usually present in very small percentages (2-5%) in instant meals"],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Dietary Guidelines for Indians",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "onion-garlic",
+    "canonical_name": "Onion & Garlic (Fresh / Dehydrated)",
+    "aliases": [
+      "onion",
+      "onion powder",
+      "dehydrated onion",
+      "garlic",
+      "garlic powder",
+      "dehydrated garlic",
+      "pyaz",
+      "lahsun"
+    ],
+    "category": "spice_herb",
+    "processing_level": "minimally_processed",
+    "summary": "Aromatic culinary alliums providing natural savoury depth.",
+    "merits": ["Natural flavouring with prebiotic fructans and sulfur compounds"],
+    "demerits": ["High-FODMAP trigger for some individuals with IBS"],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "cocoa-solids",
+    "canonical_name": "Cocoa Solids / Cocoa Powder",
+    "aliases": ["cocoa solids", "cocoa powder", "cocoa mass", "cocoa liquor", "alkalized cocoa"],
+    "category": "cocoa_coffee_tea",
+    "processing_level": "minimally_processed",
+    "summary": "Roasted, ground cacao bean solids rich in polyphenols and minerals.",
+    "merits": ["Rich in flavanols, magnesium, iron, and dietary fiber"],
+    "demerits": [
+      "Contains small amounts of natural caffeine and theobromine; monitor heavy-metal limits in frequent dark chocolate intake"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["caffeine"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "EFSA Health Claim Opinion on Cocoa Flavanols",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/2809",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "cocoa-butter",
+    "canonical_name": "Cocoa Butter",
+    "aliases": ["cocoa butter"],
+    "category": "oil_fat",
+    "processing_level": "culinary_ingredient",
+    "summary": "Natural fat pressed from cacao beans, hallmark of authentic chocolate.",
+    "merits": [
+      "Significantly higher quality than palm-kernel 'cocoa butter substitutes' used in compound chocolate"
+    ],
+    "demerits": ["High in saturated fat (~60%, largely stearic and palmitic acids)"],
+    "allergen_tags": [],
+    "dietary_flags": ["high_saturated_fat"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "FSSAI (Food Products Standards) — Chocolate Standards",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "coffee-extract",
+    "canonical_name": "Coffee / Instant Coffee",
+    "aliases": ["coffee", "instant coffee", "coffee extract", "soluble coffee"],
+    "category": "cocoa_coffee_tea",
+    "processing_level": "minimally_processed",
+    "summary": "Roasted coffee bean extract containing natural antioxidants and caffeine.",
+    "merits": ["Rich in chlorogenic acid polyphenols"],
+    "demerits": ["Contains caffeine; limit in children and pregnancy"],
+    "allergen_tags": [],
+    "dietary_flags": ["caffeine"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "EFSA Scientific Opinion on the Safety of Caffeine",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4102",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "tea-extract",
+    "canonical_name": "Tea / Green Tea Extract",
+    "aliases": ["tea", "tea extract", "green tea extract", "black tea"],
+    "category": "cocoa_coffee_tea",
+    "processing_level": "minimally_processed",
+    "summary": "Infused tea leaf solids providing catechins and mild natural caffeine.",
+    "merits": ["Provides tea polyphenols (catechins)"],
+    "demerits": ["Bottled iced teas often add substantial sugar; contains caffeine"],
+    "allergen_tags": [],
+    "dietary_flags": ["caffeine"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "EFSA Scientific Opinion on Green Tea Catechins",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/5239",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "salt",
+    "canonical_name": "Salt / Iodized Salt",
+    "aliases": [
+      "salt",
+      "iodized salt",
+      "iodised salt",
+      "common salt",
+      "edible common salt",
+      "sea salt",
+      "rock salt",
+      "sendha namak",
+      "namak",
+      "नमक"
+    ],
+    "category": "salt_mineral",
+    "processing_level": "culinary_ingredient",
+    "summary": "Sodium chloride (~40% sodium by weight), commonly iodized in India to prevent iodine deficiency.",
+    "merits": ["Iodized salt is a vital public health source of iodine"],
+    "demerits": [
+      "Excess sodium raises blood pressure and cardiovascular risk (WHO recommends <5 g salt / <2,000 mg sodium per day)"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["sodium"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sodium intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241504836",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "black-salt",
+    "canonical_name": "Black Salt (Kala Namak)",
+    "aliases": ["black salt", "kala namak"],
+    "category": "salt_mineral",
+    "processing_level": "culinary_ingredient",
+    "summary": "Sulfurous kiln-fired rock salt used in chaat masalas and Indian snacks.",
+    "merits": ["Distinctive tangy taste in small pinches"],
+    "demerits": [
+      "Still primarily sodium chloride and contributes full sodium load toward hypertension limits"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["sodium"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sodium intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241504836",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "turmeric",
+    "canonical_name": "Turmeric (Haldi)",
+    "aliases": ["turmeric", "turmeric powder", "haldi", "हल्दी"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Traditional Indian rhizome spice providing golden colour and curcuminoids.",
+    "merits": ["Culinary antioxidant spice with natural golden colour"],
+    "demerits": ["No concerns at normal culinary spice intake"],
+    "allergen_tags": [],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "red-chilli",
+    "canonical_name": "Red Chilli / Chilli Powder",
+    "aliases": [
+      "red chilli",
+      "red chili",
+      "chilli powder",
+      "red chilli powder",
+      "lal mirch",
+      "cayenne"
+    ],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Dried Capsicum spice providing heat and natural red-orange colour.",
+    "merits": ["Natural spice flavouring without synthetic dyes"],
+    "demerits": ["May irritate reflux/gastritis in sensitive people"],
+    "allergen_tags": [],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "cumin",
+    "canonical_name": "Cumin (Jeera)",
+    "aliases": ["cumin", "cumin seeds", "cumin powder", "jeera"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Aromatic Indian seed spice used across namkeen, masalas, and snacks.",
+    "merits": ["Traditional culinary spice rich in iron and volatile oils"],
+    "demerits": ["No concerns at food intake"],
+    "allergen_tags": [],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "coriander",
+    "canonical_name": "Coriander (Dhania)",
+    "aliases": ["coriander", "coriander seeds", "coriander powder", "dhania"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Mild citrusy Indian spice staple in masala blends.",
+    "merits": ["Natural whole spice with trace dietary fiber and antioxidants"],
+    "demerits": ["Rare spice sensitivity"],
+    "allergen_tags": [],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "black-pepper",
+    "canonical_name": "Black Pepper (Kali Mirch)",
+    "aliases": ["black pepper", "pepper", "kali mirch", "white pepper"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Pungent spice containing piperine.",
+    "merits": ["Natural culinary spice"],
+    "demerits": ["No concerns at normal food levels"],
+    "allergen_tags": [],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "mixed-spices",
+    "canonical_name": "Spices & Condiments (Mixed)",
+    "aliases": [
+      "mixed spices",
+      "spices",
+      "spices & condiments",
+      "spices and condiments",
+      "masala",
+      "garam masala",
+      "ginger",
+      "cardamom",
+      "cinnamon"
+    ],
+    "category": "spice_herb",
+    "processing_level": "minimally_processed",
+    "summary": "Culinary blend of dried Indian spices and aromatics.",
+    "merits": ["Provides natural aroma and flavour"],
+    "demerits": [
+      "In commercial 'tastemaker' sachets, spices are often combined with salt, sugar, and flavour enhancers—check full sub-ingredients"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "FSSAI (Labelling and Display) Regulations, 2020 — Spice Mixes",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "vinegar",
+    "canonical_name": "Vinegar (Acetic Acid Fermentation)",
+    "aliases": ["vinegar", "synthetic vinegar", "brewed vinegar", "apple cider vinegar", "sirka"],
+    "category": "other",
+    "processing_level": "culinary_ingredient",
+    "summary": "Dilute acetic acid solution used for tanginess and natural preservation in pickles and sauces.",
+    "merits": ["Traditional culinary preservative"],
+    "demerits": ["Frequent acidic exposure can affect dental enamel"],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "FSSAI (Food Products Standards) — Vinegar",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "water",
+    "canonical_name": "Water / Carbonated Water",
+    "aliases": [
+      "water",
+      "purified water",
+      "carbonated water",
+      "mineral water",
+      "drinking water",
+      "treated water",
+      "पानी"
+    ],
+    "category": "water",
+    "processing_level": "whole",
+    "summary": "Calorie-free hydration base.",
+    "merits": ["Zero calories, zero sugar"],
+    "demerits": ["Plain water has none; carbonated water is mildly acidic"],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Dietary Guidelines for Indians",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "added-flavourings",
+    "canonical_name": "Added Flavourings (Natural / Nature-Identical / Artificial)",
+    "aliases": [
+      "artificial flavour",
+      "artificial flavouring",
+      "artificial flavouring substances",
+      "nature-identical flavouring",
+      "nature identical flavouring substances",
+      "added flavours",
+      "added flavouring",
+      "natural flavour",
+      "natural flavouring",
+      "vanillin",
+      "flavouring"
+    ],
+    "category": "flavour_extract",
+    "processing_level": "ultra_processed_marker",
+    "summary": "Concentrated aromatic chemicals or extracts used to restore or mimic taste in packaged foods.",
+    "merits": ["Consistent taste profile across batches"],
+    "demerits": [
+      "Marker of ultra-processed food (NOVA 4); 'nature-identical' and 'artificial' flavours allow low-fruit products to taste strongly of fruit or butter"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["ultra_processed_marker"],
+    "concern_level": "low",
+    "evidence_strength": "moderate",
+    "sources": [
+      {
+        "title": "FAO / Monteiro NOVA Ultra-Processed Food Markers",
+        "url": "https://www.fao.org/3/ca5644en/ca5644en.pdf",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "caffeine",
+    "canonical_name": "Caffeine",
+    "aliases": ["caffeine", "anhydrous caffeine"],
+    "category": "flavour_extract",
+    "processing_level": "ultra_processed_marker",
+    "summary": "Central nervous system stimulant naturally found in coffee/tea and added to colas and energy drinks.",
+    "merits": ["Temporary alertness in moderate adult amounts"],
+    "demerits": [
+      "Can cause jitteriness, sleep disruption, and elevated heart rate; EFSA recommends <=400 mg/day for healthy adults, <=200 mg/day in pregnancy, and <=3 mg/kg bw/day for children/adolescents"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["caffeine"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "EFSA Scientific Opinion on the Safety of Caffeine",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4102",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "yeast-extract",
+    "canonical_name": "Yeast Extract",
+    "aliases": ["yeast extract", "autolysed yeast extract"],
+    "category": "flavour_extract",
+    "processing_level": "ultra_processed_marker",
+    "summary": "Concentrated yeast proteins rich in free glutamates used to boost savoury taste.",
+    "merits": ["Provides umami depth without synthetic MSG declaration"],
+    "demerits": [
+      "Contains naturally occurring free glutamates and sodium; marker of ultra-processed seasoning"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["ultra_processed_marker"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "FAO / Monteiro NOVA Ultra-Processed Food Markers",
+        "url": "https://www.fao.org/3/ca5644en/ca5644en.pdf",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "hydrolysed-vegetable-protein",
+    "canonical_name": "Hydrolysed Vegetable / Groundnut Protein",
+    "aliases": [
+      "hydrolysed vegetable protein",
+      "hydrolyzed vegetable protein",
+      "hydrolysed groundnut protein",
+      "hydrolysed soy protein",
+      "hvp"
+    ],
+    "category": "protein",
+    "processing_level": "ultra_processed_marker",
+    "summary": "Acid- or enzyme-broken plant protein rich in free glutamates used in instant noodle tastemakers and soups.",
+    "merits": ["Delivers concentrated savoury umami taste"],
+    "demerits": [
+      "Marker of ultra-processed food (NOVA 4); check source protein (soy or groundnut/peanut) for allergens"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": ["ultra_processed_marker"],
+    "concern_level": "low",
+    "evidence_strength": "moderate",
+    "sources": [
+      {
+        "title": "FAO / Monteiro NOVA Ultra-Processed Food Markers",
+        "url": "https://www.fao.org/3/ca5644en/ca5644en.pdf",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "chicory-root-fiber",
+    "canonical_name": "Chicory Root Fiber / Inulin / FOS",
+    "aliases": [
+      "chicory root fiber",
+      "chicory root fibre",
+      "inulin",
+      "fructooligosaccharides",
+      "fos",
+      "oligofructose"
+    ],
+    "category": "starch_fiber",
+    "processing_level": "processed",
+    "summary": "Prebiotic soluble fiber extracted from chicory root, common in protein bars and low-sugar snacks.",
+    "merits": ["Increases dietary fiber without spiking blood glucose"],
+    "demerits": ["FODMAP carbohydrate that can cause gas or bloating in larger servings"],
+    "allergen_tags": [],
+    "dietary_flags": ["high_fiber"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "EFSA Health Claim Opinion on Native Chicory Inulin",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/3951",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "corn-flakes-grits",
+    "canonical_name": "Corn Grits / Maize",
+    "aliases": ["corn", "corn grits", "maize", "milled corn", "yellow corn"],
+    "category": "grain_flour",
+    "processing_level": "minimally_processed",
+    "summary": "Milled maize kernels forming the base of cornflakes and extruded corn snacks.",
+    "merits": ["Naturally gluten-free grain base"],
+    "demerits": ["Degermed corn grits used in cornflakes have low fiber and high glycemic index"],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "rice-bran",
+    "canonical_name": "Rice Bran",
+    "aliases": ["rice bran", "stabilized rice bran"],
+    "category": "starch_fiber",
+    "processing_level": "minimally_processed",
+    "summary": "Nutrient-rich outer layer of brown rice.",
+    "merits": ["Good source of dietary fiber, B vitamins, and tocotrienols"],
+    "demerits": ["No concerns at food intake"],
+    "allergen_tags": [],
+    "dietary_flags": ["high_fiber"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "desiccated-coconut",
+    "canonical_name": "Desiccated Coconut / Coconut Milk",
+    "aliases": ["coconut", "desiccated coconut", "coconut milk", "coconut cream", "coconut powder"],
+    "category": "fruit_veg",
+    "processing_level": "minimally_processed",
+    "summary": "Dried coconut kernel or pressed coconut emulsion used in biscuits, curries, and sweets.",
+    "merits": ["Whole-food coconut provides dietary fiber and manganese"],
+    "demerits": ["High in saturated fat"],
+    "allergen_tags": [],
+    "dietary_flags": ["high_saturated_fat"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "apple-juice",
+    "canonical_name": "Apple Juice / Puree",
+    "aliases": ["apple juice", "apple puree", "apple pulp", "apple"],
+    "category": "fruit_veg",
+    "processing_level": "minimally_processed",
+    "summary": "Pressed apple liquid or puree used in beverages and fruit bars.",
+    "merits": ["Provides potassium and fruit polyphenols"],
+    "demerits": ["Juice lacks whole-apple fiber and concentrates fruit sugars"],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "guava-pulp",
+    "canonical_name": "Guava Pulp / Puree",
+    "aliases": ["guava pulp", "guava puree", "pink guava pulp"],
+    "category": "fruit_veg",
+    "processing_level": "minimally_processed",
+    "summary": "Tropical fruit pulp high in Vitamin C.",
+    "merits": ["Very rich in Vitamin C and lycopene (pink guava)"],
+    "demerits": ["In commercial nectar drinks, often diluted to ~15-20% with sugar syrup"],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "lemon-juice",
+    "canonical_name": "Lemon / Lime Juice",
+    "aliases": ["lemon juice", "lime juice", "lemon juice concentrate", "nimbu"],
+    "category": "fruit_veg",
+    "processing_level": "minimally_processed",
+    "summary": "Citrus juice used for natural sourness and Vitamin C.",
+    "merits": ["Natural acidulant and Vitamin C source"],
+    "demerits": ["Acidic drinks can contribute to dental enamel wear"],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "tamarind-pulp",
+    "canonical_name": "Tamarind Pulp (Imli)",
+    "aliases": ["tamarind", "tamarind pulp", "tamarind paste", "imli"],
+    "category": "fruit_veg",
+    "processing_level": "minimally_processed",
+    "summary": "Tangy traditional Indian fruit pulp used in chutneys, sauces, and snacks.",
+    "merits": ["Natural tartness with potassium and tartaric acid"],
+    "demerits": ["Commercial tamarind chutneys often carry high sugar and salt"],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "mustard-seeds",
+    "canonical_name": "Mustard Seeds (Rai / Sarson)",
+    "aliases": ["mustard", "mustard seeds", "mustard powder", "rai"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Pungent tempering seed used in pickles, mayonnaise, and savoury mixes.",
+    "merits": ["Natural culinary spice"],
+    "demerits": ["Recognized food allergen in EU/North America (check for mustard sensitivity)"],
+    "allergen_tags": ["mustard"],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "EFSA Scientific Opinion on Allergenic Foods — Mustard",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/3894",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "asafoetida",
+    "canonical_name": "Asafoetida (Hing)",
+    "aliases": ["asafoetida", "hing", "compounded asafoetida"],
+    "category": "spice_herb",
+    "processing_level": "minimally_processed",
+    "summary": "Aromatic resin spice staple in Indian namkeen and lentil dishes.",
+    "merits": ["Distinctive savoury aroma in tiny amounts"],
+    "demerits": [
+      "Commercial 'compounded hing' is frequently diluted with wheat flour (gluten) or rice flour—celiac alert"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "moderate",
+    "sources": [
+      {
+        "title": "FSSAI (Food Products Standards) — Compounded Asafoetida",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "fenugreek",
+    "canonical_name": "Fenugreek (Methi)",
+    "aliases": ["fenugreek", "fenugreek seeds", "kasuri methi", "methi"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Bitter-aromatic Indian seed and dried leaf herb.",
+    "merits": ["Rich in galactomannan soluble fiber and saponins"],
+    "demerits": ["No concerns at culinary levels; rare legume cross-reactivity with peanuts"],
+    "allergen_tags": [],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "dry-mango-powder",
+    "canonical_name": "Dry Mango Powder (Amchur)",
+    "aliases": ["amchur", "dry mango powder", "mango powder"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Tangy spice made from dried unripe green mangoes.",
+    "merits": ["Natural fruity acidity without synthetic acids"],
+    "demerits": ["No concerns at culinary spice levels"],
+    "allergen_tags": [],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "curry-leaves",
+    "canonical_name": "Curry Leaves (Kadi Patta)",
+    "aliases": ["curry leaves", "kadi patta", "curry leaf"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Aromatic South Indian tempering leaf.",
+    "merits": ["Natural herb rich in antioxidants and carotenoids"],
+    "demerits": ["No concerns at food intake"],
+    "allergen_tags": [],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "raisin-paste-fruit-bits",
+    "canonical_name": "Candied / Tutti-Frutti Fruit Bits",
+    "aliases": ["tutti frutti", "candied papaya", "candied peel", "glazed fruit"],
+    "category": "fruit_veg",
+    "processing_level": "processed",
+    "summary": "Sugar-infused dehydrated papaya or fruit cubes often artificially coloured.",
+    "merits": ["Adds sweet texture in fruit cakes and buns"],
+    "demerits": ["Primarily added sugar syrup plus synthetic food colours (check INS codes)"],
+    "allergen_tags": [],
+    "dietary_flags": ["added_sugar"],
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "pea-protein",
+    "canonical_name": "Pea Protein Isolate",
+    "aliases": ["pea protein", "pea protein isolate", "yellow pea protein"],
+    "category": "protein",
+    "processing_level": "processed",
+    "summary": "Plant-based protein isolated from yellow split peas.",
+    "merits": ["Dairy-free, soy-free, gluten-free high-protein ingredient"],
+    "demerits": ["Sometimes paired with added sodium in savoury meat-analogue products"],
+    "allergen_tags": [],
+    "dietary_flags": ["high_protein"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "FAO Dietary Protein Quality Evaluation in Human Nutrition",
+        "url": "https://www.fao.org/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "pistachios",
+    "canonical_name": "Pistachios (Pista)",
+    "aliases": ["pistachio", "pistachios", "pista"],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Tree nut rich in fiber, potassium, and unsaturated fats.",
+    "merits": ["Whole tree nut with protein and antioxidants"],
+    "demerits": ["Tree-nut allergen"],
+    "allergen_tags": ["tree_nut"],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "walnuts",
+    "canonical_name": "Walnuts (Akhrot)",
+    "aliases": ["walnut", "walnuts", "akhrot"],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Tree nut exceptionally rich in plant omega-3 (alpha-linolenic acid).",
+    "merits": ["Strong evidence supporting cardiovascular benefits as part of a balanced diet"],
+    "demerits": ["Tree-nut allergen; calorie-dense"],
+    "allergen_tags": ["tree_nut"],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "EFSA Health Claim Opinion on Walnuts",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/2074",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "hazelnuts",
+    "canonical_name": "Hazelnuts",
+    "aliases": ["hazelnut", "hazelnuts", "hazelnut paste"],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Tree nut commonly used in chocolate spreads and pralines.",
+    "merits": ["Source of monounsaturated fat and Vitamin E"],
+    "demerits": [
+      "Tree-nut allergen; commercial hazelnut spreads often contain mostly sugar and palm oil (>70%)"
+    ],
+    "allergen_tags": ["tree_nut"],
+    "dietary_flags": ["whole_food"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "FSSAI (Labelling and Display) Regulations, 2020 — Tree Nut Allergens",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "bakers-yeast",
+    "canonical_name": "Baker's Yeast",
+    "aliases": ["yeast", "baker's yeast", "bakers yeast", "active dry yeast"],
+    "category": "ferment_culture",
+    "processing_level": "minimally_processed",
+    "summary": "Natural leavening fungus (Saccharomyces cerevisiae) for bread and crackers.",
+    "merits": ["Traditional fermentation leavening agent"],
+    "demerits": ["No concerns for the general population"],
+    "allergen_tags": [],
+    "dietary_flags": ["fermented"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "EFSA QPS Assessment of Saccharomyces cerevisiae",
+        "url": "https://www.efsa.europa.eu/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "microbial-rennet",
+    "canonical_name": "Microbial Rennet",
+    "aliases": ["microbial rennet", "vegetarian rennet", "rennet"],
+    "category": "ferment_culture",
+    "processing_level": "minimally_processed",
+    "summary": "Enzyme coagulant used to curdle milk in cheese making.",
+    "merits": ["Microbial rennet is suitable for vegetarian Indian cheese products"],
+    "demerits": ["No safety concerns in finished cheese"],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "FSSAI (Food Products Standards) — Cheese Standards",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "vitamins-minerals-premix",
+    "canonical_name": "Added Vitamins & Minerals Premix",
+    "aliases": [
+      "vitamins",
+      "minerals",
+      "vitamin premix",
+      "mineral premix",
+      "iron",
+      "folic acid",
+      "vitamin d",
+      "vitamin b12",
+      "calcium carbonate"
+    ],
+    "category": "salt_mineral",
+    "processing_level": "processed",
+    "summary": "Micronutrient fortification blend added to cereals, health drinks, and noodles.",
+    "merits": ["Helps address micronutrient gaps like iron, B12, or Vitamin D"],
+    "demerits": [
+      "Fortification does not offset high added sugar, sodium, or saturated fat in ultra-processed snacks"
+    ],
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "FSSAI Food Fortification Resource Centre",
+        "url": "https://www.fssai.gov.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "id": "egg",
+    "canonical_name": "Egg / Egg Solids",
+    "aliases": ["egg", "eggs", "whole egg", "egg powder", "egg yolk", "egg white", "albumen"],
+    "category": "protein",
+    "processing_level": "whole",
+    "summary": "Complete animal protein and natural emulsifier used in cakes, mayonnaise, and cookies.",
+    "merits": ["Complete high-biological-value protein and choline"],
+    "demerits": ["Major food allergen; non-vegetarian ingredient in Indian labelling"],
+    "allergen_tags": ["egg"],
+    "dietary_flags": ["non_vegetarian"],
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "FSSAI (Labelling and Display) Regulations, 2020 — Egg Allergen",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  }
+]

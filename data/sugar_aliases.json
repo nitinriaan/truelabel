@@ -1,0 +1,252 @@
+[
+  {
+    "canonical": "Sugar / Sucrose",
+    "aliases": [
+      "sugar",
+      "refined sugar",
+      "cane sugar",
+      "white sugar",
+      "brown sugar",
+      "sucrose",
+      "icing sugar",
+      "powdered sugar",
+      "caster sugar",
+      "cheeni",
+      "shakkar",
+      "चीनी"
+    ],
+    "type": "refined_sugar",
+    "note": "Standard added free sugar (sucrose).",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "Invert Sugar / Invert Syrup",
+    "aliases": ["invert sugar", "invert sugar syrup", "invert syrup", "inverted sugar"],
+    "type": "syrup_concentrate",
+    "note": "Free sugar syrup created by hydrolyzing sucrose into glucose and fructose.",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "Liquid Glucose / Glucose Syrup",
+    "aliases": [
+      "liquid glucose",
+      "glucose syrup",
+      "confectioners glucose",
+      "corn syrup",
+      "corn syrup solids"
+    ],
+    "type": "starch_derived_sugar",
+    "note": "Starch-derived concentrated sugar syrup widely used in biscuits, candies, and drink mixes.",
+    "sources": [
+      {
+        "title": "FSSAI (Labelling and Display) Regulations, 2020 — Added Sugars",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "High-Fructose Corn Syrup",
+    "aliases": ["high fructose corn syrup", "high-fructose corn syrup", "hfcs", "isoglucose"],
+    "type": "syrup_concentrate",
+    "note": "Industrial fructose-glucose syrup counted as added free sugar.",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "Dextrose / Glucose",
+    "aliases": ["dextrose", "dextrose monohydrate", "glucose", "d-glucose", "glucose powder"],
+    "type": "starch_derived_sugar",
+    "note": "Simple monosaccharide sugar rapidly absorbed into blood glucose.",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "Fructose",
+    "aliases": ["fructose", "crystalline fructose", "fruit sugar"],
+    "type": "refined_sugar",
+    "note": "Concentrated free sugar; metabolized primarily in the liver.",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "Maltose",
+    "aliases": ["maltose", "maltose syrup", "high maltose corn syrup"],
+    "type": "starch_derived_sugar",
+    "note": "Disaccharide sugar (two glucose units) counted as added free sugar.",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "Maltodextrin",
+    "aliases": ["maltodextrin", "corn maltodextrin", "tapioca maltodextrin"],
+    "type": "starch_derived_sugar",
+    "note": "Rapidly digested starch hydrolysate with a high glycemic index; often used in savoury snacks and drink powders.",
+    "sources": [
+      {
+        "title": "FAO / Monteiro NOVA Ultra-Processed Food Markers",
+        "url": "https://www.fao.org/3/ca5644en/ca5644en.pdf",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "Jaggery / Gur",
+    "aliases": ["jaggery", "gur", "gud", "palm jaggery", "cane jaggery", "gud powder", "गुड़"],
+    "type": "natural_free_sugar",
+    "note": "Still sugar: unrefined cane/palm sugar that retains trace minerals but counts as added free sugar with similar caloric and glycemic impact.",
+    "sources": [
+      {
+        "title": "ICMR-NIN Dietary Guidelines for Indians",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "Honey",
+    "aliases": ["honey", "shahad", "शहद"],
+    "type": "natural_free_sugar",
+    "note": "Still sugar: classified by WHO as a free sugar despite natural origin.",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "Fruit Juice Concentrate",
+    "aliases": [
+      "fruit juice concentrate",
+      "apple juice concentrate",
+      "grape juice concentrate",
+      "mango juice concentrate",
+      "concentrated fruit juice",
+      "date paste"
+    ],
+    "type": "syrup_concentrate",
+    "note": "Concentrated fruit sugars count as free sugars under WHO guidelines and are often used to sweeten 'no added sugar' products.",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "Malt Extract / Barley Malt",
+    "aliases": [
+      "malt extract",
+      "barley malt",
+      "barley malt extract",
+      "malted barley extract",
+      "malt syrup"
+    ],
+    "type": "syrup_concentrate",
+    "note": "Sugar-rich malted grain extract used for sweetness and colour in biscuits and health drinks.",
+    "sources": [
+      {
+        "title": "FSSAI (Labelling and Display) Regulations, 2020 — Added Sugars",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "Molasses / Treacle",
+    "aliases": ["molasses", "blackstrap molasses", "treacle", "golden syrup"],
+    "type": "syrup_concentrate",
+    "note": "Concentrated sugar syrup byproduct of sugar refining; counts as free sugar.",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "Rice Syrup / Date Syrup / Maple Syrup",
+    "aliases": [
+      "rice syrup",
+      "brown rice syrup",
+      "date syrup",
+      "maple syrup",
+      "agave syrup",
+      "coconut sugar",
+      "coconut palm sugar"
+    ],
+    "type": "natural_free_sugar",
+    "note": "Still sugar: alternative sweeteners and syrups that contribute free sugars.",
+    "sources": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "Lactose",
+    "aliases": ["lactose"],
+    "type": "milk_sugar",
+    "note": "Added milk sugar used as a filler, carrier, or mild sweetener.",
+    "sources": [
+      {
+        "title": "FSSAI (Labelling and Display) Regulations, 2020 — Added Sugars",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  }
+]

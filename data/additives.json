@@ -1,0 +1,1760 @@
+[
+  {
+    "ins": "100",
+    "e_number": "E100",
+    "name": "Curcumin",
+    "aliases": ["curcumin", "turmeric extract", "curcuminoids"],
+    "category": "colour",
+    "purpose": "Yellow natural pigment extracted from turmeric",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Plant-derived colour alternative to synthetic yellow dyes"],
+    "demerits": [
+      "Very high supplemental doses can rarely cause mild gastrointestinal upset; dietary amounts in food are generally well tolerated"
+    ],
+    "who_should_be_careful": [
+      "People with gallbladder obstruction taking concentrated curcumin supplements (dietary trace amounts are typically fine)"
+    ],
+    "regulatory_notes": "Permitted by FSSAI (GMP / category limits; TODO: verify exact FSSAI category MPL) and EFSA (ADI 3 mg/kg bw/day).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Curcumin (E 100)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1679",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "101",
+    "e_number": "E101",
+    "name": "Riboflavin",
+    "aliases": ["riboflavin", "vitamin b2", "lactoflavin"],
+    "category": "colour",
+    "purpose": "Yellow-orange natural colour and Vitamin B2 fortificant",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Essential B vitamin; safe across normal food intakes"],
+    "demerits": ["No known adverse health effects at food-additive levels"],
+    "who_should_be_careful": ["None at normal food intake"],
+    "regulatory_notes": "Permitted by FSSAI as natural colour and nutrient (TODO: verify exact FSSAI category MPL) and EFSA.",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Riboflavin (E 101)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/3440",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "102",
+    "e_number": "E102",
+    "name": "Tartrazine",
+    "aliases": ["tartrazine", "fd&c yellow 5", "yellow 5"],
+    "category": "colour",
+    "purpose": "Yellow synthetic azo dye",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Heat-stable, water-soluble, and uniform yellow colour"],
+    "demerits": [
+      "Part of the 'Southampton Six' colours linked in some studies to small increases in hyperactivity in sensitive children when consumed in mixtures",
+      "Can occasionally trigger mild hypersensitivity or skin reactions in sensitive individuals"
+    ],
+    "who_should_be_careful": ["Children", "People with aspirin or synthetic dye sensitivity"],
+    "regulatory_notes": "Permitted in India by FSSAI in specific categories (commonly capped at 100 ppm; TODO: verify exact category limits). Carries mandatory EU warning label under Reg. 1333/2008 ('May have an adverse effect on activity and attention in children'). EFSA ADI: 7.5 mg/kg bw/day.",
+    "sources": [
+      {
+        "title": "EFSA Scientific Opinion on Tartrazine (E 102)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1331",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "EU Regulation (EC) No 1333/2008 on Food Additives",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1333",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "104",
+    "e_number": "E104",
+    "name": "Quinoline Yellow",
+    "aliases": ["quinoline yellow"],
+    "category": "colour",
+    "purpose": "Greenish-yellow synthetic dye",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Stable bright yellow colour for confectionery and beverages"],
+    "demerits": [
+      "Part of the 'Southampton Six' colours; EFSA lowered its ADI after re-evaluation and noted high-percentile child exposure can approach or exceed the ADI"
+    ],
+    "who_should_be_careful": ["Children", "People sensitive to synthetic food dyes"],
+    "regulatory_notes": "Carries mandatory EU warning label under Reg. 1333/2008. EFSA lowered ADI to 0.5 mg/kg bw/day. TODO: verify current FSSAI permitted category status and MPL.",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Quinoline Yellow (E 104)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1329",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "EU Regulation (EC) No 1333/2008 on Food Additives",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1333",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "110",
+    "e_number": "E110",
+    "name": "Sunset Yellow FCF",
+    "aliases": ["sunset yellow", "sunset yellow fcf", "fd&c yellow 6"],
+    "category": "colour",
+    "purpose": "Orange-yellow synthetic azo dye common in mango/orange drinks and sweets",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Low-cost, light-stable orange-yellow colour"],
+    "demerits": [
+      "Part of the 'Southampton Six' colours linked in some studies to hyperactivity in sensitive children when combined with preservatives",
+      "Rare sensitivity reactions reported"
+    ],
+    "who_should_be_careful": ["Children", "People with synthetic dye sensitivity"],
+    "regulatory_notes": "Permitted by FSSAI in specified categories (commonly up to 100 ppm; TODO: verify category MPL). EU Reg. 1333/2008 requires child-activity warning label. EFSA ADI: 4 mg/kg bw/day.",
+    "sources": [
+      {
+        "title": "EFSA Reconsideration of Sunset Yellow FCF (E 110)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/3765",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "EU Regulation (EC) No 1333/2008 on Food Additives",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1333",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "122",
+    "e_number": "E122",
+    "name": "Carmoisine",
+    "aliases": ["carmoisine", "azorubine"],
+    "category": "colour",
+    "purpose": "Red-maroon synthetic azo dye",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Produces stable deep red shade after heat processing"],
+    "demerits": [
+      "Part of the 'Southampton Six' colours associated in some studies with increased hyperactivity in sensitive children when consumed in mixtures"
+    ],
+    "who_should_be_careful": ["Children", "People sensitive to azo dyes"],
+    "regulatory_notes": "Permitted by FSSAI in restricted categories (TODO: verify category MPL). EU Reg. 1333/2008 requires child-activity warning label. EFSA ADI: 4 mg/kg bw/day.",
+    "sources": [
+      {
+        "title": "EFSA Scientific Opinion on Azorubine/Carmoisine (E 122)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1332",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "124",
+    "e_number": "E124",
+    "name": "Ponceau 4R",
+    "aliases": ["ponceau 4r", "cochineal red a"],
+    "category": "colour",
+    "purpose": "Strawberry-red synthetic azo dye",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Provides vivid red hue in syrups, candies, and bakery fillings"],
+    "demerits": [
+      "Part of the 'Southampton Six' colours; EFSA lowered its ADI and noted high consumers could exceed the ADI"
+    ],
+    "who_should_be_careful": ["Children", "People with synthetic dye sensitivity"],
+    "regulatory_notes": "Permitted by FSSAI in specified categories (TODO: verify category MPL). EU Reg. 1333/2008 warning required; EFSA ADI: 0.7 mg/kg bw/day.",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Ponceau 4R (E 124)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1328",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "EU Regulation (EC) No 1333/2008 on Food Additives",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1333",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "127",
+    "e_number": "E127",
+    "name": "Erythrosine",
+    "aliases": ["erythrosine", "fd&c red 3", "red 3"],
+    "category": "colour",
+    "purpose": "Cherry-pink synthetic xanthene food dye",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Distinct pink-red shade used in candied cherries and confectionery"],
+    "demerits": [
+      "Contains high iodine content; high-dose rodent studies showed thyroid tumour effects leading to stricter limits and regulatory phase-outs in some jurisdictions"
+    ],
+    "who_should_be_careful": ["Children", "People with thyroid disorders or iodine sensitivity"],
+    "regulatory_notes": "Permitted by FSSAI in restricted categories (TODO: verify exact FSSAI category MPL); EU restricts E127 strictly to cocktail/candied cherries. JECFA/EFSA ADI: 0.1 mg/kg bw/day.",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Erythrosine (E 127)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1854",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "129",
+    "e_number": "E129",
+    "name": "Allura Red AC",
+    "aliases": ["allura red", "allura red ac", "fd&c red 40", "red 40"],
+    "category": "colour",
+    "purpose": "Orange-red synthetic azo dye",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Consistent red hue across snacks, drinks, and candies"],
+    "demerits": [
+      "Part of the 'Southampton Six' colours linked in some studies to small hyperactivity changes in sensitive children"
+    ],
+    "who_should_be_careful": ["Children", "People sensitive to synthetic azo dyes"],
+    "regulatory_notes": "EU Reg. 1333/2008 requires child-activity warning label; EFSA ADI: 7 mg/kg bw/day. TODO: verify current FSSAI category permissions.",
+    "sources": [
+      {
+        "title": "EFSA Scientific Opinion on Allura Red AC (E 129)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1327",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "EU Regulation (EC) No 1333/2008 on Food Additives",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008R1333",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "133",
+    "e_number": "E133",
+    "name": "Brilliant Blue FCF",
+    "aliases": ["brilliant blue", "brilliant blue fcf", "fd&c blue 1"],
+    "category": "colour",
+    "purpose": "Bright blue synthetic triarylmethane dye",
+    "concern_level": "low",
+    "evidence_strength": "moderate",
+    "merits": ["Poorly absorbed from the gut; generally safe within ADI"],
+    "demerits": [
+      "Synthetic cosmetic additive with no nutritional value; rare hypersensitivity reports"
+    ],
+    "who_should_be_careful": ["People avoiding synthetic food dyes"],
+    "regulatory_notes": "Permitted by FSSAI in specified food categories (TODO: verify category MPL) and EFSA (ADI 6 mg/kg bw/day).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Brilliant Blue FCF (E 133)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1853",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "150d",
+    "e_number": "E150d",
+    "name": "Caramel Colour IV (Sulfite Ammonia Caramel)",
+    "aliases": [
+      "caramel colour iv",
+      "caramel iv",
+      "sulphite ammonia caramel",
+      "sulfite ammonia caramel",
+      "caramel 150d",
+      "150d"
+    ],
+    "category": "colour",
+    "purpose": "Dark brown colour widely used in colas, noodles, and sauces",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Acid-stable dark brown hue suited to carbonated drinks"],
+    "demerits": [
+      "Manufacturing process can leave trace 4-methylimidazole (4-MEI), classified by IARC as Group 2B (possibly carcinogenic) at high doses; trace levels in drinks are regulated"
+    ],
+    "who_should_be_careful": ["Frequent high consumers of dark colas", "Children"],
+    "regulatory_notes": "Permitted by FSSAI (TODO: verify exact category MPL and 4-MEI limits). EFSA group ADI for caramel colours: 300 mg/kg bw/day (E150c/d constrained by 4-MEI/THI limits).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Caramel Colours (E 150a-d)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/2004",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "IARC Monographs — 4-Methylimidazole",
+        "url": "https://monographs.iarc.who.int/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "160a",
+    "e_number": "E160a",
+    "name": "Beta-Carotene",
+    "aliases": ["beta-carotene", "beta carotene", "carotenes"],
+    "category": "colour",
+    "purpose": "Orange-yellow natural or nature-identical pigment (provitamin A)",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Precursor to Vitamin A; widely regarded as safe at food-colour levels"],
+    "demerits": [
+      "High-dose beta-carotene supplements (not food-colour amounts) increased lung cancer risk in heavy smokers in clinical trials"
+    ],
+    "who_should_be_careful": [
+      "None at normal food-colouring levels; heavy smokers should avoid high-dose supplements"
+    ],
+    "regulatory_notes": "Permitted by FSSAI (TODO: verify category MPL) and EFSA (ADI 15 mg/kg bw/day for food uses).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Mixed Carotenes and Beta-Carotene (E 160a)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/2593",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "160b",
+    "e_number": "E160b",
+    "name": "Annatto Extracts",
+    "aliases": ["annatto", "bixin", "norbixin"],
+    "category": "colour",
+    "purpose": "Yellow-orange natural seed pigment used in butter, cheese, and snacks",
+    "concern_level": "low",
+    "evidence_strength": "moderate",
+    "merits": ["Plant-derived alternative to synthetic yellow-orange dyes"],
+    "demerits": ["Rare cases of allergic/intolerance reactions reported"],
+    "who_should_be_careful": ["People with rare documented annatto allergy"],
+    "regulatory_notes": "Permitted by FSSAI (TODO: verify category MPL) and EFSA (ADIs: 6 mg/kg bw for bixin, 0.3 mg/kg bw for norbixin).",
+    "sources": [
+      {
+        "title": "EFSA Safety Assessment of Annatto Extracts (E 160b)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4544",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "160c",
+    "e_number": "E160c",
+    "name": "Paprika Extract",
+    "aliases": ["paprika extract", "paprika oleoresin", "capsanthin", "capsorubin"],
+    "category": "colour",
+    "purpose": "Red-orange natural pigment extracted from sweet peppers",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Food-derived pigment replacing synthetic red/orange dyes in snacks and sauces"],
+    "demerits": ["No significant safety concerns at normal food intake"],
+    "who_should_be_careful": ["People with rare Capsicum/pepper allergies"],
+    "regulatory_notes": "Permitted by FSSAI (TODO: verify category MPL) and EFSA (ADI 24 mg/kg bw/day).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Paprika Extract (E 160c)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4320",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "171",
+    "e_number": "E171",
+    "name": "Titanium Dioxide",
+    "aliases": ["titanium dioxide", "tio2"],
+    "category": "colour",
+    "purpose": "Bright white pigment and opacifier in candies, chewing gum, and icings",
+    "concern_level": "high",
+    "evidence_strength": "moderate",
+    "merits": ["Strong opaque white colouring and shine"],
+    "demerits": [
+      "EFSA concluded in 2021 that E171 can no longer be considered safe as a food additive because genotoxicity concerns from nanoparticle absorption could not be ruled out"
+    ],
+    "who_should_be_careful": ["Everyone (especially children eating coated candies/gums)"],
+    "regulatory_notes": "Banned as a food additive in the EU (2022). Still permitted in India by FSSAI in specified categories under Appendix A limits (TODO: verify exact FSSAI MPLs).",
+    "sources": [
+      {
+        "title": "EFSA Safety Assessment of Titanium Dioxide (E 171)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/6585",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "200",
+    "e_number": "E200",
+    "name": "Sorbic Acid",
+    "aliases": ["sorbic acid"],
+    "category": "preservative",
+    "purpose": "Antimicrobial preservative inhibiting yeast and mould growth",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Prevents mould spoilage effectively with a favourable safety profile"],
+    "demerits": ["Rare mild skin or oral irritation at very high concentrations"],
+    "who_should_be_careful": ["None at normal food intake"],
+    "regulatory_notes": "Class II preservative permitted by FSSAI (commonly up to 1000 ppm depending on food; TODO: verify category MPL) and EFSA (group ADI 11 mg/kg bw/day).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Sorbic Acid and Sorbates (E 200-203)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4144",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "202",
+    "e_number": "E202",
+    "name": "Potassium Sorbate",
+    "aliases": ["potassium sorbate", "sorbate"],
+    "category": "preservative",
+    "purpose": "Salt of sorbic acid used to prevent mould and yeast in cheese, sauces, and baked goods",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Well-studied preservative preventing dangerous mycotoxin-producing moulds"],
+    "demerits": ["Generally well tolerated within ADI; very rare mild sensitivity reported"],
+    "who_should_be_careful": ["None at normal dietary levels"],
+    "regulatory_notes": "Permitted Class II preservative under FSSAI (TODO: verify category MPL). JECFA group ADI 0–25 mg/kg bw/day; EFSA group ADI 11 mg/kg bw/day.",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Sorbates (E 200, E 202, E 203)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4144",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "WHO/FAO JECFA Evaluation of Sorbates",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "211",
+    "e_number": "E211",
+    "name": "Sodium Benzoate",
+    "aliases": ["sodium benzoate", "benzoate"],
+    "category": "preservative",
+    "purpose": "Preservative preventing yeast and bacterial growth in acidic drinks, pickles, and sauces",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Effective microbial control in acidic liquids"],
+    "demerits": [
+      "When combined with ascorbic acid (Vitamin C) under heat/light, trace benzene can form unless formulated carefully",
+      "Included in the Southampton study mixture linked to mild hyperactivity shifts in sensitive children"
+    ],
+    "who_should_be_careful": [
+      "Children consuming multiple artificially coloured/preserved drinks",
+      "People with benzoate sensitivity"
+    ],
+    "regulatory_notes": "Permitted Class II preservative under FSSAI (commonly up to 1000 ppm in squashes/sauces; TODO: verify category MPL). JECFA & EFSA group ADI: 0–5 mg/kg bw/day.",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Benzoic Acid and Benzoates (E 210-213)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4433",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "WHO/FAO JECFA Benzoate Evaluation",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "223",
+    "e_number": "E223",
+    "name": "Sodium Metabisulphite",
+    "aliases": [
+      "sodium metabisulphite",
+      "sodium metabisulfite",
+      "metabisulphite",
+      "sulphites",
+      "sulfites"
+    ],
+    "category": "preservative",
+    "purpose": "Preservative and antioxidant preventing browning and spoilage in dried fruit, juices, and sauces",
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "merits": ["Prevents enzymatic browning and microbial spoilage"],
+    "demerits": [
+      "Can trigger severe bronchospasm or asthma attacks in sulphite-sensitive individuals",
+      "Reduces thiamine (Vitamin B1) in foods"
+    ],
+    "who_should_be_careful": ["People with asthma or sulphite allergy/sensitivity"],
+    "regulatory_notes": "Sulphites >= 10 mg/kg are a mandatory allergen declaration under FSSAI and EU rules. EFSA group ADI: 0.7 mg/kg bw/day (as SO2). TODO: verify exact FSSAI MPLs.",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Sulfur Dioxide and Sulfites (E 220-228)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4438",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "FSSAI (Labelling and Display) Regulations, 2020 — Allergens",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "250",
+    "e_number": "E250",
+    "name": "Sodium Nitrite",
+    "aliases": ["sodium nitrite", "nitrite"],
+    "category": "preservative",
+    "purpose": "Curing preservative preventing botulism and maintaining pink colour in processed meats",
+    "concern_level": "high",
+    "evidence_strength": "strong",
+    "merits": ["Strong protection against deadly Clostridium botulinum toxin in cured meats"],
+    "demerits": [
+      "Can form carcinogenic N-nitrosamines during cooking or digestion; IARC classifies ingested nitrite under endogenous nitrosation conditions as Group 2A (probably carcinogenic) and processed meat as Group 1"
+    ],
+    "who_should_be_careful": [
+      "Everyone (limit frequent processed meat intake)",
+      "Pregnant individuals",
+      "Children"
+    ],
+    "regulatory_notes": "Strictly capped globally; EFSA/JECFA ADI: 0.07 mg nitrite ion/kg bw/day. TODO: verify exact FSSAI processed meat MPL.",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Nitrites (E 249-250)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4786",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "IARC Monographs Vol. 94 & Vol. 114 — Nitrites & Processed Meat",
+        "url": "https://monographs.iarc.who.int/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "282",
+    "e_number": "E282",
+    "name": "Calcium Propionate",
+    "aliases": ["calcium propionate", "propionate"],
+    "category": "preservative",
+    "purpose": "Anti-mould preservative widely used in packaged bread and rotis/buns",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Prevents bread mould and rope spoilage effectively"],
+    "demerits": [
+      "Generally recognized as safe at permitted bakery levels; isolated anecdotal behavioural sensitivity reports lack strong clinical confirmation"
+    ],
+    "who_should_be_careful": ["None at normal bakery intake"],
+    "regulatory_notes": "Permitted Class II preservative under FSSAI in bread/bakery (commonly up to 5000 ppm; TODO: verify exact category MPL) and EFSA.",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Propionic Acid and Propionates (E 280-283)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/3779",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "300",
+    "e_number": "E300",
+    "name": "Ascorbic Acid (Vitamin C)",
+    "aliases": ["ascorbic acid", "vitamin c", "l-ascorbic acid"],
+    "category": "antioxidant",
+    "purpose": "Antioxidant and flour improver preventing oxidation and browning",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Essential nutrient (Vitamin C); protects food flavour and colour safely"],
+    "demerits": [
+      "No safety concern at food-additive levels (note: avoid pairing with sodium benzoate in acidic heat-exposed drinks)"
+    ],
+    "who_should_be_careful": ["None at normal dietary intake"],
+    "regulatory_notes": "Permitted under GMP by FSSAI, EFSA, and JECFA (ADI not specified).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Ascorbic Acid (E 300)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4087",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "307",
+    "e_number": "E307",
+    "name": "Tocopherols (Vitamin E)",
+    "aliases": ["tocopherol", "tocopherols", "alpha-tocopherol", "mixed tocopherols", "vitamin e"],
+    "category": "antioxidant",
+    "purpose": "Fat-soluble antioxidant preventing rancidity in oils and snacks",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Natural/nature-identical Vitamin E antioxidant replacing synthetic BHA/TBHQ"],
+    "demerits": ["Safe at food-additive levels"],
+    "who_should_be_careful": ["None at food-additive intake"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA (re-evaluated with no safety concern at reported food uses).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Tocopherols (E 306-309)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4247",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "319",
+    "e_number": "E319",
+    "name": "TBHQ (Tertiary-Butylhydroquinone)",
+    "aliases": ["tbhq", "tertiary butylhydroquinone", "tert-butylhydroquinone"],
+    "category": "antioxidant",
+    "purpose": "Synthetic antioxidant protecting frying oils, instant noodles, and fried snacks from rancidity",
+    "concern_level": "high",
+    "evidence_strength": "moderate",
+    "merits": ["Very effective at extending shelf life of polyunsaturated frying oils"],
+    "demerits": [
+      "EFSA exposure estimates noted children frequently consuming fried snacks/baked goods can approach or exceed the ADI",
+      "Some animal and in-vitro studies suggest potential immune-system modulation at elevated doses"
+    ],
+    "who_should_be_careful": [
+      "Children",
+      "Frequent consumers of packaged fried snacks and instant noodles"
+    ],
+    "regulatory_notes": "Permitted by FSSAI in oils/fats (commonly capped around 200 ppm; TODO: verify category MPL). EFSA/JECFA ADI: 0.7 mg/kg bw/day.",
+    "sources": [
+      {
+        "title": "EFSA Opinion on Tertiary-Butylhydroquinone (TBHQ, E 319)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/84",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "EFSA Revised Exposure Assessment for TBHQ",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4366",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "320",
+    "e_number": "E320",
+    "name": "BHA (Butylated Hydroxyanisole)",
+    "aliases": ["bha", "butylated hydroxyanisole"],
+    "category": "antioxidant",
+    "purpose": "Synthetic antioxidant preventing fat oxidation in snacks, oils, and cereals",
+    "concern_level": "high",
+    "evidence_strength": "moderate",
+    "merits": ["Prevents lipid rancidity and off-flavours"],
+    "demerits": [
+      "Classified by IARC as Group 2B (possibly carcinogenic to humans) based on high-dose rodent forestomach tumours (EFSA considers rodent forestomach mechanism low-relevance to humans at permitted food levels)"
+    ],
+    "who_should_be_careful": ["Consumers preferring to minimize synthetic antioxidants"],
+    "regulatory_notes": "Permitted in India by FSSAI in specified fats/foods (TODO: verify MPL). EFSA revised ADI: 1.0 mg/kg bw/day; JECFA ADI: 0–0.5 mg/kg bw/day.",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Butylated Hydroxyanisole (BHA, E 320)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/2392",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "IARC Monographs — Butylated Hydroxyanisole",
+        "url": "https://monographs.iarc.who.int/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "321",
+    "e_number": "E321",
+    "name": "BHT (Butylated Hydroxytoluene)",
+    "aliases": ["bht", "butylated hydroxytoluene"],
+    "category": "antioxidant",
+    "purpose": "Synthetic antioxidant used in fats, oils, and dry cereals",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Prevents oxidative spoilage of fats"],
+    "demerits": [
+      "Tight ADI (0.25 mg/kg bw/day) based on liver and thyroid weight effects in animal studies; limited endocrine debate at high doses"
+    ],
+    "who_should_be_careful": ["High-intake consumers of processed snacks"],
+    "regulatory_notes": "Permitted by FSSAI in specified categories (TODO: verify MPL). EFSA ADI: 0.25 mg/kg bw/day; JECFA ADI: 0–0.3 mg/kg bw/day.",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Butylated Hydroxytoluene (BHT, E 321)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/2588",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "322",
+    "e_number": "E322",
+    "name": "Lecithins (Soy / Sunflower)",
+    "aliases": [
+      "lecithin",
+      "lecithins",
+      "soy lecithin",
+      "soya lecithin",
+      "sunflower lecithin",
+      "322(i)"
+    ],
+    "category": "emulsifier",
+    "purpose": "Natural phospholipid emulsifier keeping chocolate, biscuits, and spreads smooth",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": [
+      "Naturally occurring phospholipid; widely considered safe with no numerical ADI needed"
+    ],
+    "demerits": [
+      "When derived from soy, can carry trace soy protein (relevant for severe soy allergy, though refined lecithin is often tolerated)"
+    ],
+    "who_should_be_careful": ["People with severe soy allergy (when soy-derived)"],
+    "regulatory_notes": "Permitted under GMP by FSSAI, EFSA, and JECFA.",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Lecithins (E 322)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4742",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "330",
+    "e_number": "E330",
+    "name": "Citric Acid",
+    "aliases": ["citric acid"],
+    "category": "acidity_regulator",
+    "purpose": "Common organic acid for tartness, pH control, and preservation",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Naturally occurring in citrus fruits; safe across normal dietary intakes"],
+    "demerits": ["Frequent sipping of acidic drinks can contribute to dental enamel erosion"],
+    "who_should_be_careful": [
+      "People with sensitive tooth enamel (regarding frequent acidic drinks)"
+    ],
+    "regulatory_notes": "Permitted under GMP by FSSAI, EFSA, and JECFA.",
+    "sources": [
+      {
+        "title": "WHO/FAO JECFA Evaluation of Citric Acid",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "331",
+    "e_number": "E331",
+    "name": "Sodium Citrates",
+    "aliases": ["sodium citrate", "sodium citrates", "trisodium citrate", "331(iii)"],
+    "category": "acidity_regulator",
+    "purpose": "Buffering agent and emulsifying salt in beverages and processed cheese",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Safe buffering salt derived from citric acid"],
+    "demerits": ["Contributes small amounts of sodium"],
+    "who_should_be_careful": ["People on strict sodium-restricted diets"],
+    "regulatory_notes": "Permitted by FSSAI, EFSA, and JECFA (ADI not specified).",
+    "sources": [
+      {
+        "title": "WHO/FAO JECFA Evaluation of Sodium Citrates",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "338",
+    "e_number": "E338",
+    "name": "Phosphoric Acid",
+    "aliases": ["phosphoric acid", "orthophosphoric acid"],
+    "category": "acidity_regulator",
+    "purpose": "Sharp acidifying agent used primarily in cola soft drinks",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Delivers crisp acidity and prevents microbial spoilage in colas"],
+    "demerits": [
+      "Inorganic phosphate additives are readily absorbed; high total phosphate intake is a concern for people with chronic kidney disease and may affect calcium/bone balance if dairy intake is low",
+      "Can erode tooth enamel"
+    ],
+    "who_should_be_careful": [
+      "People with kidney disease",
+      "People at risk of osteoporosis",
+      "Children"
+    ],
+    "regulatory_notes": "EFSA established a group ADI of 40 mg/kg bw/day (expressed as phosphorus). Permitted by FSSAI in beverages (TODO: verify exact MPL).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Phosphates (E 338-341, E 343, E 450-452)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/5674",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "407",
+    "e_number": "E407",
+    "name": "Carrageenan",
+    "aliases": ["carrageenan"],
+    "category": "stabilizer_thickener",
+    "purpose": "Seaweed-derived thickener and gelling agent in flavoured milks, ice creams, and sauces",
+    "concern_level": "moderate",
+    "evidence_strength": "limited",
+    "merits": [
+      "Plant/seaweed-derived hydrocolloid giving creamy suspension in chocolate milk and dairy analogues"
+    ],
+    "demerits": [
+      "Some animal and limited human studies suggest potential gut-inflammation effects (degraded carrageenan/poligeenan is distinct and harmful, while food-grade safety remains debated)"
+    ],
+    "who_should_be_careful": [
+      "People with inflammatory bowel conditions (IBD) who notice sensitivity"
+    ],
+    "regulatory_notes": "Permitted by FSSAI and EFSA (ADI 75 mg/kg bw/day interim pending molecular-weight data).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Carrageenan (E 407)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/5238",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "412",
+    "e_number": "E412",
+    "name": "Guar Gum",
+    "aliases": ["guar gum"],
+    "category": "stabilizer_thickener",
+    "purpose": "Soluble-fiber thickener extracted from guar beans (widely grown in India)",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Plant-derived soluble fiber; EFSA found no safety concern at food-additive levels"],
+    "demerits": ["Large amounts can cause mild bloating or gas in sensitive people"],
+    "who_should_be_careful": ["People with sensitive digestion or IBS (for high intakes)"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA (no numerical ADI needed).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Guar Gum (E 412)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4669",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "415",
+    "e_number": "E415",
+    "name": "Xanthan Gum",
+    "aliases": ["xanthan gum"],
+    "category": "stabilizer_thickener",
+    "purpose": "Fermentation-derived thickener and stabilizer for sauces, dressings, and gluten-free baking",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": [
+      "Effective texture stabilizer; EFSA concluded no safety concern for the general population"
+    ],
+    "demerits": ["Very high intakes can have mild laxative/bloating effects"],
+    "who_should_be_careful": ["Infants (restricted in specialized infant formulas)"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA (no numerical ADI needed for general foods).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Xanthan Gum (E 415)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4909",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "433",
+    "e_number": "E433",
+    "name": "Polysorbate 80",
+    "aliases": ["polysorbate 80", "tween 80"],
+    "category": "emulsifier",
+    "purpose": "Synthetic surfactant emulsifier used in ice creams, sauces, and flavour emulsions",
+    "concern_level": "moderate",
+    "evidence_strength": "limited",
+    "merits": ["Keeps oil-water mixtures and ice cream melt resistance stable"],
+    "demerits": [
+      "Some animal studies suggest high intakes of synthetic emulsifiers like polysorbate 80 may alter gut mucus and microbiome composition; clinical relevance in typical human diets is still being investigated"
+    ],
+    "who_should_be_careful": ["People with inflammatory bowel symptoms"],
+    "regulatory_notes": "Permitted by FSSAI (TODO: verify category MPL) and EFSA (group ADI 25 mg/kg bw/day).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Polysorbates (E 432-436)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4152",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "440",
+    "e_number": "E440",
+    "name": "Pectins",
+    "aliases": ["pectin", "pectins", "fruit pectin"],
+    "category": "stabilizer_thickener",
+    "purpose": "Fruit-derived gelling fiber used in jams, jellies, and fruit drinks",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Natural soluble dietary fiber from apples and citrus peel"],
+    "demerits": ["No adverse effects at normal food levels"],
+    "who_should_be_careful": ["None at normal dietary intake"],
+    "regulatory_notes": "Permitted under GMP by FSSAI, EFSA, and JECFA.",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Pectins (E 440i, E 440ii)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4866",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "451",
+    "e_number": "E451",
+    "name": "Triphosphates (Sodium / Potassium Tripolyphosphate)",
+    "aliases": ["triphosphate", "triphosphates", "sodium tripolyphosphate", "451(i)"],
+    "category": "stabilizer_thickener",
+    "purpose": "Water-binding and emulsifying salt used in noodles, processed cheese, and meat",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Improves noodle elasticity and moisture retention"],
+    "demerits": [
+      "Adds highly absorbable inorganic phosphate; EFSA noted high-end consumers (especially children) can exceed the phosphate group ADI"
+    ],
+    "who_should_be_careful": ["People with kidney disease", "Children"],
+    "regulatory_notes": "EFSA phosphate group ADI: 40 mg/kg bw/day (as phosphorus). Permitted by FSSAI in specific categories (TODO: verify MPL).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Phosphates (E 338-341, E 343, E 450-452)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/5674",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "466",
+    "e_number": "E466",
+    "name": "Carboxymethyl Cellulose (CMC)",
+    "aliases": [
+      "carboxymethyl cellulose",
+      "cmc",
+      "cellulose gum",
+      "sodium carboxymethyl cellulose"
+    ],
+    "category": "stabilizer_thickener",
+    "purpose": "Modified plant-cellulose thickener in ice cream, fruit drinks, and sauces",
+    "concern_level": "moderate",
+    "evidence_strength": "limited",
+    "merits": ["Effective viscosity and pulp suspension stabilizer"],
+    "demerits": [
+      "A small human feeding study and animal models suggest high doses may alter gut microbiota and mucus thickness; normal dietary risks remain uncertain"
+    ],
+    "who_should_be_careful": ["People with IBD or sensitive gut"],
+    "regulatory_notes": "Permitted by FSSAI (TODO: verify MPL) and EFSA (ongoing follow-up assessments).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Celluloses (E 460-469)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/5047",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "471",
+    "e_number": "E471",
+    "name": "Mono- and Diglycerides of Fatty Acids",
+    "aliases": [
+      "mono- and diglycerides",
+      "mono and diglycerides",
+      "mono- and diglycerides of fatty acids",
+      "emulsifier 471"
+    ],
+    "category": "emulsifier",
+    "purpose": "Fat-derived emulsifier improving crumb softness and oil stability in biscuits, bread, and ice cream",
+    "concern_level": "low",
+    "evidence_strength": "moderate",
+    "merits": [
+      "Digested similarly to dietary fats; EFSA found no safety concern at reported food uses"
+    ],
+    "demerits": [
+      "Marker of ultra-processed formulation (NOVA 4); some observational studies explore links between total emulsifier intake and metabolic/cardiovascular risk"
+    ],
+    "who_should_be_careful": [
+      "People avoiding animal-derived fats (can be plant- or animal-sourced unless marked veg)"
+    ],
+    "regulatory_notes": "Permitted by FSSAI and EFSA (no numerical ADI needed; ongoing monitoring of process contaminants).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Mono- and Diglycerides of Fatty Acids (E 471)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/5045",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "476",
+    "e_number": "E476",
+    "name": "Polyglycerol Polyricinoleate (PGPR)",
+    "aliases": [
+      "pgpr",
+      "polyglycerol polyricinoleate",
+      "polyglycerol esters of interesterified ricinoleic acid"
+    ],
+    "category": "emulsifier",
+    "purpose": "Emulsifier reducing chocolate viscosity so less cocoa butter is required",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Safe at permitted chocolate levels"],
+    "demerits": ["Often signals substitution of cocoa butter in cheaper compound chocolates"],
+    "who_should_be_careful": ["None at normal dietary intake"],
+    "regulatory_notes": "Permitted by FSSAI (TODO: verify MPL) and EFSA (ADI raised to 25 mg/kg bw/day in 2017).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Polyglycerol Polyricinoleate (E 476)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4743",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "500",
+    "e_number": "E500",
+    "name": "Sodium Carbonates (Baking Soda)",
+    "aliases": [
+      "sodium bicarbonate",
+      "baking soda",
+      "sodium carbonate",
+      "500(ii)",
+      "raising agent 500"
+    ],
+    "category": "raising_agent",
+    "purpose": "Leavening agent and acidity regulator in biscuits, cakes, and snacks",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Standard culinary baking soda; well-established safety"],
+    "demerits": ["Contributes small amounts of sodium"],
+    "who_should_be_careful": ["People on strict sodium-restricted diets"],
+    "regulatory_notes": "Permitted under GMP by FSSAI, EFSA, and JECFA.",
+    "sources": [
+      {
+        "title": "WHO/FAO JECFA Evaluation of Sodium Carbonates",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "503",
+    "e_number": "E503",
+    "name": "Ammonium Carbonates",
+    "aliases": ["ammonium bicarbonate", "ammonium carbonate", "503(ii)"],
+    "category": "raising_agent",
+    "purpose": "Baking leavening agent giving crispness to biscuits and crackers",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Decomposes during baking into volatile gases without leaving sodium"],
+    "demerits": ["No significant safety concern at normal biscuit intake"],
+    "who_should_be_careful": ["None at normal dietary intake"],
+    "regulatory_notes": "Permitted under GMP by FSSAI, EFSA, and JECFA.",
+    "sources": [
+      {
+        "title": "WHO/FAO JECFA Evaluation of Ammonium Carbonates",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "551",
+    "e_number": "E551",
+    "name": "Silicon Dioxide",
+    "aliases": ["silicon dioxide", "amorphous silica", "anti-caking agent 551"],
+    "category": "anti_caking",
+    "purpose": "Anti-caking agent keeping spice mixes, soup powders, and drink mixes free-flowing",
+    "concern_level": "low",
+    "evidence_strength": "moderate",
+    "merits": ["Prevents moisture clumping in powdered mixes"],
+    "demerits": [
+      "EFSA is periodically reviewing particle-size / nano-fraction characterization data"
+    ],
+    "who_should_be_careful": ["None established at typical food-additive levels"],
+    "regulatory_notes": "Permitted by FSSAI (TODO: verify MPL) and EFSA (2018 re-evaluation found no safety concern for conventional E551 while requesting nanoparticle characterization).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Silicon Dioxide (E 551)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/5088",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "621",
+    "e_number": "E621",
+    "name": "Monosodium Glutamate (MSG)",
+    "aliases": ["msg", "monosodium glutamate", "flavour enhancer 621"],
+    "category": "flavour_enhancer",
+    "purpose": "Umami flavour enhancer in noodles, chips, soups, and seasonings",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Provides savoury umami taste while allowing lower total salt in some recipes"],
+    "demerits": [
+      "Rare sensitive individuals report transient mild symptoms (headache/flushing) after very large unbuffered doses; controlled trials have not shown consistent adverse effects at normal food levels"
+    ],
+    "who_should_be_careful": [
+      "People with documented glutamate sensitivity",
+      "People limiting total sodium (contains ~12% sodium)"
+    ],
+    "regulatory_notes": "Permitted by FSSAI in specified categories with label declaration rules (TODO: verify MPL). EFSA group ADI for glutamates: 30 mg/kg bw/day; JECFA ADI: not specified.",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Glutamic Acid and Glutamates (E 620-625)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4910",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "627",
+    "e_number": "E627",
+    "name": "Disodium Guanylate",
+    "aliases": ["disodium guanylate", "guanylate", "flavour enhancer 627"],
+    "category": "flavour_enhancer",
+    "purpose": "Purine nucleotide flavour enhancer boosting savoury taste in masala chips and instant noodles",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Synergistically boosts savoury taste at tiny concentrations"],
+    "demerits": [
+      "Metabolized to uric acid; high intakes are generally discouraged in gout/hyperuricemia, though food-additive levels are very small"
+    ],
+    "who_should_be_careful": ["People with severe gout (for frequent high-intake savoury snacks)"],
+    "regulatory_notes": "Permitted by FSSAI (TODO: verify MPL) and JECFA (ADI not specified).",
+    "sources": [
+      {
+        "title": "WHO/FAO JECFA Evaluation of Disodium 5'-Guanylate",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "631",
+    "e_number": "E631",
+    "name": "Disodium Inosinate",
+    "aliases": ["disodium inosinate", "inosinate", "flavour enhancer 631"],
+    "category": "flavour_enhancer",
+    "purpose": "Purine nucleotide flavour enhancer paired with 627 in instant noodles and savoury snacks",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Enhances umami taste at minimal levels"],
+    "demerits": ["Metabolized to purines/uric acid; typically minimal amounts in food"],
+    "who_should_be_careful": ["People with gout/hyperuricemia (for high consumption)"],
+    "regulatory_notes": "Permitted by FSSAI (TODO: verify MPL) and JECFA (ADI not specified).",
+    "sources": [
+      {
+        "title": "WHO/FAO JECFA Evaluation of Disodium 5'-Inosinate",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "924",
+    "e_number": "E924",
+    "name": "Potassium Bromate",
+    "aliases": ["potassium bromate", "bromate"],
+    "category": "flour_treatment",
+    "purpose": "Legacy oxidising flour improver (prohibited in India)",
+    "concern_level": "high",
+    "evidence_strength": "strong",
+    "merits": [
+      "Strengthened dough elasticity in industrial baking (replaced by safer enzymes/ascorbic acid)"
+    ],
+    "demerits": [
+      "Classified by IARC as Group 2B (possibly carcinogenic to humans) due to kidney and thyroid tumours in rodent studies; residual bromate can persist after baking"
+    ],
+    "who_should_be_careful": ["Everyone (banned in India, EU, and UK)"],
+    "regulatory_notes": "Banned/prohibited by FSSAI in India since June 2016.",
+    "sources": [
+      {
+        "title": "FSSAI Notification Removing Potassium Bromate (2016)",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "IARC Monographs — Potassium Bromate",
+        "url": "https://monographs.iarc.who.int/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "950",
+    "e_number": "E950",
+    "name": "Acesulfame Potassium (Ace-K)",
+    "aliases": ["acesulfame potassium", "acesulfame k", "ace-k", "acesulfame-k"],
+    "category": "sweetener",
+    "purpose": "Zero-calorie artificial sweetener (~200x sweeter than sugar) often blended with aspartame or sucralose",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Reduces added sugar and calorie load without raising blood glucose"],
+    "demerits": [
+      "WHO advises against long-term reliance on non-sugar sweeteners for weight control; some observational studies examine associations with metabolic/gut responses"
+    ],
+    "who_should_be_careful": ["Children", "Pregnant individuals (moderate intake within ADI)"],
+    "regulatory_notes": "Permitted by FSSAI in specified products with mandatory sweetener declarations (TODO: verify MPL). EFSA ADI: 9 mg/kg bw/day; JECFA ADI: 0–15 mg/kg bw/day.",
+    "sources": [
+      {
+        "title": "WHO Guideline: Use of Non-Sugar Sweeteners (2023)",
+        "url": "https://www.who.int/publications/i/item/9789240073616",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "WHO/FAO JECFA Acesulfame K Evaluation",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "951",
+    "e_number": "E951",
+    "name": "Aspartame",
+    "aliases": ["aspartame"],
+    "category": "sweetener",
+    "purpose": "Low-calorie artificial sweetener (~200x sweeter than sugar) in diet colas and sugar-free products",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Lowers sugar and calorie content"],
+    "demerits": [
+      "Classified by IARC in 2023 as Group 2B (possibly carcinogenic to humans) based on limited evidence, while JECFA simultaneously reaffirmed the ADI of 0–40 mg/kg bw/day as safe within limits",
+      "Contains phenylalanine"
+    ],
+    "who_should_be_careful": [
+      "People with phenylketonuria (PKU) — must avoid",
+      "Children",
+      "Heavy daily diet-soda consumers"
+    ],
+    "regulatory_notes": "Permitted by FSSAI with mandatory 'Contains Aspartame — Not recommended for children / Phenylketonurics' warning (TODO: verify exact FSSAI label text). JECFA & EFSA ADI: 40 mg/kg bw/day.",
+    "sources": [
+      {
+        "title": "WHO / IARC / JECFA Joint Aspartame Hazard and Risk Assessment (2023)",
+        "url": "https://www.who.int/news/item/14-07-2023-aspartame-hazard-and-risk-assessment-results-released",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "EFSA Scientific Opinion on Aspartame (E 951)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/3496",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "954",
+    "e_number": "E954",
+    "name": "Saccharin",
+    "aliases": ["saccharin", "sodium saccharin"],
+    "category": "sweetener",
+    "purpose": "Zero-calorie artificial sweetener (~300-400x sweeter than sugar)",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Heat-stable, non-glycemic sweetener"],
+    "demerits": [
+      "Metallic/bitter aftertaste; WHO advises against non-sugar sweeteners for long-term weight control; ongoing microbiome research"
+    ],
+    "who_should_be_careful": ["Children", "Pregnant individuals"],
+    "regulatory_notes": "Permitted by FSSAI in specified categories with sweetener labelling (TODO: verify MPL). EFSA recently revised ADI up to 9 mg/kg bw/day (2024); JECFA ADI: 0–5 mg/kg bw/day.",
+    "sources": [
+      {
+        "title": "WHO/FAO JECFA Evaluation of Saccharin",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "WHO Guideline: Use of Non-Sugar Sweeteners (2023)",
+        "url": "https://www.who.int/publications/i/item/9789240073616",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "955",
+    "e_number": "E955",
+    "name": "Sucralose",
+    "aliases": ["sucralose"],
+    "category": "sweetener",
+    "purpose": "Zero-calorie chlorinated artificial sweetener (~600x sweeter than sugar) common in protein bars and diet drinks",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Heat-stable and sugar-like taste without raising blood sugar acutely"],
+    "demerits": [
+      "Some studies suggest high heat (baking) can generate chloropropanols and some research investigates possible gut-microbiome or insulin-response effects; WHO advises against non-sugar sweeteners for weight control"
+    ],
+    "who_should_be_careful": ["Children", "People relying heavily on sugar-free snacks daily"],
+    "regulatory_notes": "Permitted by FSSAI with mandatory sweetener label notice (TODO: verify MPL). EFSA & JECFA ADI: 0–15 mg/kg bw/day.",
+    "sources": [
+      {
+        "title": "WHO Guideline: Use of Non-Sugar Sweeteners (2023)",
+        "url": "https://www.who.int/publications/i/item/9789240073616",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "WHO/FAO JECFA Sucralose Evaluation",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "960",
+    "e_number": "E960",
+    "name": "Steviol Glycosides (Stevia)",
+    "aliases": ["steviol glycosides", "stevia", "stevia extract", "rebiana"],
+    "category": "sweetener",
+    "purpose": "Plant-extracted high-intensity non-caloric sweetener",
+    "concern_level": "low",
+    "evidence_strength": "moderate",
+    "merits": ["Plant-derived zero-calorie sweetener with minimal acute glycemic impact"],
+    "demerits": [
+      "WHO advises that non-sugar sweeteners including stevia do not confer long-term weight-loss benefits for non-diabetics"
+    ],
+    "who_should_be_careful": [
+      "People expecting automatic weight loss solely from sweetened diet products"
+    ],
+    "regulatory_notes": "Permitted by FSSAI (TODO: verify MPL). EFSA & JECFA ADI: 0–4 mg/kg bw/day (expressed as steviol equivalents).",
+    "sources": [
+      {
+        "title": "EFSA Safety Evaluation of Steviol Glycosides (E 960)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/1537",
+        "retrieved": "2026-12-01"
+      },
+      {
+        "title": "WHO Guideline: Use of Non-Sugar Sweeteners (2023)",
+        "url": "https://www.who.int/publications/i/item/9789240073616",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "1442",
+    "e_number": "E1442",
+    "name": "Hydroxypropyl Distarch Phosphate (Modified Starch)",
+    "aliases": [
+      "modified starch",
+      "modified corn starch",
+      "modified tapioca starch",
+      "hydroxypropyl distarch phosphate",
+      "1412",
+      "1422",
+      "1442"
+    ],
+    "category": "stabilizer_thickener",
+    "purpose": "Chemically modified starch thickener resisting heat, acid, and freeze-thaw separation in sauces and noodles",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Digestible starch thickener; EFSA found no safety concern at food-additive levels"],
+    "demerits": ["Indicator of ultra-processed formulation (NOVA 4) with minimal micronutrients"],
+    "who_should_be_careful": ["People monitoring refined-carbohydrate intake"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA (no numerical ADI needed).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Modified Starches (E 1404-1452)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4911",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "1520",
+    "e_number": "E1520",
+    "name": "Propylene Glycol",
+    "aliases": ["propylene glycol", "propane-1,2-diol"],
+    "category": "humectant",
+    "purpose": "Carrier solvent for flavourings and moisture-retaining humectant in cakes and drinks",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Keeps flavour extracts dissolved and baked goods moist"],
+    "demerits": [
+      "EFSA noted toddlers and young children consuming multiple flavoured processed foods could occasionally approach the ADI"
+    ],
+    "who_should_be_careful": [
+      "Infants and toddlers",
+      "People with impaired kidney or liver function"
+    ],
+    "regulatory_notes": "Permitted by FSSAI in specified categories (TODO: verify MPL). EFSA & JECFA ADI: 25 mg/kg bw/day.",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Propane-1,2-diol (E 1520)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/5235",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "296",
+    "e_number": "E296",
+    "name": "Malic Acid",
+    "aliases": ["malic acid"],
+    "category": "acidity_regulator",
+    "purpose": "Fruit-like souring acid used in candies, fruit drinks, and snacks",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Naturally abundant in apples; safe at food-additive levels"],
+    "demerits": ["Sour candies/drinks can erode tooth enamel with frequent exposure"],
+    "who_should_be_careful": ["People with dental sensitivity"],
+    "regulatory_notes": "Permitted under GMP by FSSAI, EFSA, and JECFA.",
+    "sources": [
+      {
+        "title": "WHO/FAO JECFA Evaluation of Malic Acid",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "270",
+    "e_number": "E270",
+    "name": "Lactic Acid",
+    "aliases": ["lactic acid"],
+    "category": "acidity_regulator",
+    "purpose": "Mild organic acid used for tanginess and pH control in dairy, pickles, and snacks",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Naturally produced during curd/yogurt fermentation; safe for adults and children"],
+    "demerits": ["No significant adverse effects in general foods"],
+    "who_should_be_careful": ["None at normal dietary intake"],
+    "regulatory_notes": "Permitted under GMP by FSSAI and JECFA.",
+    "sources": [
+      {
+        "title": "WHO/FAO JECFA Evaluation of Lactic Acid",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "334",
+    "e_number": "E334",
+    "name": "Tartaric Acid",
+    "aliases": ["tartaric acid", "l(+)-tartaric acid"],
+    "category": "acidity_regulator",
+    "purpose": "Acidulant used in tamarind/fruit-flavoured snacks, drinks, and baking powders",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Naturally present in grapes and tamarind"],
+    "demerits": [
+      "Excessive concentrated intake can cause GI irritation; safe at food-additive levels"
+    ],
+    "who_should_be_careful": ["None at normal food levels"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA (ADI 240 mg/kg bw/day for L(+)-tartaric acid).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Tartaric Acid (E 334)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/6030",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "422",
+    "e_number": "E422",
+    "name": "Glycerol (Glycerin)",
+    "aliases": ["glycerol", "glycerin", "vegetable glycerin"],
+    "category": "humectant",
+    "purpose": "Moisture-retaining humectant used in protein bars, soft cakes, and icings",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Natural sugar alcohol backbone of triglycerides; safe at normal food levels"],
+    "demerits": ["Very large doses can cause mild laxative effects or thirst"],
+    "who_should_be_careful": ["People sensitive to sugar alcohols in large quantities"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA (no numerical ADI needed).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Glycerol (E 422)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4720",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "450",
+    "e_number": "E450",
+    "name": "Diphosphates (Acid Sodium Pyrophosphate)",
+    "aliases": [
+      "diphosphate",
+      "diphosphates",
+      "disodium diphosphate",
+      "sodium acid pyrophosphate",
+      "450(i)"
+    ],
+    "category": "raising_agent",
+    "purpose": "Baking-powder leavening acid and noodle/potato texture stabilizer",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Provides controlled rise in baked goods"],
+    "demerits": [
+      "Adds inorganic phosphate; cumulative phosphate load matters for people with kidney disease"
+    ],
+    "who_should_be_careful": ["People with chronic kidney disease"],
+    "regulatory_notes": "EFSA phosphate group ADI: 40 mg/kg bw/day (as phosphorus). Permitted by FSSAI (TODO: verify MPL).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Phosphates (E 338-341, E 343, E 450-452)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/5674",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "472e",
+    "e_number": "E472e",
+    "name": "DATEM (Diacetyl Tartaric Acid Esters of Mono- and Diglycerides)",
+    "aliases": ["datem", "472e", "e472e", "diacetyltartaric and fatty acid esters of glycerol"],
+    "category": "emulsifier",
+    "purpose": "Dough-strengthening emulsifier widely used in packaged bread, buns, and biscuits",
+    "concern_level": "low",
+    "evidence_strength": "moderate",
+    "merits": ["Improves bread volume and shelf softness"],
+    "demerits": [
+      "Ultra-processing marker (NOVA 4); high tartaric acid ester intakes were reviewed by EFSA with a numeric ADI"
+    ],
+    "who_should_be_careful": ["Consumers minimizing ultra-processed bakery goods"],
+    "regulatory_notes": "Permitted by FSSAI (TODO: verify MPL) and EFSA (ADI 240 mg/kg bw/day as tartaric acid).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of E 472e (DATEM)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/6032",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "481",
+    "e_number": "E481",
+    "name": "Sodium Stearoyl-2-Lactylate (SSL)",
+    "aliases": ["sodium stearoyl lactylate", "ssl", "481(i)", "sodium stearoyl-2-lactylate"],
+    "category": "emulsifier",
+    "purpose": "Dough conditioner and emulsifier in packaged breads, biscuits, and coffee creamers",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Maintains softness in commercial bread and biscuits"],
+    "demerits": ["Ultra-processing marker (NOVA 4)"],
+    "who_should_be_careful": ["Consumers minimizing ultra-processed foods"],
+    "regulatory_notes": "Permitted by FSSAI (TODO: verify MPL) and EFSA (group ADI 22 mg/kg bw/day).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Sodium and Calcium Stearoyl-2-Lactylate (E 481-482)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/3144",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "491",
+    "e_number": "E491",
+    "name": "Sorbitan Monostearate",
+    "aliases": ["sorbitan monostearate", "span 60"],
+    "category": "emulsifier",
+    "purpose": "Emulsifier stabilizing fat bloom in chocolates, cakes, and dry yeast",
+    "concern_level": "low",
+    "evidence_strength": "moderate",
+    "merits": ["Prevents fat separation in confectionery coatings"],
+    "demerits": ["Ultra-processing marker (NOVA 4)"],
+    "who_should_be_careful": ["Consumers minimizing ultra-processed foods"],
+    "regulatory_notes": "Permitted by FSSAI (TODO: verify MPL) and EFSA (group ADI 10 mg/kg bw/day).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Sorbitan Esters (E 491-495)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4788",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "508",
+    "e_number": "E508",
+    "name": "Potassium Chloride",
+    "aliases": ["potassium chloride", "salt substitute 508"],
+    "category": "other",
+    "purpose": "Low-sodium salt substitute and firming agent in noodles and snacks",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Helps reduce sodium content in packaged foods"],
+    "demerits": [
+      "Adds potassium load which can be risky for people with impaired kidney potassium excretion"
+    ],
+    "who_should_be_careful": [
+      "People with chronic kidney disease or taking potassium-sparing medications"
+    ],
+    "regulatory_notes": "Permitted by FSSAI and EFSA (no safety concern at reported uses for general population).",
+    "sources": [
+      {
+        "title": "EFSA Re-evaluation of Hydrochloric Acid and Chlorides (E 508)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/5751",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "965",
+    "e_number": "E965",
+    "name": "Maltitol",
+    "aliases": ["maltitol", "maltitol syrup"],
+    "category": "sweetener",
+    "purpose": "Sugar alcohol bulk sweetener (~75-90% as sweet as sugar) in sugar-free chocolates and protein bars",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": [
+      "Lower glycemic response and fewer calories (~2.1 kcal/g) than sucrose; non-cariogenic"
+    ],
+    "demerits": [
+      "Still raises blood glucose modestly (~half the GI of sugar, not zero-carb)",
+      "Can cause bloating, gas, or osmotic diarrhoea in larger servings"
+    ],
+    "who_should_be_careful": [
+      "People with IBS/FODMAP sensitivity",
+      "People with diabetes counting net glycemic carbs"
+    ],
+    "regulatory_notes": "Permitted by FSSAI and EFSA (products with >10% polyols carry laxative-effect warning in EU/India).",
+    "sources": [
+      {
+        "title": "EFSA Scientific Opinion on Sugar Alcohols / Maltitol (E 965)",
+        "url": "https://www.efsa.europa.eu/en/efsajournal/pub/2076",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "967",
+    "e_number": "E967",
+    "name": "Xylitol",
+    "aliases": ["xylitol"],
+    "category": "sweetener",
+    "purpose": "Sugar alcohol sweetener common in sugar-free gums, mints, and bars",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Very low glycemic index; supports dental caries prevention"],
+    "demerits": [
+      "Excess intake can cause GI gas/laxative effects; toxic to dogs (pet safety note)"
+    ],
+    "who_should_be_careful": ["People with IBS/FODMAP sensitivity"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA (laxative warning required above 10% polyols).",
+    "sources": [
+      {
+        "title": "WHO/FAO JECFA Evaluation of Xylitol",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "ins": "385",
+    "e_number": "E385",
+    "name": "Calcium Disodium EDTA",
+    "aliases": ["calcium disodium edta", "edta"],
+    "category": "sequestrant",
+    "purpose": "Metal-binding sequestrant protecting colour and flavour in sauces, mayonnaise, and canned foods",
+    "concern_level": "low",
+    "evidence_strength": "moderate",
+    "merits": ["Prevents trace-metal-catalyzed rancidity and discoloration"],
+    "demerits": [
+      "Very high doses can bind trace minerals; normal food-additive levels remain well below ADI"
+    ],
+    "who_should_be_careful": ["None at normal food intake"],
+    "regulatory_notes": "Permitted by FSSAI in specified sauces/canned foods (TODO: verify MPL). JECFA ADI: 0–2.5 mg/kg bw/day.",
+    "sources": [
+      {
+        "title": "WHO/FAO JECFA Evaluation of Calcium Disodium EDTA",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  }
+]

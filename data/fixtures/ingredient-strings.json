@@ -1,0 +1,331 @@
+[
+  {
+    "id": "glucose-biscuit",
+    "raw": "Refined Wheat Flour (Maida) (62%), Sugar, Edible Vegetable Oil (Palmolein), Invert Sugar Syrup, Raising Agents [500(ii), 503(ii)], Iodised Salt, Emulsifier (INS 322(i)), Dough Conditioner (223). CONTAINS ADDED FLAVOURS (ARTIFICIAL FLAVOURING SUBSTANCES - MILK & VANILLA).",
+    "expected": {
+      "firstCanonical": "Refined Wheat Flour (Maida)",
+      "firstPercentage": 62,
+      "sugarInTopTwo": true,
+      "hasPalmOil": true,
+      "hasUnspecifiedVegetableOil": false,
+      "expectedIns": ["500(ii)", "503(ii)", "322(i)", "223"],
+      "expectedAllergens": ["wheat", "gluten", "sulphites"]
+    }
+  },
+  {
+    "id": "cream-sandwich-biscuit",
+    "raw": "Ingredients: Refined Wheat Flour, Sugar, Palm Oil, Cocoa Solids (4.5%), Invert Sugar Syrup, Liquid Glucose, Raising Agents (500(ii), 503(ii)), Salt, Emulsifier (Soy Lecithin INS 322). Allergen Advice: Contains Wheat and Soy. May contain Milk and Tree Nuts.",
+    "expected": {
+      "firstCanonical": "Refined Wheat Flour (Maida)",
+      "sugarInTopTwo": true,
+      "minDistinctSugars": 3,
+      "hasPalmOil": true,
+      "expectedIns": ["500(ii)", "503(ii)", "322"],
+      "expectedAllergens": ["wheat", "gluten", "soy", "milk", "tree nuts"]
+    }
+  },
+  {
+    "id": "instant-noodles-nested",
+    "raw": "Noodles: Refined Wheat Flour (Maida), Palm Oil, Iodized Salt, Wheat Gluten, Thickeners (508, 412), Humectant (451(i)). Tastemaker: Mixed Spices (25.6%) (Dehydrated Onion, Red Chilli, Turmeric, Cumin, Coriander), Sugar, Hydrolysed Groundnut Protein, Starch, Salt, Flavour Enhancers (627, 631), Acidity Regulator (330), Colour (150d).",
+    "expected": {
+      "sugarInTopTwo": false,
+      "hasPalmOil": true,
+      "expectedIns": ["508", "412", "451(i)", "627", "631", "330", "150d"],
+      "expectedAllergens": ["wheat", "gluten"]
+    }
+  },
+  {
+    "id": "salted-potato-chips",
+    "raw": "Potatoes (62%), Edible Vegetable Oil (Palmolein), Iodized Salt",
+    "expected": {
+      "firstCanonical": "Potatoes / Potato Flakes",
+      "firstPercentage": 62,
+      "sugarInTopTwo": false,
+      "hasPalmOil": true,
+      "hasUnspecifiedVegetableOil": false
+    }
+  },
+  {
+    "id": "masala-potato-chips",
+    "raw": "Potatoes (58%), Edible Vegetable Oil, Spices & Condiments (Chilli Powder, Onion Powder, Garlic Powder, Amchur, Black Salt), Maltodextrin, Dextrose, Salt, Flavour Enhancers (INS 627, INS 631), Anticaking Agent (551), Antioxidant (INS 319).",
+    "expected": {
+      "firstCanonical": "Potatoes / Potato Flakes",
+      "firstPercentage": 58,
+      "minDistinctSugars": 2,
+      "hasUnspecifiedVegetableOil": true,
+      "expectedIns": ["627", "631", "551", "319"],
+      "expectedHighConcern": ["INS 319 (TBHQ (Tertiary-Butylhydroquinone))"]
+    }
+  },
+  {
+    "id": "cola-soft-drink",
+    "raw": "Carbonated Water, Sugar, Colour (150d), Acidity Regulator (338), Caffeine. Contains Permitted Natural Colour (150d) and Added Flavours (Natural Flavouring Substances).",
+    "expected": {
+      "sugarInTopTwo": true,
+      "expectedIns": ["150d", "338"]
+    }
+  },
+  {
+    "id": "diet-cola",
+    "raw": "Carbonated Water, Colour (E150d), Acidity Regulators (E338, E331), Sweeteners (Aspartame INS 951, Acesulfame Potassium INS 950), Preservative (INS 211), Caffeine.",
+    "expected": {
+      "sugarInTopTwo": false,
+      "expectedIns": ["150d", "338", "331", "951", "950", "211"]
+    }
+  },
+  {
+    "id": "mango-fruit-drink",
+    "raw": "Water, Mango Pulp (16%), Sugar, Acidity Regulator (INS 330), Thickener (INS 466), Antioxidant (INS 300), Synthetic Food Colour (INS 110), Preservative (INS 211), Nature-Identical Flavouring.",
+    "expected": {
+      "firstCanonical": "Water / Carbonated Water",
+      "expectedIns": ["330", "466", "300", "110", "211"]
+    }
+  },
+  {
+    "id": "digestive-wheat-biscuit",
+    "raw": "Whole Wheat Flour (Atta) (56%), Edible Vegetable Oil (Palm), Sugar, Invert Sugar Syrup, Barley Malt Extract, Raising Agents (500(ii), 503(ii)), Salt, Emulsifier (E471).",
+    "expected": {
+      "firstCanonical": "Whole Wheat Flour (Atta)",
+      "firstPercentage": 56,
+      "minDistinctSugars": 3,
+      "hasPalmOil": true,
+      "expectedIns": ["500(ii)", "503(ii)", "471"],
+      "expectedAllergens": ["wheat", "gluten", "barley"]
+    }
+  },
+  {
+    "id": "milk-chocolate",
+    "raw": "Sugar, Milk Solids (22%), Cocoa Butter, Cocoa Solids, Emulsifiers (INS 322, INS 476), Artificial Flavouring (Vanillin).",
+    "expected": {
+      "sugarInTopTwo": true,
+      "expectedIns": ["322", "476"],
+      "expectedAllergens": ["milk"]
+    }
+  },
+  {
+    "id": "dark-chocolate-70",
+    "raw": "Cocoa Solids (70%), Sugar, Cocoa Butter, Soy Lecithin (E322), Natural Vanilla Flavour.",
+    "expected": {
+      "firstCanonical": "Cocoa Solids / Cocoa Powder",
+      "firstPercentage": 70,
+      "sugarInTopTwo": true,
+      "expectedIns": ["322"],
+      "expectedAllergens": ["soy"]
+    }
+  },
+  {
+    "id": "protein-bar-sucralose",
+    "raw": "Whey Protein Isolate (28%), Chicory Root Fiber, Almonds (12%), Glycerol (422), Maltitol (965), Cocoa Butter, Sweetener (Sucralose INS 955), Sunflower Lecithin (322).",
+    "expected": {
+      "firstCanonical": "Whey Protein (Concentrate / Isolate)",
+      "firstPercentage": 28,
+      "expectedIns": ["422", "965", "955", "322"],
+      "expectedAllergens": ["milk", "tree_nut"]
+    }
+  },
+  {
+    "id": "multigrain-bread-hidden-maida",
+    "raw": "Maida (52%), Water, Whole Wheat Flour (Atta) (12%), Sugar, Yeast, Edible Vegetable Fat (Hydrogenated), Salt, Soy Flour, Emulsifier (472e, 481(i)), Preservative (282), Antioxidant (300).",
+    "expected": {
+      "firstCanonical": "Refined Wheat Flour (Maida)",
+      "firstPercentage": 52,
+      "hasTransFatRisk": true,
+      "expectedIns": ["472e", "481(i)", "282", "300"],
+      "expectedAllergens": ["wheat", "gluten", "soy"]
+    }
+  },
+  {
+    "id": "tomato-ketchup",
+    "raw": "Water, Tomato Paste (28%), Sugar, Liquid Glucose, Iodized Salt, Acidity Regulator (260), Thickener (INS 1442), Spices & Condiments, Preservative (INS 211).",
+    "expected": {
+      "minDistinctSugars": 2,
+      "expectedIns": ["1442", "211"]
+    }
+  },
+  {
+    "id": "processed-cheese-slices",
+    "raw": "Cheddar Cheese (60%), Water, Milk Solids, Emulsifying Salts (INS 331, INS 452), Common Salt, Preservative (INS 200), Natural Colour (INS 160a).",
+    "expected": {
+      "firstCanonical": "Cheese / Paneer",
+      "firstPercentage": 60,
+      "expectedIns": ["331", "200", "160a"],
+      "expectedAllergens": ["milk"]
+    }
+  },
+  {
+    "id": "ice-cream-vanilla",
+    "raw": "Water, Sugar, Milk Solids, Palm Kernel Oil, Liquid Glucose, Emulsifiers (INS 471, INS 433), Stabilizers (INS 412, INS 407, INS 466), Colours (INS 102, INS 110), Artificial Flavouring.",
+    "expected": {
+      "sugarInTopTwo": true,
+      "minDistinctSugars": 2,
+      "hasPalmOil": true,
+      "expectedIns": ["471", "433", "412", "407", "466", "102", "110"],
+      "expectedAllergens": ["milk"]
+    }
+  },
+  {
+    "id": "processed-meat-sausages",
+    "raw": "Chicken Meat (72%), Water, Refined Sunflower Oil, Soy Protein Isolate, Iodised Salt, Dextrose, Spices, Stabilizer (INS 451), Antioxidant (INS 300), Preservative (INS 250).",
+    "expected": {
+      "expectedIns": ["451", "300", "250"],
+      "expectedHighConcern": ["INS 250 (Sodium Nitrite)"],
+      "expectedAllergens": ["soy"]
+    }
+  },
+  {
+    "id": "candy-with-titanium-dioxide",
+    "raw": "Sugar, Liquid Glucose, Hydrogenated Vegetable Fat (Palm), Gum Base, Citric Acid (330), Humectant (422), Colour (171, 129, 133), Antioxidant (320).",
+    "expected": {
+      "sugarInTopTwo": true,
+      "minDistinctSugars": 2,
+      "hasTransFatRisk": true,
+      "expectedIns": ["330", "422", "171", "129", "133", "320"],
+      "expectedHighConcern": [
+        "INS 171 (Titanium Dioxide)",
+        "INS 320 (BHA (Butylated Hydroxyanisole))"
+      ]
+    }
+  },
+  {
+    "id": "aloo-bhujia-namkeen",
+    "raw": "Tepary Bean Flour (40%), Edible Vegetable Oil (Palmolein), Potato Flakes (14%), Besan, Iodized Salt, Spices (Red Chilli, Black Pepper, Turmeric, Hing), Acidity Regulator (330).",
+    "expected": {
+      "firstCanonical": "Tepary / Moth Bean Flour",
+      "firstPercentage": 40,
+      "hasPalmOil": true,
+      "expectedIns": ["330"]
+    }
+  },
+  {
+    "id": "health-drink-powder",
+    "raw": "Malted Barley Extract (45%), Sugar, Milk Solids, Liquid Glucose, Cocoa Powder, Maltodextrin, Vitamins & Minerals Premix, Salt, Emulsifier (INS 322), Raising Agent (500(ii)).",
+    "expected": {
+      "firstCanonical": "Malt Extract / Barley Malt Extract",
+      "firstPercentage": 45,
+      "sugarInTopTwo": true,
+      "minDistinctSugars": 4,
+      "expectedIns": ["322", "500(ii)"],
+      "expectedAllergens": ["gluten", "barley", "milk"]
+    }
+  },
+  {
+    "id": "peanut-butter-commercial",
+    "raw": "Roasted Peanuts (90%), Sugar, Hydrogenated Vegetable Oil, Iodised Salt, Emulsifier (INS 471).",
+    "expected": {
+      "firstCanonical": "Peanuts (Groundnuts)",
+      "firstPercentage": 90,
+      "sugarInTopTwo": true,
+      "hasTransFatRisk": true,
+      "expectedIns": ["471"],
+      "expectedAllergens": ["peanut"]
+    }
+  },
+  {
+    "id": "peanut-butter-natural",
+    "raw": "100% Roasted Peanuts",
+    "expected": {
+      "firstCanonical": "Peanuts (Groundnuts)",
+      "firstPercentage": 100,
+      "sugarInTopTwo": false,
+      "hasTransFatRisk": false,
+      "expectedAllergens": ["peanut"]
+    }
+  },
+  {
+    "id": "jaggery-chikki",
+    "raw": "Peanuts (55%), Jaggery (Gur) (43%), Liquid Glucose, Cow Ghee.",
+    "expected": {
+      "firstCanonical": "Peanuts (Groundnuts)",
+      "sugarInTopTwo": true,
+      "minDistinctSugars": 2,
+      "expectedAllergens": ["peanut", "milk"]
+    }
+  },
+  {
+    "id": "cornflakes-cereal",
+    "raw": "Milled Corn (88%), Sugar, Barley Malt Extract, Iodised Salt, Vitamins & Minerals, Antioxidant (INS 307).",
+    "expected": {
+      "firstCanonical": "Corn Grits / Maize",
+      "firstPercentage": 88,
+      "sugarInTopTwo": true,
+      "minDistinctSugars": 2,
+      "expectedIns": ["307"],
+      "expectedAllergens": ["gluten", "barley"]
+    }
+  },
+  {
+    "id": "granola-honey-oats",
+    "raw": "Wholegrain Oats (58%), Honey, Date Syrup, Almonds (8%), Pumpkin Seeds, Rice Bran Oil, Cinnamon.",
+    "expected": {
+      "firstCanonical": "Wholegrain Oats",
+      "sugarInTopTwo": true,
+      "minDistinctSugars": 2,
+      "expectedAllergens": ["oats", "tree_nut"]
+    }
+  },
+  {
+    "id": "mayonnaise-eggless",
+    "raw": "Refined Soybean Oil (50%), Water, Sugar, Vinegar, Modified Starch (INS 1442), Iodized Salt, Lemon Juice, Thickener (INS 415), Preservative (INS 202), Antioxidant (INS 385).",
+    "expected": {
+      "firstCanonical": "Soybean Oil",
+      "firstPercentage": 50,
+      "expectedIns": ["1442", "415", "202", "385"],
+      "expectedAllergens": ["soy"]
+    }
+  },
+  {
+    "id": "hindi-devanagari-snack",
+    "raw": "सामग्री: मैदा, वनस्पति, चीनी, गुड़, नमक, हल्दी",
+    "expected": {
+      "firstCanonical": "Refined Wheat Flour (Maida)",
+      "minDistinctSugars": 2,
+      "hasTransFatRisk": true,
+      "expectedAllergens": ["wheat", "gluten"]
+    }
+  },
+  {
+    "id": "hinglish-biscuit",
+    "raw": "Atta (45%), Gur, Desi Ghee, Badam, Kaju, Namak",
+    "expected": {
+      "firstCanonical": "Whole Wheat Flour (Atta)",
+      "firstPercentage": 45,
+      "sugarInTopTwo": true,
+      "expectedAllergens": ["wheat", "gluten", "milk", "tree_nut"]
+    }
+  },
+  {
+    "id": "contains-less-than-2pct",
+    "raw": "Whole Wheat Flour, Rolled Oats, Contains 2% or less of: Salt, Yeast, Barley Malt, Calcium Propionate (INS 282), Ascorbic Acid (300).",
+    "expected": {
+      "firstCanonical": "Whole Wheat Flour (Atta)",
+      "expectedIns": ["282", "300"],
+      "expectedAllergens": ["wheat", "gluten", "oats", "barley"]
+    }
+  },
+  {
+    "id": "bakery-cake-propylene-glycol",
+    "raw": "Sugar, Egg, Maida, Edible Vegetable Oil, Humectants (INS 422, INS 1520), Emulsifiers (471, 491), Raising Agents (450(i), 500(ii)), Preservative (202), Colours (102, 124).",
+    "expected": {
+      "sugarInTopTwo": true,
+      "hasUnspecifiedVegetableOil": true,
+      "expectedIns": ["422", "1520", "471", "491", "450(i)", "500(ii)", "202", "102", "124"],
+      "expectedAllergens": ["egg", "wheat", "gluten"]
+    }
+  },
+  {
+    "id": "sugar-free-mint-gum",
+    "raw": "Sweeteners (Xylitol INS 967, Aspartame INS 951, Acesulfame K INS 950), Gum Base, Thickener (412), Colour (171, 133), Antioxidant (321).",
+    "expected": {
+      "expectedIns": ["967", "951", "950", "412", "171", "133", "321"],
+      "expectedHighConcern": ["INS 171 (Titanium Dioxide)"]
+    }
+  },
+  {
+    "id": "unclosed-paren-ocr-noisy",
+    "raw": "INGREDIENTS: Refined Wheat Flour (Maida, Palmolein Oil, Sugar, Salt, Raising Agent (500(ii)",
+    "expected": {
+      "firstCanonical": "Refined Wheat Flour (Maida)",
+      "expectedIns": ["500(ii)"]
+    }
+  }
+]

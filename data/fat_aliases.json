@@ -1,0 +1,112 @@
+[
+  {
+    "canonical": "Palm Oil / Palmolein",
+    "aliases": [
+      "palm oil",
+      "palmolein",
+      "palm olein",
+      "refined palm oil",
+      "refined palmolein",
+      "refined palmolein oil",
+      "palm kernel oil",
+      "palm fat",
+      "palm stearin"
+    ],
+    "flag": "palm_oil",
+    "trans_fat_risk": false,
+    "note": "High in saturated fatty acids (~50% in palm oil, ~80% in palm kernel oil); widely used in Indian snacks and biscuits.",
+    "sources": [
+      {
+        "title": "WHO Saturated Fatty Acid and Trans-Fatty Acid Intake Guidelines",
+        "url": "https://www.who.int/publications/i/item/9789240073630",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "Unspecified Edible Vegetable Oil",
+    "aliases": [
+      "edible vegetable oil",
+      "edible vegetable oils",
+      "refined vegetable oil",
+      "vegetable oil",
+      "vegetable fat",
+      "edible oil"
+    ],
+    "flag": "unspecified_vegetable_oil",
+    "trans_fat_risk": false,
+    "note": "May be palm oil; exact oil source is unspecified on the label.",
+    "sources": [
+      {
+        "title": "FSSAI (Labelling and Display) Regulations, 2020 — Oil Source Labelling",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "Vanaspati / Partially Hydrogenated Vegetable Oil",
+    "aliases": [
+      "vanaspati",
+      "vanaspati ghee",
+      "partially hydrogenated vegetable oil",
+      "partially hydrogenated oil",
+      "partially hydrogenated fat",
+      "phvo",
+      "bakery shortening",
+      "shortening",
+      "hydrogenated vegetable oil",
+      "hydrogenated vegetable fat",
+      "hydrogenated fat",
+      "वनस्पति"
+    ],
+    "flag": "trans_fat_risk",
+    "trans_fat_risk": true,
+    "note": "Trans-fat risk: industrial hydrogenation can create artificial trans fats (FSSAI caps industrial trans fat at <= 2% in oils/fats).",
+    "sources": [
+      {
+        "title": "WHO REPLACE Trans Fat Elimination Framework & FSSAI 2% Trans-Fat Limit",
+        "url": "https://www.who.int/teams/nutrition-and-food-safety/replace-trans-fat",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "Interesterified Vegetable Fat",
+    "aliases": [
+      "interesterified vegetable fat",
+      "interesterified fat",
+      "interesterified oil",
+      "interesterified vegetable oil"
+    ],
+    "flag": "interesterified_fat",
+    "trans_fat_risk": false,
+    "note": "Chemically or enzymatically restructured industrial fat used as a trans-fat-free solid fat replacement; long-term metabolic effects remain under study.",
+    "sources": [
+      {
+        "title": "FAO / Monteiro NOVA Ultra-Processed Food Markers",
+        "url": "https://www.fao.org/3/ca5644en/ca5644en.pdf",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  },
+  {
+    "canonical": "Margarine",
+    "aliases": ["margarine", "table margarine", "bakery margarine"],
+    "flag": "trans_fat_risk",
+    "trans_fat_risk": true,
+    "note": "Processed fat emulsion; check nutrition panel for saturated and trans fat content.",
+    "sources": [
+      {
+        "title": "WHO REPLACE Trans Fat Elimination Framework",
+        "url": "https://www.who.int/teams/nutrition-and-food-safety/replace-trans-fat",
+        "retrieved": "2026-12-01"
+      }
+    ],
+    "last_reviewed": "2026-12-01"
+  }
+]
