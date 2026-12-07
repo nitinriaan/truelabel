@@ -1,0 +1,329 @@
+[
+  {
+    "id": "multigrain-refined-first",
+    "name": "Multigrain with Refined Flour #1",
+    "category": "grain",
+    "trigger_phrases": [
+      "multigrain",
+      "multi-grain",
+      "multi grain",
+      "5 grain",
+      "7 grain",
+      "9 grain"
+    ],
+    "check_type": "multigrain_refined_first",
+    "thresholds": {
+      "minSecondaryGrainPct": 10
+    },
+    "regulation": "FSSAI (Advertising and Claims) Regulations, 2018 & Food Products Standards (Multigrain Atta / Bread standards: secondary/non-wheat grains must be substantive, e.g., 10-50% in multigrain atta or >=20% in multigrain bread).",
+    "summary": "Checks whether a 'multigrain' product is led by refined flour (maida) or only contains token amounts of secondary grains.",
+    "sources": [
+      {
+        "title": "FSSAI (Advertising and Claims) Regulations, 2018",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-08"
+      },
+      {
+        "title": "FSSAI Food Products Standards — Multigrain Atta / Bread",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-08"
+      }
+    ],
+    "last_reviewed": "2026-12-08"
+  },
+  {
+    "id": "whole-wheat-maida",
+    "name": "Whole Wheat / Atta Claim with Maida",
+    "category": "grain",
+    "trigger_phrases": [
+      "atta",
+      "whole wheat",
+      "whole-wheat",
+      "whole grain",
+      "wholegrain",
+      "100% whole wheat",
+      "100% atta"
+    ],
+    "check_type": "whole_wheat_maida",
+    "regulation": "FSSAI (Advertising and Claims) Regulations, 2018 — General Principles & Whole Grain Definition (endosperm, germ, and bran must remain intact; percentage claims must match ingredient order).",
+    "summary": "Flags products claiming 'Atta' or 'Whole Wheat' when refined wheat flour (maida) is the primary ingredient or precedes whole wheat.",
+    "sources": [
+      {
+        "title": "FSSAI (Advertising and Claims) Regulations, 2018",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-08"
+      }
+    ],
+    "last_reviewed": "2026-12-08"
+  },
+  {
+    "id": "no-added-sugar",
+    "name": "No Added Sugar / Unsweetened Check",
+    "category": "sugar",
+    "trigger_phrases": [
+      "no added sugar",
+      "no sugar added",
+      "zero added sugar",
+      "unsweetened",
+      "without added sugar"
+    ],
+    "check_type": "no_added_sugar",
+    "thresholds": {
+      "highNaturalSugarSolidG": 10,
+      "highNaturalSugarBeverageG": 5
+    },
+    "regulation": "FSSAI (Advertising and Claims) Regulations, 2018 — Regulation 6 (Non-Addition Claims): forbids direct or indirect addition of any sugar (including syrups, honey, jaggery, maltodextrin, or fruit juice concentrates).",
+    "summary": "Checks ingredient list for hidden sugar aliases (concentrates, syrups, maltodextrin, jaggery, honey) and declared added sugars.",
+    "sources": [
+      {
+        "title": "FSSAI (Advertising and Claims) Regulations, 2018 — Regulation 6",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-08"
+      },
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "retrieved": "2026-12-08"
+      }
+    ],
+    "last_reviewed": "2026-12-08"
+  },
+  {
+    "id": "sugar-free",
+    "name": "Sugar Free Threshold Check",
+    "category": "sugar",
+    "trigger_phrases": ["sugar free", "sugar-free", "zero sugar", "no sugar"],
+    "check_type": "sugar_free",
+    "thresholds": {
+      "maxSugarsPer100": 0.5
+    },
+    "regulation": "FSSAI (Advertising and Claims) Regulations, 2018 — Schedule I: 'Sugar-Free' requires <= 0.5 g sugars per 100 g or 100 ml.",
+    "summary": "Verifies total sugars do not exceed 0.5 g per 100 g/ml and notes presence of non-sugar sweeteners or sugar alcohols.",
+    "sources": [
+      {
+        "title": "FSSAI (Advertising and Claims) Regulations, 2018 — Schedule I",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-08"
+      }
+    ],
+    "last_reviewed": "2026-12-08"
+  },
+  {
+    "id": "made-with-real-fruit",
+    "name": "Made with Real Fruit Check",
+    "category": "fruit",
+    "trigger_phrases": [
+      "made with real fruit",
+      "real fruit",
+      "with real fruit",
+      "real fruit juice",
+      "fruit goodness",
+      "contains fruit"
+    ],
+    "check_type": "real_fruit",
+    "thresholds": {
+      "veryLowFruitPct": 10,
+      "lowFruitPct": 20
+    },
+    "regulation": "FSSAI (Labelling and Display) Regulations, 2020 & Food Products Standards (TODO: verify exact category-wise fruit pulp minimums, e.g., thermally processed fruit beverages >= 10% vs fruit nectars >= 20%).",
+    "summary": "Surfaces the actual declared fruit percentage when 'made with real fruit' is used on low-fruit or sugar-heavy products.",
+    "sources": [
+      {
+        "title": "FSSAI (Labelling and Display) Regulations, 2020",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-08"
+      },
+      {
+        "title": "ICMR-NIN Dietary Guidelines for Indians",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-08"
+      }
+    ],
+    "last_reviewed": "2026-12-08"
+  },
+  {
+    "id": "natural-pure",
+    "name": "Natural / Pure Claim Check",
+    "category": "naturalness",
+    "trigger_phrases": ["natural", "100% natural", "all natural", "pure", "100% pure"],
+    "check_type": "natural_pure",
+    "regulation": "FSSAI (Advertising and Claims) Regulations, 2018 — Schedule V: 'Natural' and 'Pure' apply only to single-ingredient foods with nothing added and minimal physical processing; composite foods cannot claim 'Natural' as a whole or contain synthetic colours/flavours/chemical preservatives.",
+    "summary": "Flags 'Natural' or 'Pure' claims when synthetic additives, artificial/nature-identical flavours, chemical preservatives, or ultra-processed ingredients are present.",
+    "sources": [
+      {
+        "title": "FSSAI (Advertising and Claims) Regulations, 2018 — Schedule V",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-08"
+      }
+    ],
+    "last_reviewed": "2026-12-08"
+  },
+  {
+    "id": "high-protein",
+    "name": "High Protein / Protein Rich Threshold",
+    "category": "protein",
+    "trigger_phrases": [
+      "high protein",
+      "high-protein",
+      "protein rich",
+      "rich in protein",
+      "extra protein",
+      "packed with protein"
+    ],
+    "check_type": "high_protein",
+    "thresholds": {
+      "adultProteinRdaG": 54,
+      "minSolidPer100g": 10.8,
+      "minLiquidPer100ml": 5.4,
+      "minPer100Kcal": 5.4
+    },
+    "regulation": "FSSAI (Advertising and Claims) Regulations, 2018 — Schedule I: 'High/Rich in Protein' requires >= 20% of ICMR-NIN adult RDA per 100 g solids (10.8 g at 54 g RDA; TODO: verify 54 g vs legacy 60 g -> 12 g table) or >= 10% RDA per 100 ml liquids (5.4 g) or >= 10% RDA per 100 kcal (5.4 g).",
+    "summary": "Verifies whether protein content actually meets FSSAI's 20% RDA threshold for 'High Protein' claims.",
+    "sources": [
+      {
+        "title": "FSSAI (Advertising and Claims) Regulations, 2018 — Schedule I",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-08"
+      },
+      {
+        "title": "ICMR-NIN Recommended Dietary Allowances for Indians (2020)",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-08"
+      }
+    ],
+    "last_reviewed": "2026-12-08"
+  },
+  {
+    "id": "source-of-protein",
+    "name": "Source of Protein Threshold",
+    "category": "protein",
+    "trigger_phrases": [
+      "source of protein",
+      "good source of protein",
+      "contains protein",
+      "with protein",
+      "protein"
+    ],
+    "check_type": "source_of_protein",
+    "thresholds": {
+      "adultProteinRdaG": 54,
+      "minSolidPer100g": 5.4,
+      "minLiquidPer100ml": 2.7,
+      "minPer100Kcal": 2.7
+    },
+    "regulation": "FSSAI (Advertising and Claims) Regulations, 2018 — Schedule I: 'Source of Protein' requires >= 10% of ICMR-NIN adult RDA per 100 g solids (5.4 g at 54 g RDA; TODO: verify 54 g vs legacy 60 g -> 6 g table) or >= 5% RDA per 100 ml liquids (2.7 g) or >= 5% RDA per 100 kcal (2.7 g).",
+    "summary": "Verifies whether generic protein marketing claims meet at least FSSAI's 'Source of Protein' (10% RDA) threshold.",
+    "sources": [
+      {
+        "title": "FSSAI (Advertising and Claims) Regulations, 2018 — Schedule I",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-08"
+      }
+    ],
+    "last_reviewed": "2026-12-08"
+  },
+  {
+    "id": "low-fat",
+    "name": "Low Fat / Fat Free & Sugar Compensation Check",
+    "category": "fat",
+    "trigger_phrases": ["low fat", "low-fat", "fat free", "fat-free", "zero fat"],
+    "check_type": "low_fat",
+    "thresholds": {
+      "maxLowFatSolidG": 3.0,
+      "maxLowFatLiquidG": 1.5,
+      "maxFatFreeG": 0.5,
+      "sugarCompensationSolidG": 15.0,
+      "sugarCompensationLiquidG": 7.5
+    },
+    "regulation": "FSSAI (Advertising and Claims) Regulations, 2018 — Schedule I: 'Low Fat' <= 3.0 g/100 g (solids) or <= 1.5 g/100 ml (liquids); 'Fat-Free' <= 0.5 g/100 g or ml.",
+    "summary": "Verifies statutory fat limits and warns if fat reduction is compensated with high added/total sugar.",
+    "sources": [
+      {
+        "title": "FSSAI (Advertising and Claims) Regulations, 2018 — Schedule I",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-08"
+      }
+    ],
+    "last_reviewed": "2026-12-08"
+  },
+  {
+    "id": "light-diet",
+    "name": "Light / Lite / Diet / Low Calorie Check",
+    "category": "fat",
+    "trigger_phrases": ["light", "lite", "diet", "slim", "low calorie", "low-calorie"],
+    "check_type": "light_diet",
+    "thresholds": {
+      "maxLowCalorieSolidKcal": 40,
+      "maxLowCalorieLiquidKcal": 20,
+      "highFatSolidG": 17.5,
+      "highSugarSolidG": 15.0,
+      "highSugarLiquidG": 7.5
+    },
+    "regulation": "FSSAI (Advertising and Claims) Regulations, 2018 — Schedule I & Comparative Claims: 'Low Calorie' <= 40 kcal/100 g (solids) or <= 20 kcal/100 ml (liquids); 'Light/Lite' requires >= 30% reduction and explicit statement of what was reduced.",
+    "summary": "Checks calorie/fat/sugar thresholds and warns on sugar compensation or artificial sweeteners in 'Light/Diet' products.",
+    "sources": [
+      {
+        "title": "FSSAI (Advertising and Claims) Regulations, 2018 — Schedule I & Regulation 5",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-08"
+      }
+    ],
+    "last_reviewed": "2026-12-08"
+  },
+  {
+    "id": "marketing-healthy-immunity-energy",
+    "name": "Unregulated Marketing Terms (Healthy / Immunity / Energy)",
+    "category": "marketing",
+    "trigger_phrases": [
+      "healthy",
+      "wholesome",
+      "nutritious",
+      "immunity",
+      "immune",
+      "boosts immunity",
+      "energy",
+      "instant energy",
+      "wellness",
+      "superfood"
+    ],
+    "check_type": "marketing_healthy_immunity_energy",
+    "thresholds": {
+      "highSugarSolidG": 15.0,
+      "highSugarLiquidG": 7.5,
+      "highSodiumMg": 500
+    },
+    "regulation": "FSSAI (Advertising and Claims) Regulations, 2018 — Regulation 8 & 10: Foods shall not be described as 'healthy' on their own; 'immunity' claims require scientific substantiation and cannot imply disease cure/prevention; 'energy' marketing has no nutritional quality standard.",
+    "summary": "Flags unregulated marketing buzzwords and highlights conflicting high sugar, sodium, saturated fat, or ultra-processing.",
+    "sources": [
+      {
+        "title": "FSSAI (Advertising and Claims) Regulations, 2018 — Regulations 8 & 10",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-08"
+      }
+    ],
+    "last_reviewed": "2026-12-08"
+  },
+  {
+    "id": "tiny-serving-size",
+    "name": "Unrealistically Small Serving Size",
+    "category": "serving_size",
+    "trigger_phrases": [],
+    "check_type": "tiny_serving_size",
+    "thresholds": {
+      "minRealisticSolidServingG": 20,
+      "typicalSolidServingG": 35,
+      "minRealisticBeverageServingMl": 150,
+      "typicalBeverageServingMl": 250
+    },
+    "regulation": "FSSAI (Labelling and Display) Regulations, 2020 — Per-serve declarations must align with realistic consumption patterns; tiny serving sizes artificially shrink per-serve calories, sugar, and sodium.",
+    "summary": "Warns when declared serving size for snacks, biscuits, cereals, or ready-to-drink beverages is far below a realistic portion.",
+    "sources": [
+      {
+        "title": "FSSAI (Labelling and Display) Regulations, 2020",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-08"
+      }
+    ],
+    "last_reviewed": "2026-12-08"
+  }
+]

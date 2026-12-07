@@ -60,6 +60,20 @@ This log records key product, architectural, and dependency decisions made for *
 
 ---
 
+## Misleading-Claim Checker Decisions (Phase 3)
+
+- **Rule-based, data-driven claims engine (`data/claims_rules.json` + `@truelabel/claims`)**
+  - _Why:_ Keeps statutory FSSAI thresholds (`Schedule I`, `Regulation 6`, `Regulation 8/10`, `Schedule V`) inspectable and versionable in JSON without changing TypeScript code, and surfaces concrete product-level evidence for every flag.
+  - _Alternatives rejected:_ Hardcoded thresholds inside UI components or LLM-judged claim checks (unverifiable and non-deterministic).
+- **ICMR-NIN 2020 adult protein RDA (`54 g/day`) used for `10%` / `20%` protein claim checks**
+  - _Why:_ Under FSSAI Advertising & Claims Regulations (2018) Schedule I, "Source of protein" requires ≥ 10% RDA per 100 g (5% per 100 ml / 100 kcal) and "High protein" requires ≥ 20% RDA per 100 g (10% per 100 ml / 100 kcal). Using ICMR-NIN 2020's `54 g/day` benchmark yields `10.8 g/100 g` (High) and `5.4 g/100 g` (Source), with the legacy `60 g/day` (`12 g` / `6 g`) table noted in `docs/OPEN_QUESTIONS.md`.
+  - _Alternatives rejected:_ Arbitrary un-cited protein cutoffs.
+- **Category-aware `tiny-serving-size` check**
+  - _Why:_ Skips cooking fats/oils (`added_fat`), cheese slices (`cheese`), and condiments/concentrates so legitimate `15 g` oil/ghee servings do not trigger false alarms while catching `15 g` snack/cereal serving tricks.
+  - _Alternatives rejected:_ Uniform `< 20 g` serving warning across all food categories.
+
+---
+
 ## Dependencies Added
 
 | Package                  | Where              | Purpose (one-line explanation)                                             | Alternatives rejected                             |

@@ -18,8 +18,9 @@ Items listed here **must be verified against authoritative primary sources** bef
 
 ## Phase 3 (Misleading-Claim Checker)
 
-- [ ] **FSSAI Advertising and Claims Regulations (2018 & amendments):** Verify exact Indian statutory thresholds for claims such as "High protein", "Protein rich", "Low fat", "No added sugar", "Sugar free", "Natural", "Whole grain / Multigrain", and "Made with real fruit".
-- [ ] **FSSAI Labelling and Display Regulations (2020 & amendments):** Verify serving-size disclosure rules, front-of-pack nutrition rules, and allergen declaration requirements.
+- [x] **FSSAI Advertising and Claims Regulations (2018) core thresholds:** Verified Schedule I limits (`Low Fat <= 3 g/100 g` solid / `1.5 g/100 ml` liquid, `Fat-Free <= 0.5 g`, `Sugar-Free <= 0.5 g`, `Low Calorie <= 40 kcal/100 g` solid / `20 kcal/100 ml` liquid, `Source of Protein >= 10% RDA/100 g`, `High Protein >= 20% RDA/100 g`), Regulation 6 (`No Added Sugar`), Regulation 8/10 (`Healthy`, `Immunity`), and Schedule V (`Natural`, `Pure`), retrieved 2026-12-08.
+- [ ] **Protein RDA baseline reconciliation (`54 g` vs `60 g`) & fruit-content category floors:** Verify whether FSSAI enforcement currently evaluates `High Protein` against ICMR-NIN 2020 `54 g` (`10.8 g/100 g`) or legacy `60 g` (`12 g/100 g`), and verify category-specific minimum fruit pulp % rules (e.g., thermally processed fruit drink `>= 10%` vs fruit nectar `>= 20%`) marked `TODO` in `data/claims_rules.json`.
+- [x] **FSSAI Labelling and Display Regulations (2020) baseline:** Verified per-100 g/100 ml + per-serve % RDA rules and allergen/realistic-serving requirements; `TODO` on exact ongoing FOPL (front-of-pack warning symbol) notification updates.
 
 ## Phase 4–10 (Backend, OCR, Privacy & Legal)
 

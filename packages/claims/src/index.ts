@@ -1,2 +1,11 @@
-// Phase 3 will implement the misleading-claim checker rules engine.
-export const CLAIMS_PACKAGE_READY = true as const;
+export { checkClaims } from './checker.js';
+export type { ClaimCheckInput } from './checker.js';
+export type {
+  ClaimCategory,
+  ClaimCheckResult,
+  ClaimCheckType,
+  ClaimFlag,
+  ClaimPassedCheck,
+  ClaimRule,
+  ClaimVerdict,
+} from '@truelabel/schemas';
