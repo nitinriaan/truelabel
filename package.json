@@ -15,7 +15,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "pnpm --filter @truelabel/schemas build && pnpm -r typecheck",
+    "typecheck": "pnpm --filter \"./packages/*\" build && pnpm -r typecheck",
     "validate:kb": "pnpm --filter @truelabel/schemas build && pnpm --filter @truelabel/ingredients build && node scripts/validate-kb.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
