@@ -13,6 +13,9 @@ export default defineConfig({
       '@truelabel/ingredients': fileURLToPath(
         new URL('./packages/ingredients/src/index.ts', import.meta.url),
       ),
+      '@truelabel/claims': fileURLToPath(
+        new URL('./packages/claims/src/index.ts', import.meta.url),
+      ),
     },
   },
   test: {

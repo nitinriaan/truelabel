@@ -43,7 +43,17 @@ importers:
 
   apps/web: {}
 
-  packages/claims: {}
+  packages/claims:
+    dependencies:
+      '@truelabel/ingredients':
+        specifier: workspace:*
+        version: link:../ingredients
+      '@truelabel/schemas':
+        specifier: workspace:*
+        version: link:../schemas
+      '@truelabel/scoring':
+        specifier: workspace:*
+        version: link:../scoring
 
   packages/i18n: {}
 
