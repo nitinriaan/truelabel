@@ -16,6 +16,7 @@ export default defineConfig({
       '@truelabel/claims': fileURLToPath(
         new URL('./packages/claims/src/index.ts', import.meta.url),
       ),
+      '@truelabel/api': fileURLToPath(new URL('./apps/api/src/index.ts', import.meta.url)),
     },
   },
   test: {
