@@ -74,18 +74,33 @@ This log records key product, architectural, and dependency decisions made for *
 
 ---
 
+## Data Layer & Backend Decisions (Phase 4)
+
+- **Web Standard `Request` / `Response` API router (`apps/api`)**
+  - _Why:_ Runs identically on Vercel Serverless/Edge Functions, Node.js `http`, and Vitest integration tests without heavy framework boilerplate.
+  - _Alternatives rejected:_ Express or Fastify (Node-only request adapters and extra dependencies).
+- **Repository abstraction (`DataRepository`) with `SupabaseDataRepository` + `InMemoryDataRepository`**
+  - _Why:_ Isolates Postgres + RLS persistence (`supabase/migrations/0001_initial_schema.sql`) from business logic so CI tests and offline local dev run deterministically without a live database.
+  - _Alternatives rejected:_ Calling Supabase client directly inside route handlers.
+- **Open Food Facts v2 client with sliding-window rate limiter & ODbL attribution**
+  - _Why:_ Sends required `User-Agent`, converts OFF `sodium_100g` (grams → mg), caches hits in `products`, and attaches ODbL attribution on every OFF-sourced response.
+
+---
+
 ## Dependencies Added
 
-| Package                  | Where              | Purpose (one-line explanation)                                             | Alternatives rejected                             |
-| ------------------------ | ------------------ | -------------------------------------------------------------------------- | ------------------------------------------------- |
-| `typescript`             | root               | Static type-checking across all apps and shared pure-TS packages           | Plain JS (unsafe for deterministic scoring logic) |
-| `@types/node`            | root               | Type declarations for Node built-ins used in tests, Vitest config, and API | Ambient `declare module` workarounds              |
-| `vitest`                 | root               | Fast TypeScript-native unit test runner matching Vite ecosystem            | Jest (heavier ESM/TS config)                      |
-| `eslint`                 | root               | Static linting to catch bugs and enforce code consistency                  | Biome (keep standard ESLint + Prettier ecosystem) |
-| `@eslint/js`             | root               | Official ESLint recommended JS base rules for flat config                  | Legacy `.eslintrc`                                |
-| `typescript-eslint`      | root               | TypeScript parser and recommended lint rules for ESLint v9                 | TSLint (deprecated)                               |
-| `eslint-config-prettier` | root               | Disables ESLint formatting rules that conflict with Prettier               | Manual rule overrides                             |
-| `prettier`               | root               | Consistent code formatting across TS, JSON, YAML, and Markdown             | Manual formatting                                 |
-| `husky`                  | root               | Git hook runner to enforce `lint-staged` before commits                    | Manual discipline                                 |
-| `lint-staged`            | root               | Runs ESLint and Prettier only on staged files for fast commits             | Full-repo pre-commit lint (slow)                  |
-| `zod`                    | `packages/schemas` | Runtime schema validation for API payloads, OCR output, and KB entries     | Manual type guards (error-prone)                  |
+| Package                  | Where              | Purpose (one-line explanation)                                             | Alternatives rejected                               |
+| ------------------------ | ------------------ | -------------------------------------------------------------------------- | --------------------------------------------------- |
+| `@supabase/supabase-js`  | `apps/api`         | Official Supabase Postgres client for server-side product and report CRUD  | Raw `pg` pool (extra connection mgmt in serverless) |
+| ------------------------ | ------------------ | -------------------------------------------------------------------------- | -------------------------------------------------   |
+| `typescript`             | root               | Static type-checking across all apps and shared pure-TS packages           | Plain JS (unsafe for deterministic scoring logic)   |
+| `@types/node`            | root               | Type declarations for Node built-ins used in tests, Vitest config, and API | Ambient `declare module` workarounds                |
+| `vitest`                 | root               | Fast TypeScript-native unit test runner matching Vite ecosystem            | Jest (heavier ESM/TS config)                        |
+| `eslint`                 | root               | Static linting to catch bugs and enforce code consistency                  | Biome (keep standard ESLint + Prettier ecosystem)   |
+| `@eslint/js`             | root               | Official ESLint recommended JS base rules for flat config                  | Legacy `.eslintrc`                                  |
+| `typescript-eslint`      | root               | TypeScript parser and recommended lint rules for ESLint v9                 | TSLint (deprecated)                                 |
+| `eslint-config-prettier` | root               | Disables ESLint formatting rules that conflict with Prettier               | Manual rule overrides                               |
+| `prettier`               | root               | Consistent code formatting across TS, JSON, YAML, and Markdown             | Manual formatting                                   |
+| `husky`                  | root               | Git hook runner to enforce `lint-staged` before commits                    | Manual discipline                                   |
+| `lint-staged`            | root               | Runs ESLint and Prettier only on staged files for fast commits             | Full-repo pre-commit lint (slow)                    |
+| `zod`                    | `packages/schemas` | Runtime schema validation for API payloads, OCR output, and KB entries     | Manual type guards (error-prone)                    |

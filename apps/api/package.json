@@ -3,8 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "seed": "node dist/scripts/seed.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "@truelabel/claims": "workspace:*",
+    "@truelabel/ingredients": "workspace:*",
+    "@truelabel/schemas": "workspace:*",
+    "@truelabel/scoring": "workspace:*"
   }
 }

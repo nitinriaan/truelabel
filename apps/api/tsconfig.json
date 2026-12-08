@@ -1,8 +1,15 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "composite": true,
     "rootDir": "src",
     "outDir": "dist"
   },
+  "references": [
+    { "path": "../../packages/schemas" },
+    { "path": "../../packages/scoring" },
+    { "path": "../../packages/ingredients" },
+    { "path": "../../packages/claims" }
+  ],
   "include": ["src"]
 }
