@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="TrueLabel icon">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#115e59" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="88" y="108" width="336" height="296" rx="44" fill="#ffffff" fill-opacity="0.14" stroke="#99f6e4" stroke-width="14" />
+  <g fill="#ffffff">
+    <rect x="132" y="168" width="22" height="148" rx="6" />
+    <rect x="172" y="168" width="12" height="148" rx="4" />
+    <rect x="202" y="168" width="32" height="148" rx="6" />
+    <rect x="252" y="168" width="14" height="148" rx="4" />
+    <rect x="284" y="168" width="24" height="148" rx="6" />
+    <rect x="326" y="168" width="14" height="148" rx="4" />
+    <rect x="358" y="168" width="22" height="148" rx="6" />
+  </g>
+  <rect x="114" y="238" width="284" height="12" rx="6" fill="#34d399" />
+  <circle cx="388" cy="364" r="64" fill="#10b981" stroke="#0f766e" stroke-width="12" />
+  <path d="M360 364l20 20 38-42" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+@layer base {
+  html {
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  a {
+    cursor: pointer;
+  }
+}
+
+@keyframes scanline {
+  0%,
+  100% {
+    transform: translateY(8%);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(88%);
+    opacity: 1;
+  }
+}
+
+.scanline-animate {
+  animation: scanline 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanline-animate {
+    animation: none;
+  }
+}
