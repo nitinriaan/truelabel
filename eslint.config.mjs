@@ -4,7 +4,16 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['**/dist/**', '**/coverage/**', '**/node_modules/**', '**/.turbo/**', '.husky/**'],
+    ignores: [
+      '**/dist/**',
+      '**/dev-dist/**',
+      '**/coverage/**',
+      '**/test-results/**',
+      '**/playwright-report/**',
+      '**/node_modules/**',
+      '**/.turbo/**',
+      '.husky/**',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

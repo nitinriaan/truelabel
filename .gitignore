@@ -4,7 +4,10 @@ node_modules/
 
 # Build & Test Outputs
 dist/
+dev-dist/
 coverage/
+test-results/
+playwright-report/
 .vitest/
 .turbo/
 .vercel/

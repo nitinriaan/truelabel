@@ -87,20 +87,42 @@ This log records key product, architectural, and dependency decisions made for *
 
 ---
 
+## PWA Shell & Scanner Decisions (Phase 5)
+
+- **Hybrid `BarcodeDetector` + `@zxing/browser` scanner engine**
+  - _Why:_ Uses Chromium's hardware-accelerated `BarcodeDetector` (`ean_13`, `ean_8`, `upc_a`, `upc_e`, `code_128`, `itf`) when available and automatically falls back to `@zxing/browser` on Safari/iOS/Firefox/headless browsers, plus image-file decoding and manual input fallbacks.
+  - _Alternatives rejected:_ `BarcodeDetector`-only (fails on iOS Safari and Firefox); external paid SDK (cost & bundle bloat).
+- **Local `/api/v1` Vite dev & preview middleware (`apps/web/vite-api-plugin.ts`)**
+  - _Why:_ Serves `@truelabel/api` on the same origin as the Vite PWA so Playwright E2E tests and live mobile HTTPS tunnel testing work seamlessly without separate CORS configuration.
+- **Two-layer offline scan cache (`vite-plugin-pwa` Workbox + `OfflineProductCache`)**
+  - _Why:_ Workbox `NetworkFirst` runtime caching caches `/api/v1/product/*` responses while `localStorage`-backed `OfflineProductCache` powers `/history` and deterministic offline result banners.
+
+---
+
 ## Dependencies Added
 
-| Package                  | Where              | Purpose (one-line explanation)                                             | Alternatives rejected                               |
-| ------------------------ | ------------------ | -------------------------------------------------------------------------- | --------------------------------------------------- |
-| `@supabase/supabase-js`  | `apps/api`         | Official Supabase Postgres client for server-side product and report CRUD  | Raw `pg` pool (extra connection mgmt in serverless) |
-| ------------------------ | ------------------ | -------------------------------------------------------------------------- | -------------------------------------------------   |
-| `typescript`             | root               | Static type-checking across all apps and shared pure-TS packages           | Plain JS (unsafe for deterministic scoring logic)   |
-| `@types/node`            | root               | Type declarations for Node built-ins used in tests, Vitest config, and API | Ambient `declare module` workarounds                |
-| `vitest`                 | root               | Fast TypeScript-native unit test runner matching Vite ecosystem            | Jest (heavier ESM/TS config)                        |
-| `eslint`                 | root               | Static linting to catch bugs and enforce code consistency                  | Biome (keep standard ESLint + Prettier ecosystem)   |
-| `@eslint/js`             | root               | Official ESLint recommended JS base rules for flat config                  | Legacy `.eslintrc`                                  |
-| `typescript-eslint`      | root               | TypeScript parser and recommended lint rules for ESLint v9                 | TSLint (deprecated)                                 |
-| `eslint-config-prettier` | root               | Disables ESLint formatting rules that conflict with Prettier               | Manual rule overrides                               |
-| `prettier`               | root               | Consistent code formatting across TS, JSON, YAML, and Markdown             | Manual formatting                                   |
-| `husky`                  | root               | Git hook runner to enforce `lint-staged` before commits                    | Manual discipline                                   |
-| `lint-staged`            | root               | Runs ESLint and Prettier only on staged files for fast commits             | Full-repo pre-commit lint (slow)                    |
-| `zod`                    | `packages/schemas` | Runtime schema validation for API payloads, OCR output, and KB entries     | Manual type guards (error-prone)                    |
+| Package                              | Where              | Purpose (one-line explanation)                                             | Alternatives rejected                               |
+| ------------------------------------ | ------------------ | -------------------------------------------------------------------------- | --------------------------------------------------- |
+| `react` / `react-dom`                | `apps/web`         | UI runtime for the mobile-first PWA                                        | Preact / Svelte (keep React ecosystem alignment)    |
+| `react-router-dom`                   | `apps/web`         | Client-side routing across `/`, `/product/:barcode`, `/history`, `/about`  | Custom hash routing                                 |
+| `@zxing/browser` / `-lib`            | `apps/web`         | Cross-browser JS barcode fallback when native `BarcodeDetector` is absent  | Quagga2 (heavier bundle for EAN/UPC + image decode) |
+| `lucide-react`                       | `apps/web`         | Accessible vector icons paired with text/color on traffic lights & actions | Hand-rolled SVGs per button                         |
+| `vite` / `@vitejs/plugin-react`      | `apps/web`         | Fast ESBuild/Rolldown bundler and React JSX transform for PWA              | Webpack / CRA                                       |
+| `tailwindcss` / `@tailwindcss/vite`  | `apps/web`         | Utility-first styling with Tailwind v4 Vite plugin                         | CSS modules                                         |
+| `vite-plugin-pwa` / `workbox-window` | `apps/web`         | Generates `manifest.webmanifest`, Workbox SW, and client SW registration   | Hand-written Workbox build script                   |
+| `@playwright/test`                   | `apps/web`         | Browser E2E test runner supporting fake media streams & offline contexts   | Cypress                                             |
+| `jsdom`                              | `apps/web`         | DOM environment devDependency for browser helper unit tests                | happy-dom                                           |
+| `@types/react` / `-dom`              | `apps/web`         | Strict TypeScript type declarations for React 19 components                | Ambient JSX types                                   |
+| `@supabase/supabase-js`              | `apps/api`         | Official Supabase Postgres client for server-side product and report CRUD  | Raw `pg` pool (extra connection mgmt in serverless) |
+| ------------------------             | ------------------ | -------------------------------------------------------------------------- | -------------------------------------------------   |
+| `typescript`                         | root               | Static type-checking across all apps and shared pure-TS packages           | Plain JS (unsafe for deterministic scoring logic)   |
+| `@types/node`                        | root               | Type declarations for Node built-ins used in tests, Vitest config, and API | Ambient `declare module` workarounds                |
+| `vitest`                             | root               | Fast TypeScript-native unit test runner matching Vite ecosystem            | Jest (heavier ESM/TS config)                        |
+| `eslint`                             | root               | Static linting to catch bugs and enforce code consistency                  | Biome (keep standard ESLint + Prettier ecosystem)   |
+| `@eslint/js`                         | root               | Official ESLint recommended JS base rules for flat config                  | Legacy `.eslintrc`                                  |
+| `typescript-eslint`                  | root               | TypeScript parser and recommended lint rules for ESLint v9                 | TSLint (deprecated)                                 |
+| `eslint-config-prettier`             | root               | Disables ESLint formatting rules that conflict with Prettier               | Manual rule overrides                               |
+| `prettier`                           | root               | Consistent code formatting across TS, JSON, YAML, and Markdown             | Manual formatting                                   |
+| `husky`                              | root               | Git hook runner to enforce `lint-staged` before commits                    | Manual discipline                                   |
+| `lint-staged`                        | root               | Runs ESLint and Prettier only on staged files for fast commits             | Full-repo pre-commit lint (slow)                    |
+| `zod`                                | `packages/schemas` | Runtime schema validation for API payloads, OCR output, and KB entries     | Manual type guards (error-prone)                    |

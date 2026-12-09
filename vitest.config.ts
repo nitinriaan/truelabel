@@ -22,5 +22,6 @@ export default defineConfig({
   test: {
     include: ['packages/*/src/**/*.test.ts', 'apps/*/src/**/*.test.ts'],
     passWithNoTests: false,
+    testTimeout: 15000,
   },
 });
