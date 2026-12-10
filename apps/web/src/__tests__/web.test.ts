@@ -10,6 +10,8 @@ import {
   OFFLINE_CACHE_KEY,
   OfflineProductCache,
 } from '../lib/offline-cache.js';
+import { evaluatePersonalizedWarnings } from '../lib/personalization.js';
+import { createEmptyProfile, loadUserProfile, saveUserProfile } from '../lib/profile-store.js';
 
 function createMemoryStorage(): Storage {
   const store = new Map<string, string>();
@@ -216,5 +218,91 @@ describe('offline product cache and fetch fallback', () => {
     const entries = cache.list();
     expect(entries).toHaveLength(2);
     expect(entries.map((e) => e.barcode)).toEqual(['8901000000003', '8901000000002']);
+  });
+});
+
+describe('Phase 6 user profile store and personalization warnings', () => {
+  it('saves and loads normalized conditions and allergies locally', () => {
+    const storage = createMemoryStorage();
+    const initial = createEmptyProfile();
+    initial.conditions.diabetes = true;
+    initial.conditions.hypertension = true;
+    initial.allergies = [' Peanut ', 'milk', 'peanut'];
+
+    saveUserProfile(initial, storage);
+    const loaded = loadUserProfile(storage);
+
+    expect(loaded.conditions.diabetes).toBe(true);
+    expect(loaded.conditions.hypertension).toBe(true);
+    expect(loaded.conditions.celiac).toBe(false);
+    expect(loaded.allergies).toEqual(['peanut', 'milk']);
+  });
+
+  it('triggers warnings for all 8 condition groups without mutating base score', () => {
+    const snack = makeSampleResponse('8901000000005');
+    snack.product.name = 'Crisp Peanut Masala Biscuit';
+    snack.product.ingredientsText =
+      'Refined Wheat Flour (Maida), Sugar, Palm Oil, Salt, Whole Peanuts, Coffee';
+    snack.product.allergens = ['milk', 'wheat'];
+    snack.score.trafficLights.sugars = { value: 26, level: 'red', perServing: 6.5, pctDaily: 13 };
+    snack.score.trafficLights.saturatedFat = {
+      value: 8.5,
+      level: 'red',
+      perServing: 2.1,
+      pctDaily: 10,
+    };
+    snack.score.trafficLights.salt = { value: 1.8, level: 'red', perServing: 0.45, pctDaily: 9 };
+    snack.ingredientSummary.matchedAdditives = [
+      {
+        ins: '102',
+        name: 'Tartrazine',
+        category: 'colour',
+        concernLevel: 'moderate',
+        purpose: 'Yellow colour',
+      },
+      {
+        ins: '450',
+        name: 'Diphosphates',
+        category: 'stabilizer_thickener',
+        concernLevel: 'moderate',
+        purpose: 'Emulsifying salt',
+      },
+    ];
+    snack.ingredientSummary.sugarWarnings = ['Contains hidden sugars'];
+    snack.ingredientSummary.fatWarnings = ['Contains palm oil'];
+
+    const scoreSnapshot = JSON.stringify(snack.score);
+
+    const profile = createEmptyProfile();
+    profile.conditions.diabetes = true;
+    profile.conditions.hypertension = true;
+    profile.conditions.highCholesterol = true;
+    profile.conditions.kidneyDisease = true;
+    profile.conditions.celiac = true;
+    profile.conditions.children = true;
+    profile.conditions.pregnancy = true;
+    profile.allergies = ['peanut'];
+
+    const warnings = evaluatePersonalizedWarnings(snack, profile, null);
+
+    expect(warnings.some((w) => w.condition === 'allergies' && w.severity === 'high')).toBe(true);
+    expect(warnings.some((w) => w.condition === 'diabetes')).toBe(true);
+    expect(warnings.some((w) => w.condition === 'hypertension')).toBe(true);
+    expect(warnings.some((w) => w.condition === 'highCholesterol')).toBe(true);
+    expect(warnings.some((w) => w.condition === 'kidneyDisease' && Boolean(w.disclaimer))).toBe(
+      true,
+    );
+    expect(warnings.some((w) => w.condition === 'celiac')).toBe(true);
+    expect(warnings.some((w) => w.condition === 'children')).toBe(true);
+    expect(
+      warnings.some(
+        (w) =>
+          w.condition === 'pregnancy' &&
+          w.disclaimer?.toLowerCase().includes('consult your doctor'),
+      ),
+    ).toBe(true);
+
+    // Core rule check: personalization never alters ScoreResult
+    expect(JSON.stringify(snack.score)).toBe(scoreSnapshot);
   });
 });

@@ -2,40 +2,185 @@ import {
   AlertCircle,
   AlertTriangle,
   ArrowLeft,
+  ArrowRight,
   Check,
+  ChevronDown,
+  ChevronUp,
   Database,
   ExternalLink,
+  Flag,
+  GitCompare,
+  HeartPulse,
+  ShieldAlert,
+  Sparkles,
   WifiOff,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import type { IngredientAnalysisResult, ParsedIngredient } from '@truelabel/ingredients';
+import type { AlternativesResponse } from '@truelabel/schemas';
+import {
+  IngredientDetailSheet,
+  type SelectedSheetItem,
+} from '../components/IngredientDetailSheet.js';
+import { ReportErrorModal } from '../components/ReportErrorModal.js';
 import {
   DataQualityBadge,
   NutriGradeBadge,
   StarRatingDisplay,
   TrafficLightGrid,
 } from '../components/ScoreBadges.js';
+import { fetchAlternatives } from '../lib/api-client.js';
+import { analyzeIngredientsInBrowser } from '../lib/kb-browser.js';
 import { fetchProductWithOfflineFallback, type ProductFetchOutcome } from '../lib/offline-cache.js';
+import { evaluatePersonalizedWarnings } from '../lib/personalization.js';
+import { countActiveProfileRules, loadUserProfile } from '../lib/profile-store.js';
+
+function IngredientChip({
+  ingredient,
+  onSelect,
+}: {
+  ingredient: ParsedIngredient;
+  onSelect: (item: SelectedSheetItem) => void;
+}) {
+  const additive = ingredient.matchedAdditive;
+  const kbIngredient = ingredient.matchedIngredient;
+  const hasDetails = Boolean(additive || kbIngredient);
+
+  const handleOpen = () => {
+    if (additive) {
+      onSelect({ kind: 'additive', entry: additive, matchedToken: ingredient.raw });
+    } else if (kbIngredient) {
+      onSelect({ kind: 'ingredient', entry: kbIngredient, parsed: ingredient });
+    } else {
+      onSelect({ kind: 'parsed', parsed: ingredient });
+    }
+  };
+
+  return (
+    <div className="space-y-1.5">
+      <button
+        type="button"
+        onClick={handleOpen}
+        className={`flex w-full items-center justify-between gap-2 rounded-2xl border px-3 py-2.5 text-left text-xs transition hover:border-teal-400 ${
+          additive?.concern_level === 'high'
+            ? 'border-red-300 bg-red-50/70 text-red-950'
+            : additive?.concern_level === 'moderate'
+              ? 'border-amber-200 bg-amber-50/60 text-amber-950'
+              : hasDetails
+                ? 'border-slate-200 bg-slate-50 text-slate-900'
+                : 'border-slate-200 bg-white text-slate-700'
+        }`}
+      >
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="font-mono text-[11px] font-bold text-slate-500">
+              #{ingredient.rank}
+            </span>
+            <span className="font-semibold">
+              {additive
+                ? `${ingredient.raw} (INS ${additive.ins})`
+                : kbIngredient
+                  ? `${kbIngredient.canonical_name}`
+                  : ingredient.raw}
+            </span>
+            {typeof ingredient.percentage === 'number' && (
+              <span className="rounded-full bg-slate-200/80 px-1.5 py-0.5 text-[10px] font-bold text-slate-700">
+                {ingredient.percentage}%
+              </span>
+            )}
+          </div>
+          {kbIngredient &&
+            ingredient.raw.toLowerCase() !== kbIngredient.canonical_name.toLowerCase() && (
+              <p className="mt-0.5 truncate text-[11px] text-slate-500">
+                On pack: {ingredient.raw}
+              </p>
+            )}
+        </div>
+
+        <span className="shrink-0 text-[11px] font-semibold text-teal-800">
+          {additive ? additive.concern_level : kbIngredient ? 'Details' : 'Info'} →
+        </span>
+      </button>
+
+      {ingredient.subIngredients.length > 0 && (
+        <div className="ml-4 space-y-1 border-l-2 border-slate-200 pl-3">
+          {ingredient.subIngredients.map((sub) => (
+            <IngredientChip key={`${sub.rank}-${sub.raw}`} ingredient={sub} onSelect={onSelect} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export function ProductPage() {
   const { barcode = '' } = useParams();
   const [outcome, setOutcome] = useState<ProductFetchOutcome | null>(null);
+  const [ingredientAnalysis, setIngredientAnalysis] = useState<IngredientAnalysisResult | null>(
+    null,
+  );
+  const [alternatives, setAlternatives] = useState<AlternativesResponse | null>(null);
+  const [alternativesLoading, setAlternativesLoading] = useState(false);
+  const [selectedItem, setSelectedItem] = useState<SelectedSheetItem | null>(null);
+  const [reportOpen, setReportOpen] = useState(false);
+  const [showRawText, setShowRawText] = useState(false);
+  const [showPassedClaims, setShowPassedClaims] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
+
+  const profile = useMemo(() => loadUserProfile(), []);
+  const activeProfileRules = useMemo(() => countActiveProfileRules(profile), [profile]);
 
   useEffect(() => {
     let active = true;
     setOutcome(null);
-    void fetchProductWithOfflineFallback(barcode).then((result) => {
-      if (active) setOutcome(result);
+    setIngredientAnalysis(null);
+    setAlternatives(null);
+
+    void fetchProductWithOfflineFallback(barcode).then(async (result) => {
+      if (!active) return;
+      setOutcome(result);
+
+      if (result.status === 'ok') {
+        setAlternativesLoading(true);
+        const [alts] = await Promise.all([fetchAlternatives(result.data.product.barcode)]);
+        if (!active) return;
+        setAlternatives(alts);
+        setAlternativesLoading(false);
+
+        // Defer client-side KB indexing cleanly until after initial paint & interactive window.
+        window.setTimeout(() => {
+          if (!active) return;
+          const runKb = () => {
+            if (!active) return;
+            void analyzeIngredientsInBrowser(result.data.product.ingredientsText)
+              .then((parsedResult) => {
+                if (active) setIngredientAnalysis(parsedResult);
+              })
+              .catch(() => null);
+          };
+          if (typeof window.requestIdleCallback === 'function') {
+            window.requestIdleCallback(runKb, { timeout: 1500 });
+          } else {
+            runKb();
+          }
+        }, 900);
+      }
     });
+
     return () => {
       active = false;
     };
   }, [barcode, reloadKey]);
 
+  const personalizedWarnings = useMemo(() => {
+    if (outcome?.status !== 'ok') return [];
+    return evaluatePersonalizedWarnings(outcome.data, profile, ingredientAnalysis);
+  }, [ingredientAnalysis, outcome, profile]);
+
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <Link
           to="/"
           className="inline-flex min-h-10 items-center gap-1.5 rounded-xl px-2 py-1 text-sm font-semibold text-teal-800 hover:bg-teal-50"
@@ -43,7 +188,18 @@ export function ProductPage() {
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Scan another
         </Link>
-        <span className="font-mono text-xs text-slate-500">{barcode}</span>
+        <div className="flex items-center gap-2">
+          {outcome?.status === 'ok' && (
+            <Link
+              to={`/compare?left=${encodeURIComponent(outcome.data.product.barcode)}`}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-800 hover:border-teal-300 hover:bg-teal-50"
+            >
+              <GitCompare className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
+              Compare
+            </Link>
+          )}
+          <span className="font-mono text-xs text-slate-500">{barcode}</span>
+        </div>
       </div>
 
       {!outcome && (
@@ -161,11 +317,11 @@ export function ProductPage() {
             </div>
           )}
 
-          {/* Hero verdict */}
+          {/* Hero verdict (above the fold) */}
           <section className="space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">
+                <p className="text-xs font-semibold uppercase tracking-wide text-teal-800">
                   {outcome.data.product.brand ?? 'Packaged Food'}
                   {outcome.data.product.category ? ` · ${outcome.data.product.category}` : ''}
                 </p>
@@ -177,7 +333,15 @@ export function ProductPage() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-slate-50 p-4">
-              <StarRatingDisplay value={outcome.data.score.stars.adjusted} />
+              <div>
+                <StarRatingDisplay value={outcome.data.score.stars.adjusted} />
+                {outcome.data.score.stars.base !== outcome.data.score.stars.adjusted && (
+                  <p className="mt-1 text-xs text-slate-600">
+                    Base nutrition score: {outcome.data.score.stars.base}★ (adjusted for processing
+                    / additives)
+                  </p>
+                )}
+              </div>
               <NutriGradeBadge
                 grade={outcome.data.score.nutriScore.grade}
                 points={outcome.data.score.nutriScore.points}
@@ -186,7 +350,7 @@ export function ProductPage() {
                 <p className="font-bold text-slate-900">
                   NOVA Group {outcome.data.score.nova.group}
                 </p>
-                <p className="text-slate-500 capitalize">
+                <p className="text-slate-600 capitalize">
                   Source: {outcome.data.score.nova.source}
                 </p>
               </div>
@@ -195,12 +359,105 @@ export function ProductPage() {
             <TrafficLightGrid trafficLights={outcome.data.score.trafficLights} />
           </section>
 
-          {/* Pros & Cons + Adjustments */}
-          {(outcome.data.score.pros.length > 0 ||
-            outcome.data.score.cons.length > 0 ||
-            outcome.data.score.stars.adjustments.length > 0) && (
-            <section className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs">
+          {/* Distinct "For you" personalized warnings section (never mutates general score) */}
+          <section
+            aria-label="For you health warnings"
+            className="space-y-3 rounded-3xl border border-indigo-200 bg-indigo-50/50 p-5 shadow-xs"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="flex items-center gap-2 text-base font-bold text-indigo-950">
+                  <HeartPulse className="h-5 w-5 text-indigo-700" aria-hidden="true" />
+                  For you
+                </h2>
+                <p className="text-xs text-indigo-900/80">
+                  Tailored notes from your local profile. Never alters the general nutrition score.
+                </p>
+              </div>
+              <Link
+                to="/profile"
+                className="inline-flex min-h-9 items-center rounded-xl border border-indigo-300 bg-white px-3 text-xs font-semibold text-indigo-900 hover:bg-indigo-100"
+              >
+                {activeProfileRules > 0 ? `Edit profile (${activeProfileRules})` : 'Set up profile'}
+              </Link>
+            </div>
+
+            {activeProfileRules === 0 ? (
+              <p className="rounded-2xl bg-white/80 p-3 text-xs text-slate-700">
+                No health conditions or allergies selected yet. Configure your local profile for
+                diabetes, hypertension, cholesterol, kidney, celiac, allergen, child, or pregnancy
+                notes.
+              </p>
+            ) : personalizedWarnings.length === 0 ? (
+              <p className="rounded-2xl border border-emerald-200 bg-white p-3 text-xs font-medium text-emerald-950">
+                No specific conflicts flagged against your active profile rules (still verify the
+                physical pack).
+              </p>
+            ) : (
+              <div className="space-y-2.5">
+                {personalizedWarnings.map((w) => (
+                  <article
+                    key={w.id}
+                    className={`rounded-2xl border p-3.5 text-sm ${
+                      w.severity === 'high'
+                        ? 'border-red-300 bg-red-50 text-red-950'
+                        : w.severity === 'caution'
+                          ? 'border-amber-300 bg-amber-50 text-amber-950'
+                          : 'border-indigo-200 bg-white text-slate-900'
+                    }`}
+                  >
+                    <p className="font-bold">{w.title}</p>
+                    <p className="mt-1 text-xs leading-relaxed">{w.detail}</p>
+                    <p className="mt-1.5 text-[11px] font-medium opacity-85">
+                      Evidence: {w.evidence}
+                    </p>
+                    {w.disclaimer && (
+                      <p className="mt-1.5 rounded-lg bg-white/70 px-2.5 py-1 text-[11px] font-semibold">
+                        {w.disclaimer}
+                      </p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
+
+          {/* Why this score */}
+          <section className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-base font-bold text-slate-900">Why this score</h2>
+              <Link
+                to="/how-we-score"
+                className="text-xs font-semibold text-teal-800 hover:underline"
+              >
+                Method v{outcome.data.score.methodVersion} →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 rounded-2xl bg-slate-50 p-3 text-center text-xs">
+              <div>
+                <p className="text-slate-500">Negative (N)</p>
+                <p className="text-base font-bold text-red-700">
+                  +{outcome.data.score.nutriScore.negative}
+                </p>
+              </div>
+              <div>
+                <p className="text-slate-500">Positive (P)</p>
+                <p className="text-base font-bold text-emerald-700">
+                  −{outcome.data.score.nutriScore.positive}
+                </p>
+              </div>
+              <div>
+                <p className="text-slate-500">Net Nutri-Score</p>
+                <p className="text-base font-extrabold text-slate-900">
+                  {outcome.data.score.nutriScore.points} ({outcome.data.score.nutriScore.grade})
+                </p>
+              </div>
+            </div>
+
+            {(outcome.data.score.pros.length > 0 ||
+              outcome.data.score.cons.length > 0 ||
+              outcome.data.score.stars.adjustments.length > 0) && (
               <div className="grid gap-3 sm:grid-cols-2">
                 {outcome.data.score.pros.length > 0 && (
                   <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-3.5">
@@ -225,7 +482,7 @@ export function ProductPage() {
                   outcome.data.score.stars.adjustments.length > 0) && (
                   <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-3.5">
                     <h3 className="text-xs font-bold uppercase tracking-wide text-amber-900">
-                      Watch-outs & deductions
+                      Watch-outs &amp; deductions
                     </h3>
                     <ul className="mt-2 space-y-1.5 text-sm text-amber-950">
                       {outcome.data.score.cons.map((con) => (
@@ -241,42 +498,132 @@ export function ProductPage() {
                   </div>
                 )}
               </div>
-            </section>
-          )}
+            )}
+          </section>
 
           {/* Misleading claims */}
-          {outcome.data.claims.flags.length > 0 && (
+          {(outcome.data.claims.flags.length > 0 ||
+            outcome.data.claims.passedChecks.length > 0) && (
             <section className="space-y-3 rounded-3xl border border-red-200 bg-white p-5 shadow-xs">
-              <h2 className="text-base font-bold text-red-950">Claim & marketing checks</h2>
-              <div className="space-y-2.5">
-                {outcome.data.claims.flags.map((flag) => (
-                  <article
-                    key={`${flag.ruleId}-${flag.matchedClaim}`}
-                    className="rounded-2xl border border-red-200 bg-red-50/60 p-3.5 text-sm text-red-950"
+              <h2 className="text-base font-bold text-slate-900">Misleading-claim checks</h2>
+              {outcome.data.claims.flags.length > 0 && (
+                <div className="space-y-2.5">
+                  {outcome.data.claims.flags.map((flag) => (
+                    <article
+                      key={`${flag.ruleId}-${flag.matchedClaim}`}
+                      className="rounded-2xl border border-red-200 bg-red-50/70 p-3.5 text-sm text-red-950"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="font-bold">
+                          “{flag.matchedClaim}” — {flag.ruleName}
+                        </p>
+                        <span className="rounded-full bg-red-700 px-2 py-0.5 text-[10px] font-bold uppercase text-white">
+                          {flag.verdict.replace(/_/g, ' ')}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs leading-relaxed">{flag.message}</p>
+                      <ul className="mt-2 list-disc pl-4 text-xs text-red-900">
+                        {flag.evidence.map((ev) => (
+                          <li key={ev}>{ev}</li>
+                        ))}
+                      </ul>
+                      <p className="mt-1.5 text-[11px] font-medium text-red-800">
+                        {flag.regulation}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              )}
+
+              {outcome.data.claims.passedChecks.length > 0 && (
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setShowPassedClaims((v) => !v)}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 hover:underline"
                   >
-                    <p className="font-bold">
-                      “{flag.matchedClaim}” — {flag.ruleName}
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed">{flag.message}</p>
-                    <ul className="mt-2 list-disc pl-4 text-xs text-red-900">
-                      {flag.evidence.map((ev) => (
-                        <li key={ev}>{ev}</li>
+                    {showPassedClaims ? (
+                      <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+                    )}
+                    {outcome.data.claims.passedChecks.length} claim check(s) passed
+                  </button>
+                  {showPassedClaims && (
+                    <ul className="mt-2 space-y-1.5 text-xs text-emerald-950">
+                      {outcome.data.claims.passedChecks.map((chk) => (
+                        <li
+                          key={`${chk.ruleId}-${chk.matchedClaim}`}
+                          className="rounded-xl bg-emerald-50 p-2.5"
+                        >
+                          <span className="font-semibold">“{chk.matchedClaim}”:</span> {chk.message}
+                        </li>
                       ))}
                     </ul>
-                    <p className="mt-1.5 text-[11px] font-medium text-red-800">{flag.regulation}</p>
-                  </article>
-                ))}
-              </div>
+                  )}
+                </div>
+              )}
             </section>
           )}
 
-          {/* Ingredients & additives summary */}
+          {/* Interactive ingredients list + Tap for Ingredient Detail Sheet */}
           <section className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs">
-            <h2 className="text-base font-bold text-slate-900">
-              Ingredients & additives ({outcome.data.ingredientSummary.totalIngredients})
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-bold text-slate-900">
+                  Ingredients &amp; additives (
+                  {ingredientAnalysis?.ingredients.length ??
+                    outcome.data.ingredientSummary.totalIngredients}
+                  )
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Ordered by weight (#1 is largest). Tap any item for evidence &amp; sources.
+                </p>
+              </div>
+              {outcome.data.product.ingredientsText && (
+                <button
+                  type="button"
+                  onClick={() => setShowRawText((v) => !v)}
+                  className="text-xs font-semibold text-teal-800 hover:underline"
+                >
+                  {showRawText ? 'Hide raw label text' : 'View raw label text'}
+                </button>
+              )}
+            </div>
 
-            {outcome.data.product.ingredientsText ? (
+            {(outcome.data.ingredientSummary.sugarWarnings.length > 0 ||
+              outcome.data.ingredientSummary.fatWarnings.length > 0) && (
+              <div className="space-y-1.5 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
+                {outcome.data.ingredientSummary.sugarWarnings.map((w) => (
+                  <p key={w} className="font-medium">
+                    • {w}
+                  </p>
+                ))}
+                {outcome.data.ingredientSummary.fatWarnings.map((w) => (
+                  <p key={w} className="font-medium">
+                    • {w}
+                  </p>
+                ))}
+              </div>
+            )}
+
+            {showRawText && outcome.data.product.ingredientsText && (
+              <p className="rounded-2xl bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
+                {outcome.data.product.ingredientsText}
+              </p>
+            )}
+
+            {ingredientAnalysis && ingredientAnalysis.ingredients.length > 0 ? (
+              <div className="space-y-2">
+                {ingredientAnalysis.ingredients.map((ing) => (
+                  <IngredientChip
+                    key={`${ing.rank}-${ing.raw}`}
+                    ingredient={ing}
+                    onSelect={setSelectedItem}
+                  />
+                ))}
+              </div>
+            ) : outcome.data.product.ingredientsText ? (
               <p className="rounded-2xl bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
                 {outcome.data.product.ingredientsText}
               </p>
@@ -285,31 +632,71 @@ export function ProductPage() {
                 Ingredient list missing in database for this barcode.
               </p>
             )}
+          </section>
 
-            {outcome.data.ingredientSummary.matchedAdditives.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {outcome.data.ingredientSummary.matchedAdditives.map((add) => (
-                  <span
-                    key={add.ins}
-                    className={`rounded-full border px-2.5 py-1 text-xs font-medium ${
-                      add.concernLevel === 'high'
-                        ? 'border-red-300 bg-red-50 text-red-900'
-                        : add.concernLevel === 'moderate'
-                          ? 'border-amber-300 bg-amber-50 text-amber-900'
-                          : 'border-slate-200 bg-slate-100 text-slate-800'
-                    }`}
-                  >
-                    INS {add.ins}: {add.name} ({add.concernLevel})
-                  </span>
-                ))}
+          {/* Healthier alternatives */}
+          <section className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs">
+            <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
+              <Sparkles className="h-4 w-4 text-teal-700" aria-hidden="true" />
+              Healthier alternatives in category
+            </h2>
+
+            {alternativesLoading ? (
+              <div className="space-y-2">
+                <div className="h-14 animate-pulse rounded-2xl bg-slate-100" />
+                <div className="h-14 animate-pulse rounded-2xl bg-slate-100" />
               </div>
+            ) : alternatives && alternatives.alternatives.length > 0 ? (
+              <ul className="space-y-2">
+                {alternatives.alternatives.map((alt) => (
+                  <li
+                    key={alt.barcode}
+                    className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3"
+                  >
+                    <Link to={`/product/${alt.barcode}`} className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-bold text-slate-900">{alt.name}</p>
+                      <p className="mt-0.5 text-xs text-slate-600">{alt.reason}</p>
+                    </Link>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <span className="rounded-xl bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-900">
+                        {alt.stars}★ (+{alt.starDiff}★)
+                      </span>
+                      <Link
+                        to={`/compare?left=${encodeURIComponent(outcome.data.product.barcode)}&right=${encodeURIComponent(alt.barcode)}`}
+                        aria-label={`Compare with ${alt.name}`}
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-teal-800 hover:bg-teal-50"
+                      >
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-xs text-slate-500">
+                No higher-rated alternatives found in this category yet.
+              </p>
             )}
           </section>
 
-          {/* Attribution */}
-          <footer className="rounded-2xl border border-slate-200 bg-slate-100/80 p-3.5 text-xs text-slate-600">
+          {/* Actions & Attribution */}
+          <footer className="space-y-3 rounded-2xl border border-slate-200 bg-slate-100/80 p-4 text-xs text-slate-600">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => setReportOpen(true)}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+              >
+                <Flag className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
+                Report a data error
+              </button>
+              <Link to="/about" className="font-semibold text-teal-800 hover:underline">
+                Data sources &amp; policy
+              </Link>
+            </div>
+
             <p className="flex items-center gap-1.5 font-medium text-slate-800">
-              <Database className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
+              <Database className="h-3.5 w-3.5 shrink-0 text-teal-700" aria-hidden="true" />
               {outcome.data.attribution.credit}
             </p>
             {outcome.data.attribution.url && (
@@ -317,12 +704,24 @@ export function ProductPage() {
                 href={outcome.data.attribution.url}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-1 inline-flex items-center gap-1 text-teal-800 underline"
+                className="inline-flex items-center gap-1 text-teal-800 underline"
               >
                 Source details <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
             )}
+            <p className="flex items-start gap-1.5 text-[11px] text-slate-700">
+              <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              Informational only, not medical advice. Always verify label details on the physical
+              package.
+            </p>
           </footer>
+
+          <IngredientDetailSheet item={selectedItem} onClose={() => setSelectedItem(null)} />
+          <ReportErrorModal
+            barcode={outcome.data.product.barcode}
+            open={reportOpen}
+            onClose={() => setReportOpen(false)}
+          />
         </>
       )}
     </div>

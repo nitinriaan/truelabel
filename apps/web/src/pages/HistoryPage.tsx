@@ -1,14 +1,25 @@
-import { History, Trash2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { GitCompare, History, Search, Trash2 } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { OfflineProductCache, type CachedProductEntry } from '../lib/offline-cache.js';
 
 export function HistoryPage() {
   const [entries, setEntries] = useState<CachedProductEntry[]>([]);
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
     setEntries(new OfflineProductCache().list());
   }, []);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return entries;
+    return entries.filter((item) => {
+      const hay =
+        `${item.data.product.name ?? ''} ${item.data.product.brand ?? ''} ${item.barcode}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }, [entries, query]);
 
   const handleClear = () => {
     new OfflineProductCache().clear();
@@ -40,6 +51,23 @@ export function HistoryPage() {
         )}
       </div>
 
+      {entries.length > 0 && (
+        <div className="relative">
+          <Search
+            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Filter by product, brand, or barcode..."
+            aria-label="Filter cached scan history"
+            className="min-h-11 w-full rounded-2xl border border-slate-200 bg-white pr-3 pl-10 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
+          />
+        </div>
+      )}
+
       {entries.length === 0 ? (
         <div className="rounded-3xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">
           <p>No cached scans yet.</p>
@@ -50,27 +78,38 @@ export function HistoryPage() {
             Scan your first product
           </Link>
         </div>
+      ) : filtered.length === 0 ? (
+        <p className="rounded-2xl border border-slate-200 bg-white p-4 text-center text-xs text-slate-600">
+          No cached scans match “{query}”.
+        </p>
       ) : (
         <ul className="space-y-2.5">
-          {entries.map((entry) => (
-            <li key={entry.barcode}>
-              <Link
-                to={`/product/${entry.barcode}`}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs hover:border-teal-300"
-              >
-                <div className="min-w-0">
-                  <p className="truncate font-bold text-slate-900">
-                    {entry.data.product.name ?? `Barcode ${entry.barcode}`}
-                  </p>
-                  <p className="truncate text-xs text-slate-500">
-                    {entry.data.product.brand ?? 'Unknown brand'} · {entry.barcode} · Cached{' '}
-                    {new Date(entry.cachedAt).toLocaleDateString()}
-                  </p>
-                </div>
-                <span className="shrink-0 rounded-xl bg-teal-50 px-3 py-1.5 text-xs font-bold text-teal-900">
+          {filtered.map((entry) => (
+            <li
+              key={entry.barcode}
+              className="flex items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs"
+            >
+              <Link to={`/product/${entry.barcode}`} className="min-w-0 flex-1">
+                <p className="truncate font-bold text-slate-900">
+                  {entry.data.product.name ?? `Barcode ${entry.barcode}`}
+                </p>
+                <p className="truncate text-xs text-slate-500">
+                  {entry.data.product.brand ?? 'Unknown brand'} · {entry.barcode} · Cached{' '}
+                  {new Date(entry.cachedAt).toLocaleDateString()}
+                </p>
+              </Link>
+              <div className="flex shrink-0 items-center gap-2">
+                <span className="rounded-xl bg-teal-50 px-2.5 py-1.5 text-xs font-bold text-teal-900">
                   {entry.data.score.stars.adjusted}★ ({entry.data.score.nutriScore.grade})
                 </span>
-              </Link>
+                <Link
+                  to={`/compare?left=${encodeURIComponent(entry.barcode)}`}
+                  aria-label={`Compare ${entry.data.product.name ?? entry.barcode}`}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-teal-800 hover:bg-teal-50"
+                >
+                  <GitCompare className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </li>
           ))}
         </ul>

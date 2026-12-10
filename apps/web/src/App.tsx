@@ -1,10 +1,43 @@
-import { History, Info, ScanBarcode, WifiOff } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import {
+  Calculator,
+  GitCompare,
+  HeartPulse,
+  History,
+  Info,
+  ScanBarcode,
+  WifiOff,
+} from 'lucide-react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
-import { AboutPage } from './pages/AboutPage.js';
-import { HistoryPage } from './pages/HistoryPage.js';
-import { ProductPage } from './pages/ProductPage.js';
 import { ScanPage } from './pages/ScanPage.js';
+
+const ProductPage = lazy(() =>
+  import('./pages/ProductPage.js').then((m) => ({ default: m.ProductPage })),
+);
+const ComparePage = lazy(() =>
+  import('./pages/ComparePage.js').then((m) => ({ default: m.ComparePage })),
+);
+const HistoryPage = lazy(() =>
+  import('./pages/HistoryPage.js').then((m) => ({ default: m.HistoryPage })),
+);
+const ProfilePage = lazy(() =>
+  import('./pages/ProfilePage.js').then((m) => ({ default: m.ProfilePage })),
+);
+const HowWeScorePage = lazy(() =>
+  import('./pages/HowWeScorePage.js').then((m) => ({ default: m.HowWeScorePage })),
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage.js').then((m) => ({ default: m.AboutPage })),
+);
+
+function PageFallback() {
+  return (
+    <div aria-busy="true" className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5">
+      <div className="h-6 w-1/2 animate-pulse rounded-lg bg-slate-200" />
+      <div className="h-24 animate-pulse rounded-2xl bg-slate-100" />
+    </div>
+  );
+}
 
 export function App() {
   const [isOnline, setIsOnline] = useState(() =>
@@ -34,38 +67,73 @@ export function App() {
               <span className="text-lg tracking-tight">TrueLabel</span>
             </NavLink>
 
-            {!isOnline && (
-              <span
-                role="status"
-                className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900"
+            <div className="flex items-center gap-1.5">
+              {!isOnline && (
+                <span
+                  role="status"
+                  className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900"
+                >
+                  <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
+                  Offline
+                </span>
+              )}
+              <NavLink
+                to="/how-we-score"
+                aria-label="How we score"
+                className={({ isActive }) =>
+                  `inline-flex h-9 items-center gap-1 rounded-xl px-2.5 text-xs font-semibold ${
+                    isActive
+                      ? 'bg-teal-50 text-teal-900'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  }`
+                }
               >
-                <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
-                Offline
-              </span>
-            )}
+                <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">Method</span>
+              </NavLink>
+              <NavLink
+                to="/about"
+                aria-label="About and data sources"
+                className={({ isActive }) =>
+                  `inline-flex h-9 items-center gap-1 rounded-xl px-2.5 text-xs font-semibold ${
+                    isActive
+                      ? 'bg-teal-50 text-teal-900'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  }`
+                }
+              >
+                <Info className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">Sources</span>
+              </NavLink>
+            </div>
           </div>
         </header>
 
         <main className="mx-auto w-full max-w-2xl flex-1 px-4 pt-5 pb-24">
-          <Routes>
-            <Route path="/" element={<ScanPage />} />
-            <Route path="/product/:barcode" element={<ProductPage />} />
-            <Route path="/history" element={<HistoryPage />} />
-            <Route path="/about" element={<AboutPage />} />
-          </Routes>
+          <Suspense fallback={<PageFallback />}>
+            <Routes>
+              <Route path="/" element={<ScanPage />} />
+              <Route path="/product/:barcode" element={<ProductPage />} />
+              <Route path="/compare" element={<ComparePage />} />
+              <Route path="/history" element={<HistoryPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/how-we-score" element={<HowWeScorePage />} />
+              <Route path="/about" element={<AboutPage />} />
+            </Routes>
+          </Suspense>
         </main>
 
         <nav
           aria-label="Primary navigation"
           className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 backdrop-blur"
         >
-          <div className="mx-auto grid h-16 max-w-2xl grid-cols-3">
+          <div className="mx-auto grid h-16 max-w-2xl grid-cols-4">
             <NavLink
               to="/"
               end
               className={({ isActive }) =>
                 `flex flex-col items-center justify-center gap-0.5 text-xs font-semibold ${
-                  isActive ? 'text-teal-700' : 'text-slate-500 hover:text-slate-900'
+                  isActive ? 'text-teal-800' : 'text-slate-600 hover:text-slate-900'
                 }`
               }
             >
@@ -73,10 +141,21 @@ export function App() {
               <span>Scan</span>
             </NavLink>
             <NavLink
+              to="/compare"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center gap-0.5 text-xs font-semibold ${
+                  isActive ? 'text-teal-800' : 'text-slate-600 hover:text-slate-900'
+                }`
+              }
+            >
+              <GitCompare className="h-5 w-5" aria-hidden="true" />
+              <span>Compare</span>
+            </NavLink>
+            <NavLink
               to="/history"
               className={({ isActive }) =>
                 `flex flex-col items-center justify-center gap-0.5 text-xs font-semibold ${
-                  isActive ? 'text-teal-700' : 'text-slate-500 hover:text-slate-900'
+                  isActive ? 'text-teal-800' : 'text-slate-600 hover:text-slate-900'
                 }`
               }
             >
@@ -84,15 +163,15 @@ export function App() {
               <span>History</span>
             </NavLink>
             <NavLink
-              to="/about"
+              to="/profile"
               className={({ isActive }) =>
                 `flex flex-col items-center justify-center gap-0.5 text-xs font-semibold ${
-                  isActive ? 'text-teal-700' : 'text-slate-500 hover:text-slate-900'
+                  isActive ? 'text-teal-800' : 'text-slate-600 hover:text-slate-900'
                 }`
               }
             >
-              <Info className="h-5 w-5" aria-hidden="true" />
-              <span>About</span>
+              <HeartPulse className="h-5 w-5" aria-hidden="true" />
+              <span>Profile</span>
             </NavLink>
           </div>
         </nav>

@@ -39,7 +39,7 @@ test.describe('Phase 5 PWA & barcode scanner E2E', () => {
       await expect(page.getByRole('heading', { name: /Scan history/i })).toBeVisible();
       await expect(page.getByText(/Packaged Toned Milk Dahi/i)).toBeVisible();
 
-      await page.getByRole('link', { name: /Packaged Toned Milk Dahi/i }).click();
+      await page.getByRole('link', { name: /^Packaged Toned Milk Dahi/i }).click();
       await page.waitForURL(`**/product/${TEST_EAN13}`);
       await expect(page.getByText(/Offline cached result/i)).toBeVisible();
       await expect(page.getByText('4.5 / 5')).toBeVisible();
@@ -86,5 +86,59 @@ test.describe('Phase 5 PWA & barcode scanner E2E', () => {
     await page.getByLabel('Upload barcode image file').setInputFiles(pngPath);
     await page.waitForURL(`**/product/${TEST_EAN13}`, { timeout: 15_000 });
     await expect(page.getByRole('heading', { name: /Packaged Toned Milk Dahi/i })).toBeVisible();
+  });
+
+  test('walks through Phase 6 Result, Ingredient Sheet, Profile For You, Compare, How we score, and About screens', async ({
+    page,
+  }) => {
+    // 1. Configure Profile conditions locally (Diabetes + Wheat allergy)
+    await page.goto('/profile');
+    await expect(page.getByRole('heading', { name: /Health profile/i })).toBeVisible();
+    await page.getByText('Diabetes / pre-diabetes').click();
+    await page.getByRole('button', { name: 'Wheat' }).click();
+
+    // 2. Open Classic Glucose Biscuits result and inspect "For you", Why this score, and Ingredient Detail Sheet
+    await page.goto('/product/8901000000005');
+    await expect(page.getByRole('heading', { name: /Classic Glucose Biscuits/i })).toBeVisible();
+    await expect(page.getByText('1 / 5')).toBeVisible();
+    await expect(page.getByText('Nutri-Score D')).toBeVisible();
+    await expect(page.getByText('Verified Fixture')).toBeVisible();
+
+    // "For you" warnings present while base score remains 1 / 5
+    await expect(page.getByText(/Allergen alert: contains or may contain wheat/i)).toBeVisible();
+    await expect(page.getByText(/Sugars & glycemic watch/i)).toBeVisible();
+
+    // Tap Lecithin / INS 322 ingredient chip to open Ingredient Detail Sheet
+    await page.getByRole('button', { name: /322/i }).first().click();
+    const sheet = page.getByRole('dialog');
+    await expect(sheet).toBeVisible();
+    await expect(sheet.getByText(/INS 322/i)).toBeVisible();
+    await page.getByRole('button', { name: 'Close ingredient details' }).click();
+    await expect(sheet).toBeHidden();
+
+    // Open and submit Report a data error modal
+    await page.getByRole('button', { name: /Report a data error/i }).click();
+    const reportDialog = page.getByRole('dialog', { name: /Report a data correction/i });
+    await expect(reportDialog).toBeVisible();
+    await reportDialog.getByLabel(/Correct value printed on the pack/i).fill('Sugars: 25.0 g');
+    await reportDialog.getByRole('button', { name: 'Submit Correction' }).click();
+    await expect(reportDialog.getByText(/Correction submitted for review/i)).toBeVisible();
+    await reportDialog.getByRole('button', { name: 'Done' }).click();
+
+    // 3. Walk through Compare, History, How we score, and About screens
+    await page.goto('/compare?left=8901000000001&right=8901000000005');
+    await expect(page.getByRole('heading', { name: /Compare products/i })).toBeVisible();
+    await expect(page.getByRole('table')).toContainText('100% Wholegrain Rolled Oats');
+    await expect(page.getByRole('table')).toContainText('Classic Glucose Biscuits');
+
+    await page.goto('/history');
+    await expect(page.getByText('Classic Glucose Biscuits')).toBeVisible();
+
+    await page.goto('/how-we-score');
+    await expect(page.getByRole('heading', { name: /How we score/i })).toBeVisible();
+
+    await page.goto('/about');
+    await expect(page.getByRole('heading', { name: /About & data sources/i })).toBeVisible();
+    await expect(page.getByText(/Open Food Facts/i)).toBeVisible();
   });
 });
