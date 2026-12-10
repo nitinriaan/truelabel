@@ -62,6 +62,9 @@ importers:
       '@truelabel/i18n':
         specifier: workspace:^
         version: link:../../packages/i18n
+      '@truelabel/ingredients':
+        specifier: workspace:^
+        version: link:../../packages/ingredients
       '@truelabel/schemas':
         specifier: workspace:^
         version: link:../../packages/schemas

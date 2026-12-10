@@ -1,5 +1,3 @@
-import { BarcodeSchema } from '@truelabel/schemas';
-
 export type CameraErrorCode =
   | 'permission_denied'
   | 'not_found'
@@ -7,6 +5,8 @@ export type CameraErrorCode =
   | 'insecure_context'
   | 'unsupported'
   | 'unknown';
+
+const RETAIL_BARCODE_REGEX = /^\d{8,14}$/;
 
 export const SAMPLE_INDIAN_BARCODES = [
   { barcode: '8901491101837', label: "Lay's Classic Salted" },
@@ -22,8 +22,7 @@ export const SAMPLE_INDIAN_BARCODES = [
  */
 export function normalizeBarcode(raw: string): string | null {
   const cleaned = raw.replace(/[\s-]+/g, '').trim();
-  const parsed = BarcodeSchema.safeParse(cleaned);
-  return parsed.success ? parsed.data : null;
+  return RETAIL_BARCODE_REGEX.test(cleaned) ? cleaned : null;
 }
 
 /**
@@ -76,4 +75,53 @@ export function classifyCameraError(error: unknown): CameraErrorCode {
     }
   }
   return 'unknown';
+}
+
+export interface RecentScanSummary {
+  barcode: string;
+  name: string | null;
+  brand: string | null;
+  stars: number | null;
+  grade: string | null;
+}
+
+export function readRecentScanSummaries(limit = 4): RecentScanSummary[] {
+  try {
+    const raw =
+      typeof window !== 'undefined' && window.localStorage
+        ? window.localStorage.getItem('truelabel:scanned-products:v1')
+        : null;
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    const out: RecentScanSummary[] = [];
+    for (const item of parsed) {
+      if (!item || typeof item !== 'object') continue;
+      const rec = item as {
+        barcode?: unknown;
+        data?: {
+          product?: { name?: unknown; brand?: unknown };
+          score?: { stars?: { adjusted?: unknown }; nutriScore?: { grade?: unknown } };
+        };
+      };
+      if (typeof rec.barcode !== 'string') continue;
+      out.push({
+        barcode: rec.barcode,
+        name: typeof rec.data?.product?.name === 'string' ? rec.data.product.name : null,
+        brand: typeof rec.data?.product?.brand === 'string' ? rec.data.product.brand : null,
+        stars:
+          typeof rec.data?.score?.stars?.adjusted === 'number'
+            ? rec.data.score.stars.adjusted
+            : null,
+        grade:
+          typeof rec.data?.score?.nutriScore?.grade === 'string'
+            ? rec.data.score.nutriScore.grade
+            : null,
+      });
+      if (out.length >= limit) break;
+    }
+    return out;
+  } catch {
+    return [];
+  }
 }

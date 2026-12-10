@@ -1,13 +1,46 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { truelabelApiPlugin } from './vite-api-plugin.js';
+
+const THIS_DIR = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = resolve(THIS_DIR, '../..');
+
+function truelabelKbPlugin(): Plugin {
+  const VIRTUAL_ID = 'virtual:truelabel-kb';
+  const RESOLVED_ID = '\0' + VIRTUAL_ID;
+
+  return {
+    name: 'truelabel-kb-virtual',
+    resolveId(id) {
+      if (id === VIRTUAL_ID) return RESOLVED_ID;
+      return undefined;
+    },
+    load(id) {
+      if (id !== RESOLVED_ID) return undefined;
+      const dataDir = existsSync(resolve(REPO_ROOT, 'data'))
+        ? resolve(REPO_ROOT, 'data')
+        : resolve(process.cwd(), 'data');
+      const readJson = (file: string) => readFileSync(resolve(dataDir, file), 'utf8');
+      return [
+        `export const additives = ${readJson('additives.json')};`,
+        `export const ingredients = ${readJson('ingredients.json')};`,
+        `export const sugarAliases = ${readJson('sugar_aliases.json')};`,
+        `export const fatAliases = ${readJson('fat_aliases.json')};`,
+      ].join('\n');
+    },
+  };
+}
 
 export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    truelabelKbPlugin(),
     truelabelApiPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
@@ -76,6 +109,15 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+        },
+      },
+    },
+  },
   server: {
     port: 5173,
     allowedHosts: true,

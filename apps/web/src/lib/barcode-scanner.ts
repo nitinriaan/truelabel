@@ -1,5 +1,4 @@
-import { BrowserMultiFormatReader } from '@zxing/browser';
-import { BarcodeFormat, DecodeHintType } from '@zxing/library';
+import type { BrowserMultiFormatReader } from '@zxing/browser';
 import {
   classifyCameraError,
   isCameraContextAllowed,
@@ -37,15 +36,6 @@ interface BarcodeDetectorConstructor {
 
 const TARGET_NATIVE_FORMATS = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'itf'] as const;
 
-const TARGET_ZXING_FORMATS = [
-  BarcodeFormat.EAN_13,
-  BarcodeFormat.EAN_8,
-  BarcodeFormat.UPC_A,
-  BarcodeFormat.UPC_E,
-  BarcodeFormat.CODE_128,
-  BarcodeFormat.ITF,
-];
-
 function getGlobalBarcodeDetector(): BarcodeDetectorConstructor | null {
   const ctor = (globalThis as { BarcodeDetector?: BarcodeDetectorConstructor }).BarcodeDetector;
   return typeof ctor === 'function' ? ctor : null;
@@ -65,11 +55,22 @@ export async function isNativeBarcodeDetectorAvailable(): Promise<boolean> {
   return true;
 }
 
-export function createZxingReader(): BrowserMultiFormatReader {
-  const hints = new Map<DecodeHintType, unknown>();
-  hints.set(DecodeHintType.POSSIBLE_FORMATS, TARGET_ZXING_FORMATS);
-  hints.set(DecodeHintType.TRY_HARDER, true);
-  return new BrowserMultiFormatReader(hints);
+export async function createZxingReader(tryHarder = false): Promise<BrowserMultiFormatReader> {
+  const [{ BrowserMultiFormatReader: Reader }, { BarcodeFormat, DecodeHintType }] =
+    await Promise.all([import('@zxing/browser'), import('@zxing/library')]);
+  const hints = new Map<unknown, unknown>();
+  hints.set(DecodeHintType.POSSIBLE_FORMATS, [
+    BarcodeFormat.EAN_13,
+    BarcodeFormat.EAN_8,
+    BarcodeFormat.UPC_A,
+    BarcodeFormat.UPC_E,
+    BarcodeFormat.CODE_128,
+    BarcodeFormat.ITF,
+  ]);
+  if (tryHarder) {
+    hints.set(DecodeHintType.TRY_HARDER, true);
+  }
+  return new Reader(hints as never);
 }
 
 export function isTorchSupportedOnTrack(track: MediaStreamTrack | null | undefined): boolean {
@@ -115,8 +116,19 @@ export async function listCameraDevices(): Promise<CameraDeviceOption[]> {
 export class HybridBarcodeScanner {
   private nativeDetector: BarcodeDetectorInstance | null = null;
   private zxingReader: BrowserMultiFormatReader | null = null;
+  private zxingWorker: Worker | null = null;
+  private nextWorkerReqId = 1;
+  private pendingWorkerResolvers = new Map<
+    number,
+    (res: { rawValue: string | null; format?: string }) => void
+  >();
   private activeEngine: ScannerEngine = 'zxing';
   private nativeEmptyFrameCount = 0;
+  private readonly tryHarder: boolean;
+
+  constructor(tryHarder = false) {
+    this.tryHarder = tryHarder;
+  }
 
   async initialize(preferredEngine: 'auto' | ScannerEngine = 'auto'): Promise<ScannerEngine> {
     if (preferredEngine !== 'zxing' && (await isNativeBarcodeDetectorAvailable())) {
@@ -139,16 +151,89 @@ export class HybridBarcodeScanner {
       }
     }
 
-    this.zxingReader = createZxingReader();
+    this.ensureZxingWorker();
     this.activeEngine = 'zxing';
     return this.activeEngine;
   }
 
-  private ensureZxing(): BrowserMultiFormatReader {
+  private ensureZxingWorker(): Worker | null {
+    if (this.zxingWorker) return this.zxingWorker;
+    if (typeof Worker !== 'function') return null;
+
+    try {
+      const worker = new Worker(new URL('./zxing-worker.ts', import.meta.url), { type: 'module' });
+      worker.addEventListener(
+        'message',
+        (event: MessageEvent<{ id: number; rawValue: string | null; format?: string }>) => {
+          const resolver = this.pendingWorkerResolvers.get(event.data.id);
+          if (resolver) {
+            this.pendingWorkerResolvers.delete(event.data.id);
+            resolver(event.data);
+          }
+        },
+      );
+      worker.addEventListener('error', () => {
+        for (const [, resolver] of this.pendingWorkerResolvers) {
+          resolver({ rawValue: null });
+        }
+        this.pendingWorkerResolvers.clear();
+        this.zxingWorker = null;
+      });
+      this.zxingWorker = worker;
+      return worker;
+    } catch {
+      return null;
+    }
+  }
+
+  private async ensureZxing(): Promise<BrowserMultiFormatReader> {
     if (!this.zxingReader) {
-      this.zxingReader = createZxingReader();
+      this.zxingReader = await createZxingReader(this.tryHarder);
     }
     return this.zxingReader;
+  }
+
+  private async decodeViaZxing(canvas: HTMLCanvasElement): Promise<DetectedBarcode | null> {
+    const worker = this.ensureZxingWorker();
+    const ctx = worker ? canvas.getContext('2d', { willReadFrequently: true }) : null;
+    if (worker && ctx) {
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const reqId = this.nextWorkerReqId++;
+      const res = await new Promise<{ rawValue: string | null; format?: string }>((resolve) => {
+        this.pendingWorkerResolvers.set(reqId, resolve);
+        worker.postMessage(
+          {
+            id: reqId,
+            width: imgData.width,
+            height: imgData.height,
+            rgbaBuffer: imgData.data.buffer,
+            tryHarder: this.tryHarder,
+          },
+          [imgData.data.buffer],
+        );
+      });
+      if (!res.rawValue) return null;
+      const barcode = normalizeBarcode(res.rawValue);
+      if (!barcode) return null;
+      return {
+        barcode,
+        rawValue: res.rawValue,
+        engine: 'zxing',
+        format: res.format,
+      };
+    }
+
+    const reader = await this.ensureZxing();
+    const result = reader.decodeFromCanvas(canvas);
+    const rawValue = result.getText();
+    const barcode = normalizeBarcode(rawValue);
+    if (!barcode) return null;
+    return {
+      barcode,
+      rawValue,
+      engine: 'zxing',
+      format: String(result.getBarcodeFormat()),
+    };
   }
 
   async detectFromCanvas(canvas: HTMLCanvasElement): Promise<DetectedBarcode | null> {
@@ -181,19 +266,19 @@ export class HybridBarcodeScanner {
     }
 
     try {
-      const result = this.ensureZxing().decodeFromCanvas(canvas);
-      const rawValue = result.getText();
-      const barcode = normalizeBarcode(rawValue);
-      if (!barcode) return null;
-      return {
-        barcode,
-        rawValue,
-        engine: 'zxing',
-        format: String(result.getBarcodeFormat()),
-      };
+      return await this.decodeViaZxing(canvas);
     } catch {
       return null;
     }
+  }
+
+  dispose(): void {
+    this.zxingWorker?.terminate();
+    this.zxingWorker = null;
+    for (const [, resolver] of this.pendingWorkerResolvers) {
+      resolver({ rawValue: null });
+    }
+    this.pendingWorkerResolvers.clear();
   }
 
   getActiveEngine(): ScannerEngine {
@@ -202,7 +287,7 @@ export class HybridBarcodeScanner {
 }
 
 export async function decodeBarcodeFromFile(file: File): Promise<DetectedBarcode | null> {
-  const scanner = new HybridBarcodeScanner();
+  const scanner = new HybridBarcodeScanner(true);
   await scanner.initialize('auto');
 
   const bitmap = await createImageBitmap(file);
@@ -215,6 +300,7 @@ export async function decodeBarcodeFromFile(file: File): Promise<DetectedBarcode
     ctx.drawImage(bitmap, 0, 0);
     return await scanner.detectFromCanvas(canvas);
   } finally {
+    scanner.dispose();
     bitmap.close();
   }
 }
@@ -297,6 +383,7 @@ export async function startCameraScan(
   const stop = () => {
     if (stopped) return;
     stopped = true;
+    scanner.dispose();
     if (timerId !== null) {
       window.clearTimeout(timerId);
       timerId = null;
@@ -309,7 +396,7 @@ export async function startCameraScan(
     }
   };
 
-  const scheduleNext = (delayMs = 150) => {
+  const scheduleNext = (delayMs = 450) => {
     if (stopped) return;
     timerId = window.setTimeout(() => {
       void tick();
@@ -319,16 +406,21 @@ export async function startCameraScan(
   const tick = async () => {
     if (stopped) return;
     if (scanningFrame) {
-      scheduleNext(150);
+      scheduleNext(450);
       return;
     }
 
     if (video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0 && ctx) {
       scanningFrame = true;
       try {
-        if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
-          canvas.width = video.videoWidth;
-          canvas.height = video.videoHeight;
+        const targetWidth = Math.min(480, video.videoWidth);
+        const targetHeight = Math.max(
+          1,
+          Math.round(video.videoHeight * (targetWidth / video.videoWidth)),
+        );
+        if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+          canvas.width = targetWidth;
+          canvas.height = targetHeight;
         }
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
         const hit = await scanner.detectFromCanvas(canvas);
@@ -341,10 +433,10 @@ export async function startCameraScan(
       }
     }
 
-    scheduleNext(150);
+    scheduleNext(450);
   };
 
-  scheduleNext(120);
+  scheduleNext(engine === 'native' ? 200 : 1800);
 
   return {
     engine,

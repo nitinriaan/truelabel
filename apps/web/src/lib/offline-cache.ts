@@ -1,8 +1,23 @@
-import { ProductApiResponseSchema, type ProductApiResponse } from '@truelabel/schemas';
+import type { ProductApiResponse } from '@truelabel/schemas';
 import { normalizeBarcode } from './barcode-utils.js';
 
 export const OFFLINE_CACHE_KEY = 'truelabel:scanned-products:v1';
 const MAX_CACHED_PRODUCTS = 100;
+
+function isProductApiResponse(value: unknown): value is ProductApiResponse {
+  if (!value || typeof value !== 'object') return false;
+  const v = value as Record<string, unknown>;
+  const product = v.product as Record<string, unknown> | undefined;
+  const score = v.score as Record<string, unknown> | undefined;
+  return Boolean(
+    product &&
+    typeof product.barcode === 'string' &&
+    score &&
+    typeof score.nutriScore === 'object' &&
+    typeof score.stars === 'object' &&
+    typeof score.trafficLights === 'object',
+  );
+}
 
 export interface CachedProductEntry {
   barcode: string;
@@ -41,12 +56,11 @@ export class OfflineProductCache {
         if (typeof candidate.barcode !== 'string' || typeof candidate.cachedAt !== 'string') {
           continue;
         }
-        const validated = ProductApiResponseSchema.safeParse(candidate.data);
-        if (validated.success) {
+        if (isProductApiResponse(candidate.data)) {
           valid.push({
             barcode: candidate.barcode,
             cachedAt: candidate.cachedAt,
-            data: validated.data,
+            data: candidate.data,
           });
         }
       }
@@ -142,21 +156,24 @@ export async function fetchProductWithOfflineFallback(
 
     if (response.ok) {
       const json = (await response.json()) as unknown;
-      const parsed = ProductApiResponseSchema.safeParse(json);
-      if (!parsed.success) {
+      if (!isProductApiResponse(json)) {
         return {
           status: 'error',
           barcode: normalized,
           message: 'Received an invalid product payload from the server.',
         };
       }
+      const isBrowserOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+      const existing = isBrowserOffline ? cache.get(normalized) : null;
       const now = new Date().toISOString();
-      cache.put(parsed.data);
+      if (!isBrowserOffline) {
+        cache.put(json);
+      }
       return {
         status: 'ok',
-        data: parsed.data,
-        fromOfflineCache: false,
-        cachedAt: now,
+        data: json,
+        fromOfflineCache: isBrowserOffline,
+        cachedAt: existing?.cachedAt ?? now,
       };
     }
 

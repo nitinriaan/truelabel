@@ -3,18 +3,21 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BarcodeScannerView } from '../components/BarcodeScannerView.js';
 import { InstallBanner } from '../components/InstallBanner.js';
-import { normalizeBarcode, SAMPLE_INDIAN_BARCODES } from '../lib/barcode-utils.js';
-import { OfflineProductCache, type CachedProductEntry } from '../lib/offline-cache.js';
+import {
+  normalizeBarcode,
+  readRecentScanSummaries,
+  SAMPLE_INDIAN_BARCODES,
+  type RecentScanSummary,
+} from '../lib/barcode-utils.js';
 
 export function ScanPage() {
   const navigate = useNavigate();
   const [manualInput, setManualInput] = useState('');
   const [validationError, setValidationError] = useState<string | null>(null);
-  const [recentScans, setRecentScans] = useState<CachedProductEntry[]>([]);
+  const [recentScans, setRecentScans] = useState<RecentScanSummary[]>([]);
 
   useEffect(() => {
-    const cache = new OfflineProductCache();
-    setRecentScans(cache.list().slice(0, 4));
+    setRecentScans(readRecentScanSummaries(4));
   }, []);
 
   const handleDetected = useCallback(
@@ -37,8 +40,6 @@ export function ScanPage() {
 
   return (
     <div className="space-y-6">
-      <InstallBanner />
-
       <div className="space-y-1">
         <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">Scan a food pack</h1>
         <p className="text-sm text-slate-600">
@@ -48,6 +49,8 @@ export function ScanPage() {
       </div>
 
       <BarcodeScannerView onBarcodeDetected={handleDetected} />
+
+      <InstallBanner />
 
       <section
         aria-label="Manual barcode entry"
@@ -136,14 +139,14 @@ export function ScanPage() {
                 >
                   <div className="min-w-0">
                     <p className="truncate font-semibold text-slate-900">
-                      {item.data.product.name ?? `Barcode ${item.barcode}`}
+                      {item.name ?? `Barcode ${item.barcode}`}
                     </p>
-                    <p className="truncate text-xs text-slate-500">
-                      {item.data.product.brand ?? 'Unknown brand'} · {item.barcode}
+                    <p className="truncate text-xs text-slate-600">
+                      {item.brand ?? 'Unknown brand'} · {item.barcode}
                     </p>
                   </div>
                   <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800">
-                    {item.data.score.stars.adjusted}★ · {item.data.score.nutriScore.grade}
+                    {item.stars ?? '—'}★ · {item.grade ?? '—'}
                   </span>
                 </Link>
               </li>

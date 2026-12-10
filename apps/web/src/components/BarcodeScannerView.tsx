@@ -195,13 +195,13 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
   return (
     <section aria-label="Barcode camera scanner" className="space-y-3">
       <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-slate-950 shadow-md">
-        <div className="relative aspect-[4/3] w-full sm:aspect-[16/10]">
+        <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10]">
           <video
             ref={videoRef}
             playsInline
             muted
             aria-label="Live camera viewfinder for scanning food barcodes"
-            className={`h-full w-full object-cover ${status === 'error' || !cameraActive ? 'hidden' : 'block'}`}
+            className={`absolute inset-0 h-full w-full object-cover ${status === 'error' || !cameraActive ? 'invisible' : 'visible'}`}
           />
 
           {status === 'scanning' && (
@@ -219,20 +219,20 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
           )}
 
           {status === 'starting' && cameraActive && (
-            <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center text-slate-200">
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/90 p-6 text-center text-slate-200">
               <Camera className="h-8 w-8 animate-pulse text-teal-300" aria-hidden="true" />
               <p className="text-sm font-medium">Starting camera...</p>
             </div>
           )}
 
           {!cameraActive && status !== 'error' && (
-            <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-slate-200">
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-950 p-6 text-center text-slate-200">
               <CameraOff className="h-8 w-8 text-slate-400" aria-hidden="true" />
               <p className="text-sm text-slate-300">Camera paused to save battery.</p>
               <button
                 type="button"
                 onClick={() => setCameraActive(true)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-500"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-600"
               >
                 <Camera className="h-4 w-4" aria-hidden="true" />
                 Resume Camera
@@ -243,7 +243,7 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
           {status === 'error' && errorCopy && (
             <div
               role="alert"
-              className="flex h-full flex-col items-center justify-center gap-3 bg-slate-900 p-6 text-center text-slate-100"
+              className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-900 p-6 text-center text-slate-100"
             >
               <CameraOff className="h-9 w-9 text-amber-400" aria-hidden="true" />
               <div className="max-w-sm space-y-1">
@@ -257,7 +257,7 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
                     setCameraActive(true);
                     setRetryToken((n) => n + 1);
                   }}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-500"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-600"
                 >
                   <RefreshCw className="h-4 w-4" aria-hidden="true" />
                   Retry Camera
@@ -268,7 +268,7 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
         </div>
 
         {/* Scanner toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-slate-900/95 px-3 py-2.5 text-xs text-slate-200">
+        <div className="flex min-h-13 flex-nowrap items-center justify-between gap-2 overflow-x-auto border-t border-slate-800 bg-slate-900/95 px-3 py-2 text-xs text-slate-200">
           <div className="flex items-center gap-2">
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-medium ${
@@ -357,7 +357,7 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
       <p
         role="status"
         aria-live="polite"
-        className="min-h-5 px-1 text-xs font-medium text-slate-600"
+        className="h-5 truncate px-1 text-xs font-medium text-slate-600"
       >
         {announcement}
       </p>

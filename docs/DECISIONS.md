@@ -87,11 +87,13 @@ This log records key product, architectural, and dependency decisions made for *
 
 ---
 
-## PWA Shell & Scanner Decisions (Phase 5)
+## PWA Shell & Scanner Decisions (Phase 5 & Phase 6)
 
 - **Hybrid `BarcodeDetector` + `@zxing/browser` scanner engine**
-  - _Why:_ Uses Chromium's hardware-accelerated `BarcodeDetector` (`ean_13`, `ean_8`, `upc_a`, `upc_e`, `code_128`, `itf`) when available and automatically falls back to `@zxing/browser` on Safari/iOS/Firefox/headless browsers, plus image-file decoding and manual input fallbacks.
+  - _Why:_ Uses Chromium's hardware-accelerated `BarcodeDetector` (`ean_13`, `ean_8`, `upc_a`, `upc_e`, `code_128`, `itf`) when available and falls back to `@zxing/library` inside a dedicated Web Worker ([`zxing-worker.ts`](apps/web/src/lib/zxing-worker.ts)) on Safari/iOS/Firefox/headless browsers, keeping UI main-thread blocking near zero.
   - _Alternatives rejected:_ `BarcodeDetector`-only (fails on iOS Safari and Firefox); external paid SDK (cost & bundle bloat).
+- **Virtual browser KB module (`virtual:truelabel-kb`) + route-level code splitting**
+  - _Why:_ Exposes `data/*.json` to `@truelabel/ingredients` inside a lazy browser chunk so tap-for-detail ingredient sheets and client-side "For you" personalization work 100% offline while preserving strict TypeScript `rootDir: "src"`.
 - **Local `/api/v1` Vite dev & preview middleware (`apps/web/vite-api-plugin.ts`)**
   - _Why:_ Serves `@truelabel/api` on the same origin as the Vite PWA so Playwright E2E tests and live mobile HTTPS tunnel testing work seamlessly without separate CORS configuration.
 - **Two-layer offline scan cache (`vite-plugin-pwa` Workbox + `OfflineProductCache`)**

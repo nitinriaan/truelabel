@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@truelabel/i18n": "workspace:^",
+    "@truelabel/ingredients": "workspace:^",
     "@truelabel/schemas": "workspace:^",
     "@zxing/browser": "^0.2.1",
     "lucide-react": "^1.89.0",
