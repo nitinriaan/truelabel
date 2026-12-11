@@ -1186,4 +1186,54 @@ describe('exhaustive threshold & edge-case coverage', () => {
     expect(norm.derivedFromServing).toBe(false);
     expect(norm.missingFields).toHaveLength(6);
   });
+
+  it('property test: scoreProduct is strictly deterministic and bounded across 100 generated inputs', () => {
+    // Seeded LCG PRNG so the property sweep is 100% reproducible across CI runs.
+    let seed = 20261212;
+    const nextRand = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 0xffffffff;
+    };
+
+    const categories = ['general', 'beverage', 'added_fat', 'cheese'] as const;
+    const samplesIngs = [
+      'Whole Oats, Almonds',
+      'Refined Wheat Flour (Maida), Sugar, Palm Oil, Salt, E102, E322',
+      'Carbonated Water, Sugar, Caffeine, Flavour',
+      'Mustard Oil',
+    ];
+
+    for (let i = 0; i < 100; i += 1) {
+      const cat = categories[i % categories.length]!;
+      const fatG = Math.round(nextRand() * 45 * 10) / 10;
+      const satFatG = Math.round(nextRand() * Math.min(fatG, 30) * 10) / 10;
+      const input = {
+        name: `Fixture-${i}`,
+        category: cat,
+        nutritionPer100g: {
+          energyKcal: Math.round(nextRand() * 880),
+          fatG,
+          saturatedFatG: satFatG,
+          sugarsG: Math.round(nextRand() * 60 * 10) / 10,
+          saltG: Math.round(nextRand() * 4 * 100) / 100,
+          fiberG: Math.round(nextRand() * 15 * 10) / 10,
+          proteinG: Math.round(nextRand() * 35 * 10) / 10,
+        },
+        fruitVegNutPct: Math.round(nextRand() * 100),
+        ingredientsText: samplesIngs[i % samplesIngs.length]!,
+        highConcernAdditives: i % 5 === 0 ? ['Tartrazine'] : [],
+      };
+
+      const first = scoreProduct(input);
+      const second = scoreProduct(input);
+
+      expect(JSON.stringify(second)).toBe(JSON.stringify(first));
+      expect(first.stars.adjusted).toBeGreaterThanOrEqual(1);
+      expect(first.stars.adjusted).toBeLessThanOrEqual(5);
+      expect(['A', 'B', 'C', 'D', 'E']).toContain(first.nutriScore.grade);
+      for (const light of Object.values(first.trafficLights)) {
+        expect(['green', 'yellow', 'red']).toContain(light.level);
+      }
+    }
+  });
 });

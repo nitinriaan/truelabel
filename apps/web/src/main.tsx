@@ -4,7 +4,10 @@ import { I18nextProvider } from 'react-i18next';
 import { registerSW } from 'virtual:pwa-register';
 import { App } from './App.js';
 import { appI18n } from './lib/i18n.js';
+import { initMonitoring } from './lib/monitoring.js';
 import './styles/index.css';
+
+initMonitoring();
 
 if (import.meta.env.PROD) {
   registerSW({ immediate: true });

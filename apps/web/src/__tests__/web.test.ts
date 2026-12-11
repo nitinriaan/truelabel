@@ -11,6 +11,7 @@ import {
   OfflineProductCache,
 } from '../lib/offline-cache.js';
 import { buildLocalDataExport, clearAllLocalUserData } from '../lib/account-sync.js';
+import { parseSentryDsn, sanitizeTelemetryPayload } from '../lib/monitoring.js';
 import { evaluatePersonalizedWarnings, type WarningCondition } from '../lib/personalization.js';
 import {
   createEmptyProfile,
@@ -483,5 +484,33 @@ describe('Phase 6 user profile store and personalization warnings', () => {
 
     clearAllLocalUserData();
     expect(exported.scanHistory[0]?.barcode).toBe('8901000000002');
+  });
+
+  it('scrubs health conditions, allergies, and auth tokens from telemetry payloads', () => {
+    expect(parseSentryDsn('https://abc123@o456.ingest.sentry.io/789')).toEqual({
+      endpoint: 'https://o456.ingest.sentry.io/api/789/store/',
+      publicKey: 'abc123',
+    });
+    expect(parseSentryDsn('not-a-url')).toBeNull();
+
+    const scrubbed = sanitizeTelemetryPayload({
+      event: 'error',
+      userConditions: ['diabetes'],
+      allergies: ['peanut'],
+      isPregnant: true,
+      email: 'asha@example.com',
+      headers: { authorization: 'Bearer secret-token' },
+      tags: { screen: 'product' },
+    });
+
+    expect(scrubbed).toEqual({
+      event: 'error',
+      userConditions: '[Filtered]',
+      allergies: '[Filtered]',
+      isPregnant: '[Filtered]',
+      email: '[Filtered]',
+      headers: { authorization: '[Filtered]' },
+      tags: { screen: 'product' },
+    });
   });
 });

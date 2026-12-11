@@ -12,7 +12,10 @@ import {
 } from '../index.js';
 
 const KB = loadKnowledgeBase(resolve(process.cwd(), 'data'));
-const SAMPLE_JPEG_B64 = Buffer.from('fake-jpeg-label-photo-bytes-123456').toString('base64');
+const makeFakeJpegB64 = (label: string) =>
+  Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.from(label)]).toString('base64');
+
+const SAMPLE_JPEG_B64 = makeFakeJpegB64('fake-jpeg-label-photo-bytes-123456');
 
 const VALID_EXTRACTION: OcrExtraction = {
   product_name: 'Oats & Honey Bar',
@@ -107,7 +110,7 @@ describe('Phase 7 OCR API endpoints, retry, caching, budget cap, and community s
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-real-ip': '1.2.3.4' },
         body: JSON.stringify({
-          imageBase64: Buffer.from('different-angle-photo-bytes-999').toString('base64'),
+          imageBase64: makeFakeJpegB64('different-angle-photo-bytes-999'),
           mimeType: 'image/jpeg',
           barcode: '8905551112223',
         }),
@@ -152,7 +155,7 @@ describe('Phase 7 OCR API endpoints, retry, caching, budget cap, and community s
       new Request('http://localhost/api/v1/ocr', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-real-ip': '9.9.9.9' },
-        body: JSON.stringify({ imageBase64: Buffer.from('photo-1-xyz').toString('base64') }),
+        body: JSON.stringify({ imageBase64: makeFakeJpegB64('photo-1-xyz') }),
       }),
     );
     expect(((await req1.json()) as { provider: string }).provider).toBe('gemini');
@@ -162,7 +165,7 @@ describe('Phase 7 OCR API endpoints, retry, caching, budget cap, and community s
       new Request('http://localhost/api/v1/ocr', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-real-ip': '9.9.9.9' },
-        body: JSON.stringify({ imageBase64: Buffer.from('photo-2-xyz').toString('base64') }),
+        body: JSON.stringify({ imageBase64: makeFakeJpegB64('photo-2-xyz') }),
       }),
     );
     const body2 = (await req2.json()) as {
@@ -179,7 +182,7 @@ describe('Phase 7 OCR API endpoints, retry, caching, budget cap, and community s
       new Request('http://localhost/api/v1/ocr', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-real-ip': '9.9.9.9' },
-        body: JSON.stringify({ imageBase64: Buffer.from('photo-3-xyz').toString('base64') }),
+        body: JSON.stringify({ imageBase64: makeFakeJpegB64('photo-3-xyz') }),
       }),
     );
     expect(req3.status).toBe(429);
