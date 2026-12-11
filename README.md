@@ -1,46 +1,70 @@
 # TrueLabel
 
-**TrueLabel** is a mobile-first Progressive Web App (PWA) for scanning packaged food barcodes (focused on India) and delivering transparent, deterministic, evidence-based health insights.
+**TrueLabel** is a mobile-first Progressive Web App (PWA) for scanning packaged food barcodes (focused on India) and delivering deterministic, evidence-based nutrition scores, ingredient breakdowns, misleading-claim flags, and personalized health warnings in English and Hindi.
 
 ## Core Principles
 
-- **Deterministic scoring:** Grades (1–5 stars, A–E Nutri-Score, UK-style traffic lights, NOVA group) are computed strictly by a published, testable TypeScript algorithm—never by an AI model.
-- **LLMs strictly scoped:** Used only for structured OCR extraction from label photos (always confirmed by the user) and plain-language summaries grounded in computed facts.
-- **No brand money, ever:** Zero sponsored scores or paid placements.
-- **Not medical advice:** Informational guidance only, with clear disclaimers.
-- **Offline-tolerant & privacy-first:** Scoring runs on-device, cached scans work offline, and health profiles support local-only mode and full deletion.
+- **Deterministic scoring:** Health Stars (1.0–5.0), Nutri-Score grades (A–E), UK FSA-style traffic lights, Indian FSSAI % RDA badges, and NOVA groups are computed strictly by a pure, testable TypeScript engine—never by an AI model.
+- **Scoped OCR extraction:** Vision AI (`Gemini` / `OpenAI`) is used only as a rate-limited, budget-capped fallback when a barcode is missing, always falls back to free offline `tesseract.js` when needed, and requires user confirmation before scoring.
+- **No brand money, ever:** Zero sponsored scores, paid placements, or ad trackers; data corrections are reviewed strictly on physical label evidence.
+- **Not medical advice:** Informational and educational guidance only, with clear clinical disclaimers.
+- **Offline-first & privacy-first:** Scoring runs deterministically, scanned products work offline, and health profiles support guest local-only mode, JSON data export, and full account deletion.
+
+## Implemented Capabilities
+
+- **Barcode & Photo Scanner:** Camera scanning (`BarcodeDetector` + `@zxing/browser` worker fallback), torch/camera switch, image upload, and manual entry.
+- **Scoring Engine (`@truelabel/scoring`):** Nutri-Score 2017 (general food, beverages, added fats, cheeses), Health Stars with transparent NOVA-4 / high-concern deductions, traffic lights, and deterministic property tests.
+- **Ingredient & Additive KB (`@truelabel/ingredients`):** Nested ingredient parser, sugar & fat alias detectors, and cited monographs across **115 additives** and **154 ingredients** (`data/`).
+- **Misleading-Claim Checker (`@truelabel/claims`):** **12 deterministic claim rules** aligned with FSSAI Advertising and Claims (2018) & Labelling (2020) regulations.
+- **Bilingual MVP (`@truelabel/i18n`):** Complete English (`en`) and Hindi (`hi`) UI catalogs with a persistent `EN | हिं` switcher and regional locale architecture.
+- **Accounts & Sync (`apps/api`, Supabase):** Optional email magic-link & Google OAuth sign-in, guest local-only storage, cloud history/profile sync with RLS, `/api/v1/account/export`, and `DELETE /api/v1/account`.
 
 ## Repository Layout
 
 ```text
 .
+├── api/
+│   └── vercel.ts         # Vercel serverless entry wrapping apps/api
 ├── apps/
-│   ├── web/              # React + Vite + Tailwind PWA (Phase 5+)
-│   └── api/              # Serverless API functions (Phase 4+)
+│   ├── web/              # React + Vite + Tailwind PWA & Workbox offline SW
+│   └── api/              # Versioned /api/v1/* handlers (Supabase, OFF, OCR, auth)
 ├── packages/
-│   ├── scoring/          # Pure TS scoring engine (Phase 1)
-│   ├── ingredients/      # Ingredient parser, normalizer & KB matcher (Phase 2)
-│   ├── claims/           # Misleading-claim checker rules (Phase 3)
-│   ├── schemas/          # Shared Zod schemas & types
-│   └── i18n/             # English & Hindi translations (Phase 9+)
-├── data/                 # Curated JSON KBs & real product fixtures
-├── docs/                 # Methodology, decisions, open questions, data sources
-└── .github/workflows/    # CI (lint, format, typecheck, test)
+│   ├── scoring/          # Pure TS scoring engine
+│   ├── ingredients/      # Ingredient parser, normalizer & KB matcher
+│   ├── claims/           # Rule-based misleading-claim checker
+│   ├── ocr/              # Bilingual nutrition/ingredient OCR parser & cost ledger
+│   ├── schemas/          # Shared Zod schemas & TypeScript contracts
+│   └── i18n/             # English & Hindi translations (extensible locales)
+├── data/                 # Cited additive, ingredient, alias & claim JSON KBs + fixtures
+├── supabase/migrations/  # Postgres schema, RLS policies & OCR cache migrations
+├── scripts/              # KB validator & API load-test benchmark
+├── docs/                 # Methodology, privacy, terms, runbook & contributor guides
+└── vercel.json           # Deployment routing & CSP/security headers
 ```
 
-## Development Commands
+## Quickstart (Local Development)
 
 Requires **Node.js >= 20** and **pnpm >= 9**.
 
 ```bash
-pnpm install        # Install dependencies
-pnpm lint           # Run ESLint across workspace
-pnpm format:check   # Check Prettier formatting
-pnpm typecheck      # Run TypeScript typechecking in all packages/apps
-pnpm validate:kb   # Validate additive, ingredient, alias & claim rules JSON KBs
-pnpm test          # Run Vitest unit & API integration tests
-pnpm build         # Build all workspace packages & production PWA
-pnpm --filter @truelabel/web test:e2e  # Run Playwright mobile/PWA E2E suite
+pnpm install
+cp .env.example .env.local   # Optional: local seeded fixtures work without external keys
+pnpm --filter @truelabel/web dev
+```
+
+Open `http://localhost:5173` (comes pre-wired with local fixture API middleware so sample Indian barcodes and `/scan-label` work offline without Supabase keys).
+
+## Verification & Build Commands
+
+```bash
+pnpm lint                              # ESLint across workspace
+pnpm format:check                      # Prettier check
+pnpm typecheck                         # Build libs & TypeScript check across all 8 projects
+pnpm validate:kb                       # Verify KB schemas, citations, dates & counts
+pnpm test                              # Vitest unit, property, security & API integration tests
+pnpm build                             # Build all packages & production PWA
+node scripts/load-test.mjs             # Concurrent API throughput & latency benchmark
+pnpm --filter @truelabel/web test:e2e  # Playwright mobile/PWA E2E suite
 ```
 
 ## Documentation
