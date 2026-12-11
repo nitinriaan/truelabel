@@ -218,8 +218,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Tepary / Moth Bean Flour",
-        "summary": "Pulse flour commonly used alongside gram flour in traditional bhujia namkeen."
+        "canonical_name": "मोठ / तेपरी बीन आटा",
+        "summary": "नमकीन व भुजिया बनाने में प्रयुक्त उच्च-प्रोटीन दाल आटा।"
       }
     }
   },
@@ -253,8 +253,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Corn Starch / Maize Flour",
-        "summary": "Extracted starch or meal from maize used as a crispness enhancer and thickener."
+        "canonical_name": "कॉर्न स्टार्च (मक्का का मांड)",
+        "summary": "सॉस व नमकीन में प्रयुक्त रिफ़ाइंड मक्का स्टार्च जिसमें फ़ाइबर न के बराबर होता है।"
       }
     }
   },
@@ -294,8 +294,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Millet Flour (Ragi / Jowar / Bajra)",
-        "summary": "Traditional Indian nutrient-dense whole grains (finger millet, sorghum, pearl millet)."
+        "canonical_name": "मोटा अनाज आटा (मिलेट फ़्लोर)",
+        "summary": "ज्वार, बाजरा या रागी जैसे पोषक अनाजों का आटा।"
       }
     }
   },
@@ -322,8 +322,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Barley / Malted Barley",
-        "summary": "Cereal grain used whole or sprouted/malted in beverages and cereals."
+        "canonical_name": "जौ (बार्ली)",
+        "summary": "घुलनशील बीटा-ग्लूकन फ़ाइबर युक्त साबुत अनाज (ग्लूटेन युक्त)।"
       }
     }
   },
@@ -350,8 +350,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Tapioca Starch (Sabudana)",
-        "summary": "Gluten-free starch extracted from cassava root."
+        "canonical_name": "टैपिओका स्टार्च (साबूदाना आटा)",
+        "summary": "कसावा जड़ से निकाला गया ग्लूटेन-मुक्त शुद्ध स्टार्च।"
       }
     }
   },
@@ -378,8 +378,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Wheat Gluten (Vital Wheat Gluten)",
-        "summary": "Concentrated wheat protein fraction added to noodles and breads for elasticity."
+        "canonical_name": "व्हीट ग्लूटेन (गेहूं प्रोटीन)",
+        "summary": "ब्रेड को लचीला बनाने वाला गेहूं का प्रोटीन; सीलिएक रोगियों के लिए वर्जित।"
       }
     }
   },
@@ -408,8 +408,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Wheat Bran",
-        "summary": "Outer fibrous layer of the wheat kernel."
+        "canonical_name": "गेहूं का चोकर (व्हीट ब्रान)",
+        "summary": "अघुलनशील फ़ाइबर से भरपूर गेहूं की बाहरी परत (ग्लूटेन युक्त)।"
       }
     }
   },
@@ -436,8 +436,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Quinoa",
-        "summary": "Nutrient-dense pseudocereal seed with complete essential amino acid profile."
+        "canonical_name": "क्विनोआ",
+        "summary": "सभी आवश्यक अमीनो एसिड से भरपूर ग्लूटेन-मुक्त बीज।"
       }
     }
   },
@@ -535,8 +535,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Honey",
-        "summary": "Natural bee nectar sugar (still classified as a free sugar)."
+        "canonical_name": "शहद",
+        "summary": "प्राकृतिक मीठास जो पोषण गणना में मुक्त शक्कर के रूप में गिनी जाती है।"
       }
     }
   },
@@ -621,8 +621,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Dextrose (Glucose)",
-        "summary": "Pure glucose sugar derived from starch."
+        "canonical_name": "डेक्सट्रोज़ (ग्लूकोज़)",
+        "summary": "स्टार्च से बनी तेज़ी से रक्त शर्करा बढ़ाने वाली शक्कर।"
       }
     }
   },
@@ -685,8 +685,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Malt Extract / Barley Malt Extract",
-        "summary": "Sweet, dark syrup extracted from malted barley used in malt drinks and biscuits."
+        "canonical_name": "माल्ट अर्क (जौ सत्व)",
+        "summary": "अंकुरित जौ से प्राप्त मीठा स्वाद व रंग देने वाला सत्व (ग्लूटेन स्रोत)।"
       }
     }
   },
@@ -722,8 +722,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Fruit Juice Concentrate",
-        "summary": "Dehydrated fruit juice used as a concentrated sweetener."
+        "canonical_name": "फ़्रूट जूस कॉन्सेंट्रेट",
+        "summary": "फ़ाइबर हटाकर गाढ़ा किया गया फलों का रस जो अतिरिक्त शक्कर जैसा असर डालता है।"
       }
     }
   },
@@ -780,8 +780,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Lactose",
-        "summary": "Milk sugar extracted from whey."
+        "canonical_name": "लैक्टोज़ (दुग्ध शक्कर)",
+        "summary": "दूध में प्राकृतिक रूप से पाई जाने वाली शक्कर (लैक्टोज़ असहिष्णुता जांचें)।"
       }
     }
   },
@@ -937,8 +937,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Interesterified Vegetable Fat",
-        "summary": "Industrial fat whose fatty acids are chemically or enzymatically rearranged to solidify without trans fats."
+        "canonical_name": "इंटरएस्टरीफ़ाइड वनस्पति वसा",
+        "summary": "ट्रांस-फ़ैट बिना ठोस बनावट देने हेतु रासायनिक/एंज़ाइमेटिक रूप से संशोधित वसा।"
       }
     }
   },
@@ -1083,8 +1083,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Olive Oil",
-        "summary": "Mediterranean oil rich in monounsaturated oleic acid and (when extra virgin) polyphenols."
+        "canonical_name": "जैतून का तेल (ऑलिव ऑयल)",
+        "summary": "मोनोअनसैचुरेटेड वसा व एंटीऑक्सीडेंट से भरपूर हृदय-अनुकूल तेल।"
       }
     }
   },
@@ -1113,8 +1113,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Coconut Oil",
-        "summary": "Traditional South Indian oil composed of ~85-90% saturated fatty acids (largely lauric acid)."
+        "canonical_name": "नारियल का तेल",
+        "summary": "लगभग 85–90% संतृप्त वसा (लॉरिक एसिड) वाला उष्णकटिबंधीय तेल।"
       }
     }
   },
@@ -1141,8 +1141,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Butter",
-        "summary": "Churned dairy fat (~80% fat, ~50% saturated fat)."
+        "canonical_name": "मक्खन (बटर)",
+        "summary": "लगभग 80% दुग्ध वसा युक्त पारंपरिक डेयरी उत्पाद जिसमें संतृप्त वसा अधिक होती है।"
       }
     }
   },
@@ -1208,8 +1208,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Soybean Oil",
-        "summary": "Polyunsaturated vegetable oil containing both omega-6 and omega-3 fatty acids."
+        "canonical_name": "सोयाबीन तेल",
+        "summary": "बहुअसंतृप्त ओमेगा-6 व थोड़ा ओमेगा-3 युक्त रिफ़ाइंड वनस्पति तेल।"
       }
     }
   },
@@ -1282,8 +1282,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Milk Solids / Skimmed Milk Powder",
-        "summary": "Dehydrated dairy protein, lactose, and minerals used in chocolates, biscuits, and tea/coffee mixes."
+        "canonical_name": "मिल्क सॉलिड्स (दुग्ध ठोस)",
+        "summary": "दूध का सूखा रूप जिसमें प्रोटीन, लैक्टोज़ और दुग्ध वसा शामिल होती है।"
       }
     }
   },
@@ -1316,8 +1316,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Whey Protein (Concentrate / Isolate)",
-        "summary": "Fast-digesting milk protein fraction high in branched-chain amino acids."
+        "canonical_name": "व्हे प्रोटीन",
+        "summary": "पनीर/चीज़ निर्माण से प्राप्त तेज़ी से पचने वाला पूर्ण डेयरी प्रोटीन।"
       }
     }
   },
@@ -1353,8 +1353,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Cheese / Paneer",
-        "summary": "Coagulated dairy curd rich in protein and calcium."
+        "canonical_name": "चीज़",
+        "summary": "किण्वित डेयरी उत्पाद जिसमें प्रोटीन, कैल्शियम, संतृप्त वसा और नमक होता है।"
       }
     }
   },
@@ -1387,8 +1387,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Active Lactic / Yogurt Cultures",
-        "summary": "Beneficial starter bacteria (such as Lactobacillus and Streptococcus) used to ferment curd/dahi."
+        "canonical_name": "सक्रिय लैक्टिक कल्चर (प्रोबायोटिक जीवाणु)",
+        "summary": "दही व प्रोबायोटिक पेय जमाने वाले लाभकारी जीवाणु।"
       }
     }
   },
@@ -1421,8 +1421,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Casein / Sodium Caseinate",
-        "summary": "Primary slow-digesting dairy protein used in protein bars, creamers, and sports nutrition."
+        "canonical_name": "कैसीन / कैसीनेट",
+        "summary": "धीमे पचने वाला मुख्य दुग्ध प्रोटीन (दूध एलर्जी कारक)।"
       }
     }
   },
@@ -1486,8 +1486,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Almonds (Badam)",
-        "summary": "Nutrient-dense tree nut high in Vitamin E, fiber, and monounsaturated fats."
+        "canonical_name": "बादाम",
+        "summary": "स्वस्थ वसा, विटामिन E व फ़ाइबर युक्त मेवा (ट्री-नट एलर्जी)।"
       }
     }
   },
@@ -1514,8 +1514,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Cashews (Kaju)",
-        "summary": "Creamy tree nut rich in copper, magnesium, and monounsaturated fats."
+        "canonical_name": "काजू",
+        "summary": "मोनोअनसैचुरेटेड वसा व खनिज युक्त क्रीमी मेवा (ट्री-नट एलर्जी)।"
       }
     }
   },
@@ -1551,8 +1551,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Soybeans / Soy Protein Isolate",
-        "summary": "High-protein legume ingredient used in bars, noodles, and high-protein snacks."
+        "canonical_name": "सोया प्रोटीन आइसोलेट",
+        "summary": "सोयाबीन से निकाला गया उच्च-प्रोटीन पादप घटक (सोया एलर्जी कारक)।"
       }
     }
   },
@@ -1579,8 +1579,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Green Gram / Moong Dal",
-        "summary": "Staple Indian pulse rich in easily digestible plant protein and fiber."
+        "canonical_name": "साबुत हरी मूंग",
+        "summary": "प्रोटीन व फ़ाइबर से भरपूर पौष्टिक भारतीय दलहन।"
       }
     }
   },
@@ -1607,8 +1607,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Lentils / Black Gram (Masoor / Urad Dal)",
-        "summary": "Traditional Indian pulses providing plant protein, fiber, and iron."
+        "canonical_name": "दालें (लेंटिल्स)",
+        "summary": "फ़ाइबर, आयरन व वनस्पति प्रोटीन से भरपूर साबुत दालें।"
       }
     }
   },
@@ -1637,8 +1637,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Flaxseeds & Chia Seeds",
-        "summary": "Tiny oilseeds rich in plant omega-3 (ALA), lignans, and soluble fiber."
+        "canonical_name": "अलसी व चिया बीज",
+        "summary": "ओमेगा-3 (ALA) व घुलनशील फ़ाइबर से भरपूर स्वास्थ्यवर्धक बीज।"
       }
     }
   },
@@ -1665,8 +1665,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Sesame Seeds (Til)",
-        "summary": "Oilseed rich in calcium, iron, and unsaturated fats."
+        "canonical_name": "तिल (सफ़ेद/काले बीज)",
+        "summary": "कैल्शियम व स्वस्थ वसा युक्त पारंपरिक बीज (प्रमुख एलर्जी कारक)।"
       }
     }
   },
@@ -1693,8 +1693,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Pumpkin & Sunflower Seeds",
-        "summary": "Edible seeds providing magnesium, zinc, Vitamin E, and unsaturated fats."
+        "canonical_name": "कद्दू व सूरजमुखी के बीज",
+        "summary": "मैग्नीशियम, जिंक और विटामिन E से भरपूर बीज।"
       }
     }
   },
@@ -1723,8 +1723,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Potatoes / Potato Flakes",
-        "summary": "Starchy tuber forming the base of chips and extruded snacks."
+        "canonical_name": "आलू",
+        "summary": "कार्बोहाइड्रेट व पोटैशियम का प्राकृतिक स्रोत; चिप्स में अधिक तेल व नमक सोखता है।"
       }
     }
   },
@@ -1751,8 +1751,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Tomato / Tomato Paste",
-        "summary": "Concentrated tomato solids used in ketchups, noodle seasonings, and sauces."
+        "canonical_name": "टमाटर पेस्ट / प्यूरी",
+        "summary": "लाइकोपीन युक्त गाढ़ा टमाटर; सॉस में प्रायः चीनी व नमक के साथ उपयोग।"
       }
     }
   },
@@ -1781,8 +1781,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Mango Pulp / Puree",
-        "summary": "Pulped mango fruit used in packaged fruit drinks and yogurts."
+        "canonical_name": "आम का गूदा (मैंगो पल्प)",
+        "summary": "अल्फ़ांसो/तोतापुरी आम पल्प; पैकेज्ड ड्रिंक्स में अक्सर कम पल्प व अधिक चीनी होती है।"
       }
     }
   },
@@ -1811,8 +1811,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Orange Juice (100% / Reconstituted)",
-        "summary": "Fruit juice providing Vitamin C and potassium, though lacking whole-fruit fiber."
+        "canonical_name": "संतरे का रस",
+        "summary": "विटामिन C युक्त खट्टा रस; रेशा न होने से मुक्त शक्कर के रूप में गिना जाता है।"
       }
     }
   },
@@ -1841,8 +1841,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Dates & Raisins",
-        "summary": "Naturally sweet dried fruits used in muesli, energy bars, and biscuits."
+        "canonical_name": "खजूर व किशमिश",
+        "summary": "प्राकृतिक फ़ाइबर व खनिज वाले सूखे मेवे जिनमें प्राकृतिक शक्कर गाढ़ी होती है।"
       }
     }
   },
@@ -1875,8 +1875,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Dehydrated Vegetables (Carrot / Peas / Corn)",
-        "summary": "Air- or freeze-dried vegetable pieces used in instant noodles and masala oats."
+        "canonical_name": "सुखाई गई सब्ज़ियां",
+        "summary": "इंस्टैंट नूडल्स व सूप में प्रयुक्त गाजर, मटर व बीन्स के सूखे टुकड़े।"
       }
     }
   },
@@ -1912,8 +1912,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Onion & Garlic (Fresh / Dehydrated)",
-        "summary": "Aromatic culinary alliums providing natural savoury depth."
+        "canonical_name": "प्याज व लहसुन पाउडर",
+        "summary": "स्वाद व सुगंध बढ़ाने वाले प्राकृतिक मसाला घटक।"
       }
     }
   },
@@ -1972,8 +1972,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Cocoa Butter",
-        "summary": "Natural fat pressed from cacao beans, hallmark of authentic chocolate."
+        "canonical_name": "कोको बटर",
+        "summary": "चॉकलेट को पिघलने वाली बनावट देने वाली कोको बीज की प्राकृतिक वसा।"
       }
     }
   },
@@ -2000,8 +2000,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Coffee / Instant Coffee",
-        "summary": "Roasted coffee bean extract containing natural antioxidants and caffeine."
+        "canonical_name": "कॉफ़ी सत्व / घुलनशील कॉफ़ी",
+        "summary": "भुने कॉफ़ी बीजों का कैफ़ीन युक्त अर्क।"
       }
     }
   },
@@ -2028,8 +2028,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Tea / Green Tea Extract",
-        "summary": "Infused tea leaf solids providing catechins and mild natural caffeine."
+        "canonical_name": "चाय सत्व (टी एक्सट्रैक्ट)",
+        "summary": "पॉलीफ़ेनॉल व कैफ़ीन युक्त चाय की पत्ती का अर्क।"
       }
     }
   },
@@ -2099,8 +2099,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Black Salt (Kala Namak)",
-        "summary": "Sulfurous kiln-fired rock salt used in chaat masalas and Indian snacks."
+        "canonical_name": "काला नमक (सेंधा / ब्लैक सॉल्ट)",
+        "summary": "गंधक स्वाद वाला पारंपरिक नमक जिसमें नियमित नमक जितना ही सोडियम होता है।"
       }
     }
   },
@@ -2127,8 +2127,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Turmeric (Haldi)",
-        "summary": "Traditional Indian rhizome spice providing golden colour and curcuminoids."
+        "canonical_name": "हल्दी",
+        "summary": "करक्यूमिन युक्त पारंपरिक सुनहरा मसाला व प्राकृतिक रंग।"
       }
     }
   },
@@ -2162,8 +2162,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Red Chilli / Chilli Powder",
-        "summary": "Dried Capsicum spice providing heat and natural red-orange colour."
+        "canonical_name": "लाल मिर्च पाउडर",
+        "summary": "कैप्सेसिन व तीखापन देने वाला पारंपरिक मसाला।"
       }
     }
   },
@@ -2190,8 +2190,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Cumin (Jeera)",
-        "summary": "Aromatic Indian seed spice used across namkeen, masalas, and snacks."
+        "canonical_name": "जीरा",
+        "summary": "पाचन व तड़के के लिए प्रयुक्त सुगंधित भारतीय मसाला।"
       }
     }
   },
@@ -2218,8 +2218,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Coriander (Dhania)",
-        "summary": "Mild citrusy Indian spice staple in masala blends."
+        "canonical_name": "धनिया (साबुत / पाउडर)",
+        "summary": "मसाला मिश्रणों का प्रमुख शीतल व सुगंधित मसाला।"
       }
     }
   },
@@ -2246,8 +2246,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Black Pepper (Kali Mirch)",
-        "summary": "Pungent spice containing piperine."
+        "canonical_name": "काली मिर्च",
+        "summary": "पाइपेरिन युक्त तीखा पारंपरिक मसाला।"
       }
     }
   },
@@ -2286,8 +2286,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Spices & Condiments (Mixed)",
-        "summary": "Culinary blend of dried Indian spices and aromatics."
+        "canonical_name": "मिश्रित मसाले व गरम मसाला",
+        "summary": "दालचीनी, लौंग, इलायची, जीरा आदि भारतीय मसालों का मिश्रण।"
       }
     }
   },
@@ -2314,8 +2314,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Vinegar (Acetic Acid Fermentation)",
-        "summary": "Dilute acetic acid solution used for tanginess and natural preservation in pickles and sauces."
+        "canonical_name": "सिरका (विनेगर)",
+        "summary": "अचार व सॉस में स्वाद और अम्लीय संरक्षण देने वाला किण्वित घटक।"
       }
     }
   },
@@ -2392,8 +2392,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Added Flavourings (Natural / Nature-Identical / Artificial)",
-        "summary": "Concentrated aromatic chemicals or extracts used to restore or mimic taste in packaged foods."
+        "canonical_name": "अतिरिक्त स्वाद (प्राकृतिक / कृत्रिम फ़्लेवर)",
+        "summary": "पैकेट में गंध/स्वाद जोड़ने वाले घटक; अक्सर अल्ट्रा-प्रोसेस्ड पहचान चिह्न।"
       }
     }
   },
@@ -2452,8 +2452,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Yeast Extract",
-        "summary": "Concentrated yeast proteins rich in free glutamates used to boost savoury taste."
+        "canonical_name": "यीस्ट एक्सट्रैक्ट",
+        "summary": "उमामी नमकीन स्वाद बढ़ाने वाला खमीर सत्व जिसमें प्राकृतिक ग्लूटामेट होता है।"
       }
     }
   },
@@ -2488,8 +2488,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Hydrolysed Vegetable / Groundnut Protein",
-        "summary": "Acid- or enzyme-broken plant protein rich in free glutamates used in instant noodle tastemakers and soups."
+        "canonical_name": "हाइड्रोलाइज़्ड वेजिटेबल प्रोटीन (HVP)",
+        "summary": "नमकीन व नूडल मसालों में तीव्र उमामी स्वाद बढ़ाने वाला प्रोसेस घटक।"
       }
     }
   },
@@ -2523,8 +2523,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Chicory Root Fiber / Inulin / FOS",
-        "summary": "Prebiotic soluble fiber extracted from chicory root, common in protein bars and low-sugar snacks."
+        "canonical_name": "चिकोरी जड़ फ़ाइबर (इनुलिन / FOS)",
+        "summary": "प्रीबायोटिक घुलनशील फ़ाइबर जो कम कैलोरी में मिठास व रेशा बढ़ाता है।"
       }
     }
   },
@@ -2551,8 +2551,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Corn Grits / Maize",
-        "summary": "Milled maize kernels forming the base of cornflakes and extruded corn snacks."
+        "canonical_name": "कॉर्न फ़्लेक्स / मक्का ग्रिट्स",
+        "summary": "नाश्ते के अनाज व स्नैक्स में प्रयुक्त प्रोसेस्ड मक्का दाने।"
       }
     }
   },
@@ -2579,8 +2579,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Rice Bran",
-        "summary": "Nutrient-rich outer layer of brown rice."
+        "canonical_name": "चावल की भूसी (राइस ब्रान)",
+        "summary": "ब्रेकफ़ास्ट सीरियल व बेकरी में फ़ाइबर बढ़ाने वाली चावल की ऊपरी परत।"
       }
     }
   },
@@ -2607,8 +2607,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Desiccated Coconut / Coconut Milk",
-        "summary": "Dried coconut kernel or pressed coconut emulsion used in biscuits, curries, and sweets."
+        "canonical_name": "सूखा कद्दूकस नारियल (नारियल बुरादा)",
+        "summary": "संतृप्त वसा व रेशे से भरपूर सूखा नारियल गूदा।"
       }
     }
   },
@@ -2635,8 +2635,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Apple Juice / Puree",
-        "summary": "Pressed apple liquid or puree used in beverages and fruit bars."
+        "canonical_name": "सेब का रस / कॉन्सेंट्रेट",
+        "summary": "कई पैकेज्ड जूस में सस्ते बेस मीठेपन के रूप में प्रयुक्त।"
       }
     }
   },
@@ -2663,8 +2663,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Guava Pulp / Puree",
-        "summary": "Tropical fruit pulp high in Vitamin C."
+        "canonical_name": "अमरूद पल्प (गूदा)",
+        "summary": "विटामिन C व लाइकोपीन से भरपूर फल पल्प (अधिकांश बोतलबंद ड्रिंक्स में चीनी मिलाई जाती है)।"
       }
     }
   },
@@ -2691,8 +2691,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Lemon / Lime Juice",
-        "summary": "Citrus juice used for natural sourness and Vitamin C."
+        "canonical_name": "नींबू का रस",
+        "summary": "विटामिन C व प्राकृतिक सिट्रिक खटास देने वाला रस।"
       }
     }
   },
@@ -2719,8 +2719,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Tamarind Pulp (Imli)",
-        "summary": "Tangy traditional Indian fruit pulp used in chutneys, sauces, and snacks."
+        "canonical_name": "इमली पल्प",
+        "summary": "खट्टा-मीठा पारंपरिक चटनी व सॉस घटक।"
       }
     }
   },
@@ -2747,8 +2747,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Mustard Seeds (Rai / Sarson)",
-        "summary": "Pungent tempering seed used in pickles, mayonnaise, and savoury mixes."
+        "canonical_name": "सरसों / राई दाने",
+        "summary": "तड़के व अचार में प्रयुक्त बीज (संवेदनशील लोगों में एलर्जी कारक)।"
       }
     }
   },
@@ -2777,8 +2777,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Asafoetida (Hing)",
-        "summary": "Aromatic resin spice staple in Indian namkeen and lentil dishes."
+        "canonical_name": "हींग (असाफ़ोएटिडा)",
+        "summary": "पाचन व सुगंध के लिए चुटकी भर प्रयुक्त पारंपरिक भारतीय मसाला।"
       }
     }
   },
@@ -2805,8 +2805,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Fenugreek (Methi)",
-        "summary": "Bitter-aromatic Indian seed and dried leaf herb."
+        "canonical_name": "मेथी दाना / कसूरी मेथी",
+        "summary": "घुलनशील फ़ाइबर व हल्की कड़वाहट वाला पारंपरिक मसाला।"
       }
     }
   },
@@ -2833,8 +2833,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Dry Mango Powder (Amchur)",
-        "summary": "Tangy spice made from dried unripe green mangoes."
+        "canonical_name": "अमचूर (सूखा आम पाउडर)",
+        "summary": "चाट मसाले व नमकीन में खटास देने वाला कच्चे आम का पाउडर।"
       }
     }
   },
@@ -2861,8 +2861,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Curry Leaves (Kadi Patta)",
-        "summary": "Aromatic South Indian tempering leaf."
+        "canonical_name": "करी पत्ता (मीठा नीम)",
+        "summary": "दक्षिण भारतीय स्नैक्स व तड़के में प्रयुक्त सुगंधित पत्ता।"
       }
     }
   },
@@ -2889,8 +2889,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Candied / Tutti-Frutti Fruit Bits",
-        "summary": "Sugar-infused dehydrated papaya or fruit cubes often artificially coloured."
+        "canonical_name": "किशमिश पेस्ट / सूखे फल के टुकड़े",
+        "summary": "बेकरी व एनर्जी बार में बाइंडिंग व प्राकृतिक मिठास देने वाला पेस्ट।"
       }
     }
   },
@@ -2917,8 +2917,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Pea Protein Isolate",
-        "summary": "Plant-based protein isolated from yellow split peas."
+        "canonical_name": "मटर प्रोटीन आइसोलेट",
+        "summary": "पीले मटर से प्राप्त एलर्जी-अनुकूल वनस्पति प्रोटीन।"
       }
     }
   },
@@ -2945,8 +2945,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Pistachios (Pista)",
-        "summary": "Tree nut rich in fiber, potassium, and unsaturated fats."
+        "canonical_name": "पिस्ता",
+        "summary": "प्रोटीन, ल्यूटिन व स्वस्थ वसा से भरपूर मेवा (ट्री-नट एलर्जी)।"
       }
     }
   },
@@ -2973,8 +2973,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Walnuts (Akhrot)",
-        "summary": "Tree nut exceptionally rich in plant omega-3 (alpha-linolenic acid)."
+        "canonical_name": "अखरोट",
+        "summary": "ओमेगा-3 (ALA) व एंटीऑक्सीडेंट से भरपूर मेवा (ट्री-नट एलर्जी)।"
       }
     }
   },
@@ -3003,8 +3003,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Hazelnuts",
-        "summary": "Tree nut commonly used in chocolate spreads and pralines."
+        "canonical_name": "हेज़लनट (पहाड़ी बादाम)",
+        "summary": "चॉकलेट स्प्रेड व प्रालाइन में प्रयुक्त मेवा (ट्री-नट एलर्जी)।"
       }
     }
   },
@@ -3031,8 +3031,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Baker's Yeast",
-        "summary": "Natural leavening fungus (Saccharomyces cerevisiae) for bread and crackers."
+        "canonical_name": "बेकर्स यीस्ट (खमीर)",
+        "summary": "ब्रेड व पाव फुलाने वाला प्राकृतिक किण्वन जीव।"
       }
     }
   },
@@ -3059,8 +3059,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Microbial Rennet",
-        "summary": "Enzyme coagulant used to curdle milk in cheese making."
+        "canonical_name": "माइक्रोबियल / शाकाहारी रेनेट",
+        "summary": "शाकाहारी चीज़ जमाने में प्रयुक्त गैर-पशु एंज़ाइम।"
       }
     }
   },
@@ -3099,8 +3099,8 @@
     "last_reviewed": "2026-12-01",
     "translations": {
       "hi": {
-        "canonical_name": "Added Vitamins & Minerals Premix",
-        "summary": "Micronutrient fortification blend added to cereals, health drinks, and noodles."
+        "canonical_name": "विटामिन व खनिज प्रीमिक्स (फ़ोर्टिफ़िकेशन)",
+        "summary": "आयरन, फ़ोलिक एसिड, विटामिन D व B-कॉम्प्लेक्स पोषण संवर्धन मिश्रण।"
       }
     }
   },

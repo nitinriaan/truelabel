@@ -29,15 +29,21 @@ describe('Knowledge Base integrity & citation checks', () => {
     ).not.toThrow();
   });
 
-  it('meets Phase 9 KB coverage (>= 100 additives and >= 150 ingredients with Hindi translations)', () => {
+  it('meets Phase 9 KB coverage (>= 100 additives and >= 150 ingredients with 100% Devanagari Hindi translations)', () => {
+    const hasDevanagari = (text?: string) => /[\u0900-\u097F]/.test(text ?? '');
     expect(additives.length).toBeGreaterThanOrEqual(100);
     expect(ingredients.length).toBeGreaterThanOrEqual(150);
     expect(
-      additives.every((a) => Boolean(a.translations?.hi?.name && a.translations?.hi?.purpose)),
+      additives.every(
+        (a) =>
+          hasDevanagari(a.translations?.hi?.name) && hasDevanagari(a.translations?.hi?.purpose),
+      ),
     ).toBe(true);
     expect(
-      ingredients.every((i) =>
-        Boolean(i.translations?.hi?.canonical_name && i.translations?.hi?.summary),
+      ingredients.every(
+        (i) =>
+          hasDevanagari(i.translations?.hi?.canonical_name) &&
+          hasDevanagari(i.translations?.hi?.summary),
       ),
     ).toBe(true);
   });
