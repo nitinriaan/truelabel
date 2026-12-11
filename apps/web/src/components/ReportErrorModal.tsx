@@ -1,17 +1,18 @@
 import { CheckCircle2, Flag, X } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ReportCorrectionRequest } from '@truelabel/schemas';
 import { submitCorrectionReport } from '../lib/api-client.js';
 
-const REPORT_FIELDS: Array<{ value: ReportCorrectionRequest['field']; label: string }> = [
-  { value: 'nutrition_per_100g', label: 'Nutrition values (per 100g)' },
-  { value: 'ingredients_text', label: 'Ingredients list' },
-  { value: 'serving_size_g', label: 'Serving size (g)' },
-  { value: 'claims_on_pack', label: 'Front-of-pack claims' },
-  { value: 'name', label: 'Product name' },
-  { value: 'brand', label: 'Brand name' },
-  { value: 'category', label: 'Category' },
-  { value: 'other', label: 'Other error' },
+const REPORT_FIELD_KEYS: ReportCorrectionRequest['field'][] = [
+  'nutrition_per_100g',
+  'ingredients_text',
+  'serving_size_g',
+  'claims_on_pack',
+  'name',
+  'brand',
+  'category',
+  'other',
 ];
 
 export function ReportErrorModal({
@@ -23,6 +24,7 @@ export function ReportErrorModal({
   open: boolean;
   onClose: () => void;
 }) {
+  const { t } = useTranslation();
   const [field, setField] = useState<ReportCorrectionRequest['field']>('nutrition_per_100g');
   const [suggestedValue, setSuggestedValue] = useState('');
   const [note, setNote] = useState('');
@@ -35,7 +37,7 @@ export function ReportErrorModal({
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!suggestedValue.trim()) {
-      setError('Enter the value printed on the pack.');
+      setError(t('report.emptyValueError'));
       return;
     }
     setSubmitting(true);
@@ -76,12 +78,12 @@ export function ReportErrorModal({
             className="flex items-center gap-2 text-base font-extrabold text-slate-900"
           >
             <Flag className="h-4 w-4 text-teal-700" aria-hidden="true" />
-            Report a data correction
+            {t('report.title')}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close correction form"
+            aria-label={t('common.close')}
             className="inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -96,10 +98,9 @@ export function ReportErrorModal({
                 aria-hidden="true"
               />
               <div>
-                <p className="font-semibold">Correction submitted for review</p>
+                <p className="font-semibold">{t('report.submittedTitle')}</p>
                 <p className="mt-0.5 text-xs text-emerald-800">
-                  Reference ID: <span className="font-mono">{successId}</span>. Corrections are
-                  reviewed strictly on pack evidence.
+                  {t('report.submittedBody', { id: successId })}
                 </p>
               </div>
             </div>
@@ -111,14 +112,14 @@ export function ReportErrorModal({
               }}
               className="min-h-11 w-full rounded-2xl bg-teal-700 text-sm font-semibold text-white"
             >
-              Done
+              {t('common.done')}
             </button>
           </div>
         ) : (
           <form onSubmit={(e) => void handleSubmit(e)} className="mt-4 space-y-3 text-sm">
             <div>
               <label htmlFor="report-field" className="block text-xs font-semibold text-slate-700">
-                Which field differs from the label?
+                {t('report.fieldLabel')}
               </label>
               <select
                 id="report-field"
@@ -126,9 +127,9 @@ export function ReportErrorModal({
                 onChange={(e) => setField(e.target.value as ReportCorrectionRequest['field'])}
                 className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900"
               >
-                {REPORT_FIELDS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
+                {REPORT_FIELD_KEYS.map((key) => (
+                  <option key={key} value={key}>
+                    {t(`report.fields.${key}`)}
                   </option>
                 ))}
               </select>
@@ -139,7 +140,7 @@ export function ReportErrorModal({
                 htmlFor="report-suggested"
                 className="block text-xs font-semibold text-slate-700"
               >
-                Correct value printed on the pack
+                {t('report.valueLabel')}
               </label>
               <textarea
                 id="report-suggested"
@@ -153,7 +154,7 @@ export function ReportErrorModal({
 
             <div>
               <label htmlFor="report-note" className="block text-xs font-semibold text-slate-700">
-                Optional note
+                {t('report.noteLabel')}
               </label>
               <input
                 id="report-note"
@@ -176,7 +177,7 @@ export function ReportErrorModal({
               disabled={submitting}
               className="min-h-11 w-full rounded-2xl bg-teal-700 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-60"
             >
-              {submitting ? 'Submitting...' : 'Submit Correction'}
+              {submitting ? t('report.submitting') : t('report.submit')}
             </button>
           </form>
         )}

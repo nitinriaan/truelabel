@@ -8,6 +8,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import type { OcrExtraction } from '@truelabel/schemas';
 import { normalizeBarcode } from '../lib/barcode-utils.js';
@@ -78,6 +79,7 @@ function extractionToForm(extraction: OcrExtraction, barcode: string): EditableF
 }
 
 export function ScanLabelPage() {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -195,12 +197,9 @@ export function ScanLabelPage() {
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900">
           <Camera className="h-6 w-6 text-teal-700" aria-hidden="true" />
-          Read food label photo
+          {t('scanLabel.title')}
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Photograph the nutrition table and ingredients list. You always review and confirm every
-          value before we compute the score.
-        </p>
+        <p className="mt-1 text-sm text-slate-600">{t('scanLabel.subtitle')}</p>
       </div>
 
       {error && (
@@ -245,7 +244,7 @@ export function ScanLabelPage() {
                 className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-teal-700 px-5 text-sm font-semibold text-white hover:bg-teal-800"
               >
                 <Camera className="h-4 w-4" aria-hidden="true" />
-                Take / Choose Photo
+                {t('scanLabel.uploadButton')}
               </button>
               <button
                 type="button"
@@ -260,7 +259,7 @@ export function ScanLabelPage() {
               type="file"
               accept="image/*"
               capture="environment"
-              aria-label="Upload nutrition label photo"
+              aria-label={t('scanLabel.uploadLabel')}
               onChange={(e) => void handleFileSelected(e)}
               className="hidden"
             />
@@ -274,9 +273,7 @@ export function ScanLabelPage() {
           className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-slate-200 bg-white p-10 text-center shadow-xs"
         >
           <Loader2 className="h-8 w-8 animate-spin text-teal-700" aria-hidden="true" />
-          <p className="text-sm font-bold text-slate-900">
-            Extracting nutrition &amp; ingredients...
-          </p>
+          <p className="text-sm font-bold text-slate-900">{t('scanLabel.extracting')}</p>
           <p className="text-xs text-slate-600">
             Validating extracted fields with Zod schema before review.
           </p>
@@ -330,7 +327,7 @@ export function ScanLabelPage() {
                   htmlFor="confirm-name"
                   className="block text-xs font-semibold text-slate-700"
                 >
-                  Product name
+                  {t('scanLabel.productNameLabel')}
                 </label>
                 <input
                   id="confirm-name"
@@ -346,7 +343,7 @@ export function ScanLabelPage() {
                   htmlFor="confirm-brand"
                   className="block text-xs font-semibold text-slate-700"
                 >
-                  Brand
+                  {t('scanLabel.brandLabel')}
                 </label>
                 <input
                   id="confirm-brand"
@@ -470,7 +467,7 @@ export function ScanLabelPage() {
                 htmlFor="confirm-ingredients"
                 className="block text-xs font-semibold text-slate-700"
               >
-                Ingredients list (exact pack text)
+                {t('scanLabel.ingredientsLabel')}
               </label>
               <textarea
                 id="confirm-ingredients"
@@ -548,7 +545,7 @@ export function ScanLabelPage() {
               onClick={() => setStep('capture')}
               className="min-h-12 rounded-2xl border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-800"
             >
-              Retake
+              {t('scanLabel.retakeButton')}
             </button>
             <button
               type="submit"
@@ -556,7 +553,7 @@ export function ScanLabelPage() {
               className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-teal-700 px-5 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-60"
             >
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-              {submitting ? 'Scoring...' : 'Confirm & Calculate Score'}
+              {submitting ? t('common.loading') : t('scanLabel.confirmButton')}
             </button>
           </div>
         </form>

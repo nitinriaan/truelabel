@@ -1,5 +1,6 @@
 import { AlertCircle, ArrowLeftRight, CheckCircle2, GitCompare } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import type { ProductApiResponse } from '@truelabel/schemas';
 import { normalizeBarcode, SAMPLE_INDIAN_BARCODES } from '../lib/barcode-utils.js';
@@ -65,6 +66,7 @@ function MetricRow({
 }
 
 export function ComparePage() {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialLeft = searchParams.get('left') ?? '8901000000001';
   const initialRight = searchParams.get('right') ?? '8901000000002';
@@ -150,11 +152,9 @@ export function ComparePage() {
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900">
           <GitCompare className="h-6 w-6 text-teal-700" aria-hidden="true" />
-          Compare products
+          {t('compare.title')}
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Side-by-side deterministic breakdown per 100 g, additives, and processing level.
-        </p>
+        <p className="mt-1 text-sm text-slate-600">{t('compare.subtitle')}</p>
       </div>
 
       <form
@@ -164,7 +164,7 @@ export function ComparePage() {
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label htmlFor="compare-left" className="block text-xs font-semibold text-slate-700">
-              Product A barcode
+              {t('compare.leftBarcode')}
             </label>
             <input
               id="compare-left"
@@ -193,7 +193,7 @@ export function ComparePage() {
 
           <div>
             <label htmlFor="compare-right" className="block text-xs font-semibold text-slate-700">
-              Product B barcode
+              {t('compare.rightBarcode')}
             </label>
             <input
               id="compare-right"
@@ -226,7 +226,7 @@ export function ComparePage() {
           className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl bg-teal-700 text-sm font-semibold text-white hover:bg-teal-800"
         >
           <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
-          Compare Side by Side
+          {t('compare.compareButton')}
         </button>
       </form>
 
@@ -282,7 +282,7 @@ export function ComparePage() {
             </thead>
             <tbody>
               <MetricRow
-                label="Health Stars"
+                label={t('compare.metrics.stars')}
                 leftVal={leftData.score.stars.adjusted}
                 rightVal={rightData.score.stars.adjusted}
                 unit="★"
@@ -290,7 +290,7 @@ export function ComparePage() {
               />
               <tr className="border-t border-slate-100 text-xs">
                 <th scope="row" className="py-2.5 pr-2 text-left font-semibold text-slate-700">
-                  Nutri-Score Grade
+                  {t('compare.metrics.grade')}
                 </th>
                 <td className="px-2 py-2.5 text-center font-bold text-slate-900">
                   {leftData.score.nutriScore.grade} ({leftData.score.nutriScore.points} pts)
@@ -300,49 +300,56 @@ export function ComparePage() {
                 </td>
               </tr>
               <MetricRow
-                label="NOVA Group"
+                label={t('compare.metrics.nova')}
                 leftVal={leftData.score.nova.group}
                 rightVal={rightData.score.nova.group}
                 unit=""
                 prefer="lower"
               />
               <MetricRow
-                label="Energy"
+                label={t('compare.metrics.energy')}
                 leftVal={leftData.product.nutritionPer100g?.energyKcal}
                 rightVal={rightData.product.nutritionPer100g?.energyKcal}
                 unit="kcal"
                 prefer="lower"
               />
               <MetricRow
-                label="Total Fat"
+                label={t('compare.metrics.fat')}
                 leftVal={leftData.score.trafficLights.fat.value}
                 rightVal={rightData.score.trafficLights.fat.value}
                 unit="g"
                 prefer="lower"
               />
               <MetricRow
-                label="Saturated Fat"
+                label={t('compare.metrics.satFat')}
                 leftVal={leftData.score.trafficLights.saturatedFat.value}
                 rightVal={rightData.score.trafficLights.saturatedFat.value}
                 unit="g"
                 prefer="lower"
               />
               <MetricRow
-                label="Sugars"
+                label={t('compare.metrics.sugars')}
                 leftVal={leftData.score.trafficLights.sugars.value}
                 rightVal={rightData.score.trafficLights.sugars.value}
                 unit="g"
                 prefer="lower"
               />
               <MetricRow
-                label="Salt"
+                label={t('compare.metrics.salt')}
                 leftVal={leftData.score.trafficLights.salt.value}
                 rightVal={rightData.score.trafficLights.salt.value}
                 unit="g"
                 prefer="lower"
               />
               <MetricRow
-                label="Protein"
+                label={t('compare.metrics.fiber')}
+                leftVal={leftData.product.nutritionPer100g?.fiberG}
+                rightVal={rightData.product.nutritionPer100g?.fiberG}
+                unit="g"
+                prefer="higher"
+              />
+              <MetricRow
+                label={t('compare.metrics.protein')}
                 leftVal={leftData.product.nutritionPer100g?.proteinG}
                 rightVal={rightData.product.nutritionPer100g?.proteinG}
                 unit="g"

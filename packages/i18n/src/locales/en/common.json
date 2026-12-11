@@ -1,4 +1,344 @@
 {
   "appName": "TrueLabel",
-  "tagline": "Honest, evidence-based food label scanner"
+  "tagline": "Honest, evidence-based food label scanner",
+  "common": {
+    "offlineBanner": "Offline",
+    "loading": "Loading…",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "done": "Done",
+    "save": "Save",
+    "add": "Add",
+    "reset": "Reset",
+    "clear": "Clear",
+    "close": "Close",
+    "details": "Details",
+    "info": "Info",
+    "unknownBrand": "Unknown brand",
+    "backToScan": "Scan another",
+    "languageLabel": "Language",
+    "disclaimer": "Informational only — not medical advice. Verify allergies and clinical restrictions with your clinician or dietitian."
+  },
+  "nav": {
+    "scan": "Scan",
+    "compare": "Compare",
+    "history": "History",
+    "profile": "Profile",
+    "method": "Method",
+    "sources": "Sources"
+  },
+  "scan": {
+    "title": "Scan a food pack",
+    "subtitle": "Point your camera at an EAN/UPC barcode or type the digits below for deterministic Health Stars, Nutri-Score, and additive checks.",
+    "manualLabel": "Enter barcode number manually",
+    "manualPlaceholder": "e.g. 8901491101837",
+    "checkProduct": "Check Product",
+    "invalidBarcode": "Enter a valid 8 to 14 digit EAN or UPC barcode.",
+    "photoFallbackLink": "Barcode missing or unreadable? Photograph nutrition label →",
+    "trySamples": "Try Indian samples",
+    "recentTitle": "Recent scans (available offline)",
+    "viewAll": "View all",
+    "barcodeFallbackName": "Barcode {{barcode}}"
+  },
+  "scanner": {
+    "starting": "Starting camera…",
+    "pointHint": "Align the barcode inside the frame",
+    "switchCamera": "Switch camera",
+    "torchOn": "Torch on",
+    "torchOff": "Torch off",
+    "uploadBarcode": "Scan barcode photo",
+    "uploadImageAria": "Upload barcode image file",
+    "decodingImage": "Scanning photo…",
+    "imageNotFound": "No readable barcode found in that image. Try clearer lighting or enter digits below.",
+    "errors": {
+      "permission_denied": {
+        "title": "Camera permission was denied",
+        "detail": "Allow camera access in your browser site settings and tap Retry, or enter/upload the barcode below."
+      },
+      "not_found": {
+        "title": "No camera detected",
+        "detail": "We could not find an active camera on this device. You can type the barcode number or upload a photo below."
+      },
+      "not_readable": {
+        "title": "Camera is busy or unavailable",
+        "detail": "Another app may be using your camera. Close it and tap Retry."
+      },
+      "insecure_context": {
+        "title": "HTTPS required for camera access",
+        "detail": "Mobile browsers only allow camera scanning over HTTPS or localhost. Open this app via an HTTPS URL or use manual entry below."
+      },
+      "unsupported": {
+        "title": "Camera API unavailable in this browser",
+        "detail": "Use manual barcode entry or upload a barcode image below."
+      },
+      "unknown": {
+        "title": "Could not start the camera",
+        "detail": "Please try again or enter the barcode digits manually below."
+      }
+    }
+  },
+  "install": {
+    "title": "Install TrueLabel for faster aisle scans",
+    "androidBody": "Add to your home screen for offline cached lookups and full-screen scanning.",
+    "iosBody": "In Safari, tap Share and choose “Add to Home Screen” for offline scans.",
+    "installButton": "Install",
+    "dismiss": "Dismiss install prompt"
+  },
+  "badges": {
+    "healthStarAria": "Health Star Rating {{value}} out of 5",
+    "nutriGradeAria": "Nutri-Score grade {{grade}}",
+    "nutriScoreLabel": "Nutri-Score {{grade}}",
+    "pointsCount": "{{points}} points",
+    "per100": "per 100 g / ml",
+    "perServe": "{{value}} g / serve ({{pct}}% RDA)",
+    "levels": {
+      "green": "Low",
+      "yellow": "Medium",
+      "red": "High"
+    },
+    "nutrients": {
+      "fat": "Total fat",
+      "saturatedFat": "Sat fat",
+      "sugars": "Sugars",
+      "salt": "Salt"
+    },
+    "quality": {
+      "verified": "Verified Fixture",
+      "complete": "Complete Nutrition Data",
+      "partial": "Partial Data (OFF)",
+      "unverified": "Unverified Crowdsourced Data"
+    }
+  },
+  "product": {
+    "compareButton": "Compare",
+    "loadingAria": "Loading product nutrition report",
+    "invalidBarcodeTitle": "Invalid barcode format",
+    "invalidBarcodeBody": "Please scan or enter an 8–14 digit EAN/UPC barcode.",
+    "notFoundTitle": "Product not in database yet",
+    "notFoundBody": "We checked our catalog and Open Food Facts for {{barcode}}, and this pack is not cataloged yet.",
+    "photographLabelCta": "Photograph nutrition label instead",
+    "offlineMissTitle": "Offline — product not cached yet",
+    "offlineMissBody": "Connect to internet once to look up {{barcode}}, then it stays saved offline.",
+    "errorTitle": "Could not load product",
+    "baseStarNote": "Base nutrition score: {{base}}★ (adjusted for processing / additives)",
+    "novaTitle": "NOVA Group {{group}}",
+    "novaSource": "Source: {{source}}",
+    "offlineServedBanner": "Offline cached result — served from your local device cache.",
+    "forYouTitle": "For you",
+    "forYouSubtitle": "Tailored notes from your health profile. Never alters the general nutrition score.",
+    "editProfile": "Edit profile ({{count}})",
+    "setupProfile": "Set up profile",
+    "noProfileHint": "No health conditions or allergies selected yet. Configure your profile for diabetes, hypertension, cholesterol, kidney, celiac, allergen, child, or pregnancy notes.",
+    "noProfileConflicts": "No specific conflicts flagged against your active profile rules (still verify the physical pack).",
+    "whyScoreTitle": "Why this score",
+    "nutriFormula": "Nutri-Score formula: {{negative}} negative − {{positive}} positive = {{points}} pts ({{method}}).",
+    "starAdjustments": "Star adjustments:",
+    "missingFields": "Missing fields: {{fields}}.",
+    "positives": "Positives",
+    "concerns": "Watch-outs",
+    "noPositives": "No strong nutritional positives identified.",
+    "noConcerns": "No major red flags triggered.",
+    "claimsTitle": "Misleading-claim checks",
+    "passedClaimsCount": "{{count}} claim check(s) passed",
+    "ingredientsTitle": "Ingredients & additives ({{count}})",
+    "ingredientsOrderHint": "Ordered by weight (#1 is largest). Tap any item for evidence & sources.",
+    "viewRawText": "View raw label text",
+    "hideRawText": "Hide raw label text",
+    "onPack": "On pack: {{raw}}",
+    "alternativesTitle": "Healthier alternatives in category",
+    "alternativesLoading": "Checking healthier category matches…",
+    "alternativesEmpty": "No higher-scoring products cataloged in this category yet.",
+    "reportErrorButton": "Report a data error",
+    "attribution": "Source: {{source}} · {{credit}}"
+  },
+  "sheet": {
+    "ingredientPos": "Ingredient #{{rank}}",
+    "evidenceStrength": "Evidence: {{level}}",
+    "closeAria": "Close ingredient details",
+    "purpose": "Purpose:",
+    "uncataloged": "Appears at position #{{rank}} on the ingredient list ({{raw}}). Detailed KB note not yet cataloged for this entry.",
+    "benefitsHeading": "Benefits / functional role",
+    "notesHeading": "Health & processing notes",
+    "carefulHeading": "Who should be careful",
+    "sourcesHeading": "Sources (last reviewed {{date}})",
+    "concern": {
+      "low": "Low concern",
+      "moderate": "Moderate concern",
+      "high": "High concern"
+    }
+  },
+  "report": {
+    "title": "Report a data correction",
+    "fieldLabel": "Which field is wrong?",
+    "valueLabel": "Correct value printed on the pack",
+    "noteLabel": "Note (optional)",
+    "submit": "Submit Correction",
+    "submitting": "Submitting…",
+    "submittedTitle": "Correction submitted for review",
+    "submittedBody": "Thank you! Your report ({{id}}) is queued for evidence verification.",
+    "emptyValueError": "Enter the value printed on the pack.",
+    "fields": {
+      "nutrition_per_100g": "Nutrition values (per 100g)",
+      "ingredients_text": "Ingredients list",
+      "serving_size_g": "Serving size (g)",
+      "claims_on_pack": "Front-of-pack claims",
+      "name": "Product name",
+      "brand": "Brand name",
+      "category": "Category",
+      "other": "Other error"
+    }
+  },
+  "scanLabel": {
+    "title": "Read food label photo",
+    "subtitle": "When a barcode is missing or unlisted, capture the nutrition facts table & ingredient list. You review every extracted field before scoring.",
+    "uploadLabel": "Upload nutrition label photo",
+    "uploadButton": "Take or upload label photo",
+    "extracting": "Reading nutrition table & ingredients…",
+    "fallbackWarning": "Lower accuracy offline Tesseract OCR fallback used — please check every number carefully.",
+    "reviewHeading": "Confirm & edit extracted fields",
+    "reviewHint": "Amber fields could not be read reliably ({{count}}) and need your review.",
+    "productNameLabel": "Product name",
+    "brandLabel": "Brand",
+    "ingredientsLabel": "Ingredients list (exact pack text)",
+    "claimsLabel": "Claims on pack (comma-separated)",
+    "allergensLabel": "Allergens (comma-separated)",
+    "saveCommunityLabel": "Share verified fields with TrueLabel community catalog (requires valid barcode)",
+    "confirmButton": "Confirm & Calculate Score",
+    "retakeButton": "Retake / upload another photo"
+  },
+  "compare": {
+    "title": "Compare products",
+    "subtitle": "Side-by-side comparison per 100 g / 100 ml using deterministic scores and traffic lights.",
+    "leftBarcode": "Product A barcode",
+    "rightBarcode": "Product B barcode",
+    "compareButton": "Compare",
+    "quickFill": "Quick fill:",
+    "metrics": {
+      "stars": "Health Stars",
+      "grade": "Nutri-Score",
+      "energy": "Energy",
+      "fat": "Fat",
+      "satFat": "Saturated fat",
+      "sugars": "Sugars",
+      "salt": "Salt",
+      "fiber": "Dietary fiber",
+      "protein": "Protein",
+      "nova": "NOVA group"
+    }
+  },
+  "history": {
+    "title": "Scan history",
+    "subtitleLocal": "Products cached locally on your device work even without internet access.",
+    "subtitleSynced": "Synced with your account ({{email}}) and cached offline on this device.",
+    "clearCache": "Clear cache",
+    "clearHistory": "Clear history",
+    "syncing": "Syncing scan history…",
+    "filterPlaceholder": "Filter by product, brand, or barcode...",
+    "empty": "No cached scans yet.",
+    "scanFirst": "Scan your first product",
+    "noMatch": "No cached scans match “{{query}}”.",
+    "badgeDevice": "Device",
+    "badgeCloud": "Cloud",
+    "badgeSynced": "Synced"
+  },
+  "profile": {
+    "title": "Health profile & account",
+    "subtitle": "Customize personalized “For you” warnings. Base nutrition scores and star ratings never change.",
+    "guestTitle": "Guest mode active (saved locally on this device only)",
+    "guestSubtitle": "Use TrueLabel without an account, or optionally sign in to sync scan history and profile across devices.",
+    "signedInAs": "Signed in ({{provider}})",
+    "signOut": "Sign out",
+    "localOnlyTitle": "Keep health conditions strictly local-only",
+    "localOnlyBody": "When enabled, your health conditions and allergies stay on this device only and are wiped from cloud storage.",
+    "cloudSignInHeading": "Optional cloud sync sign-in",
+    "emailPlaceholder": "you@example.com",
+    "magicLinkButton": "Magic link",
+    "googleButton": "Continue with Google",
+    "authEnvHint": "Local-only fallback active until Supabase Auth keys are set.",
+    "goalsHeading": "Health goals & conditions",
+    "childAgeGroupLabel": "Child age group:",
+    "childAge": {
+      "toddler": "Toddler (< 4 yrs)",
+      "child": "Child (4–12 yrs)",
+      "teen": "Teen (13+ yrs)"
+    },
+    "allergiesHeading": "Food allergies",
+    "allergiesHint": "Prominent alerts trigger when ingredients or “may contain” statements match.",
+    "customAllergyPlaceholder": "Add custom allergen (e.g. chickpea, coconut)",
+    "dataRightsHeading": "Your data & privacy rights",
+    "dataRightsBody": "Export everything TrueLabel stores for you as JSON, or permanently delete your profile and cached scan history.",
+    "exportButton": "Export my data (JSON)",
+    "deleteAccountButton": "Delete account & data",
+    "deleteLocalButton": "Delete all local data",
+    "confirmDeleteButton": "Confirm permanent deletion",
+    "deleting": "Deleting…",
+    "conditions": {
+      "diabetes": {
+        "label": "Diabetes / pre-diabetes",
+        "description": "Highlights added sugars, hidden sugar aliases, refined flours, and sweeteners."
+      },
+      "hypertension": {
+        "label": "Hypertension (high BP)",
+        "description": "Highlights medium/high salt, sodium content, and sodium-containing additives."
+      },
+      "highCholesterol": {
+        "label": "High cholesterol",
+        "description": "Highlights saturated fat, palm oil, vanaspati, and trans-fat risk."
+      },
+      "kidneyDisease": {
+        "label": "Kidney disease",
+        "description": "Flags potassium/phosphate additives and high sodium with clinician guidance reminders."
+      },
+      "celiac": {
+        "label": "Celiac / gluten intolerance",
+        "description": "Flags wheat, maida, barley, rye, malt, and may-contain gluten statements."
+      },
+      "children": {
+        "label": "Children",
+        "description": "Flags artificial colours linked to hyperactivity, high sugars, caffeine, and choking cues."
+      },
+      "pregnancy": {
+        "label": "Pregnancy",
+        "description": "Flags caffeine cues and sensitive additives with medical-advice reminder."
+      }
+    },
+    "allergens": {
+      "peanut": "Peanuts",
+      "tree nut": "Tree nuts (almond, cashew, walnut)",
+      "milk": "Milk / Dairy",
+      "soy": "Soy",
+      "wheat": "Wheat",
+      "gluten": "Gluten",
+      "egg": "Egg",
+      "sesame": "Sesame",
+      "mustard": "Mustard",
+      "sulfite": "Sulfites"
+    }
+  },
+  "howWeScore": {
+    "title": "How we score",
+    "subtitle": "Every grade and star rating is computed deterministically in pure TypeScript from published nutrition and processing standards. An AI model never chooses a score.",
+    "section1Title": "1. Nutri-Score (Santé publique France 2017)",
+    "section1Body": "Compares negative nutrients per 100 g / 100 ml (energy, sugars, saturated fat, sodium) against positive nutrients (fruit/veg/legume/nut %, fiber, protein), using specialized grids for beverages (Grade A reserved for plain water), added fats (SFA/Fat ratio), and cheeses.",
+    "section2Title": "2. Health Star Rating (1.0 – 5.0) & transparent adjustments",
+    "section2Body": "Base stars derive deterministically from Nutri-Score points, then show every adjustment explicitly on the result screen:",
+    "section2Nova": "Ultra-processed (NOVA 4): −0.5★ deduction (synthetic flavours, emulsifiers, colours, maltodextrin, modified starch, etc.).",
+    "section2Additive": "High-concern additive present: −0.5★ deduction (clamped between 1.0★ and 5.0★).",
+    "section3Title": "3. UK FSA Traffic Lights + Indian Daily Reference Intakes",
+    "section3Body": "Green (Low), Yellow (Medium), and Red (High) lights use UK Department of Health / FSA per 100 g / 100 ml cutoffs plus single-portion high overrides (> 30% RI for portions exceeding 100 g / 150 ml). Daily % badges benchmark against FSSAI (2020) adult 2,000 kcal RDAs: 67 g fat, 22 g saturated fat, 50 g sugar, 5 g salt (2,000 mg sodium).",
+    "section4Title": "Personalization never changes the base score",
+    "section4Body": "Profile rules (diabetes, hypertension, cholesterol, kidney disease, celiac, allergies, children, pregnancy) only add contextual warnings in the separate “For you” box.",
+    "viewSourcesLink": "View primary regulatory sources & ODbL attribution →"
+  },
+  "about": {
+    "title": "About & data sources",
+    "subtitle": "TrueLabel is built for Indian shoppers to audit packaged foods transparently—with zero brand sponsorships and zero AI black-box scoring.",
+    "sourcesHeading": "Primary data sources & licenses",
+    "howWeScoreLink": "How we score →",
+    "independenceHeading": "Corrections & independence policy",
+    "independenceBody": "Crowdsourced product entries can contain missing or outdated fields. Data-quality labels are displayed on every scan, and submitted corrections are reviewed strictly against physical label evidence—never on brand requests or payment.",
+    "privacyHeading": "Privacy by design",
+    "privacyBody": "Scanned products are cached locally in your browser for offline grocery-aisle access. Your personal health profile stays in local device storage with zero selling or sharing of health data.",
+    "ocrStatsHeading": "Label OCR cost & fallback status ({{month}})"
+  }
 }

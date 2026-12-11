@@ -8,6 +8,7 @@ import {
   SwitchCamera,
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   decodeBarcodeFromFile,
   startCameraScan,
@@ -22,46 +23,17 @@ interface BarcodeScannerViewProps {
   onBarcodeDetected: (barcode: string, meta: { engine: ScannerEngine; source: string }) => void;
 }
 
-const CAMERA_ERROR_COPY: Record<
-  CameraErrorCode,
-  { title: string; detail: string; canRetry: boolean }
-> = {
-  permission_denied: {
-    title: 'Camera permission was denied',
-    detail:
-      'Allow camera access in your browser site settings and tap Retry, or enter/upload the barcode below.',
-    canRetry: true,
-  },
-  not_found: {
-    title: 'No camera detected',
-    detail:
-      'We could not find an active camera on this device. You can type the barcode number or upload a photo below.',
-    canRetry: true,
-  },
-  not_readable: {
-    title: 'Camera is busy or unavailable',
-    detail: 'Another app may be using your camera. Close it and tap Retry.',
-    canRetry: true,
-  },
-  insecure_context: {
-    title: 'HTTPS required for camera access',
-    detail:
-      'Mobile browsers only allow camera scanning over HTTPS or localhost. Open this app via an HTTPS URL or use manual entry below.',
-    canRetry: false,
-  },
-  unsupported: {
-    title: 'Camera API unavailable in this browser',
-    detail: 'Use manual barcode entry or upload a barcode image below.',
-    canRetry: false,
-  },
-  unknown: {
-    title: 'Could not start the camera',
-    detail: 'Please try again or enter the barcode digits manually below.',
-    canRetry: true,
-  },
-};
+const CAN_RETRY_ERRORS = new Set<CameraErrorCode>([
+  'permission_denied',
+  'not_found',
+  'not_readable',
+  'unknown',
+]);
 
 export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProps) {
+  const { t } = useTranslation();
+  const tRef = useRef(t);
+  tRef.current = t;
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const controllerRef = useRef<CameraScanController | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -117,7 +89,7 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
         if (cancelled) return;
         setErrorCode(code);
         setStatus('error');
-        setAnnouncement(CAMERA_ERROR_COPY[code].title);
+        setAnnouncement(tRef.current(`scanner.errors.${code}.title`));
       },
     }).then((controller) => {
       if (!controller) return;
@@ -179,18 +151,18 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
     try {
       const hit = await decodeBarcodeFromFile(file);
       if (hit) {
-        setAnnouncement(`Detected barcode ${hit.barcode} from image`);
+        setAnnouncement(`Detected barcode ${hit.barcode}`);
         stopController();
         onBarcodeDetected(hit.barcode, { engine: hit.engine, source: 'image' });
       } else {
-        setAnnouncement('No valid EAN or UPC barcode found in that image.');
+        setAnnouncement(t('scanner.imageNotFound'));
       }
     } catch {
-      setAnnouncement('Could not read barcode from image file.');
+      setAnnouncement(t('scanner.imageNotFound'));
     }
   };
 
-  const errorCopy = errorCode ? CAMERA_ERROR_COPY[errorCode] : null;
+  const canRetryError = errorCode ? CAN_RETRY_ERRORS.has(errorCode) : false;
 
   return (
     <section aria-label="Barcode camera scanner" className="space-y-3">
@@ -212,7 +184,7 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
               <div className="relative h-44 w-full max-w-xs rounded-2xl border-2 border-teal-300/90 shadow-[0_0_0_9999px_rgba(2,6,23,0.42)]">
                 <div className="scanline-animate h-0.5 w-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
                 <span className="absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-slate-900/85 px-3 py-0.5 text-xs font-medium text-teal-100">
-                  Align barcode inside frame
+                  {t('scanner.pointHint')}
                 </span>
               </div>
             </div>
@@ -221,7 +193,7 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
           {status === 'starting' && cameraActive && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/90 p-6 text-center text-slate-200">
               <Camera className="h-8 w-8 animate-pulse text-teal-300" aria-hidden="true" />
-              <p className="text-sm font-medium">Starting camera...</p>
+              <p className="text-sm font-medium">{t('scanner.starting')}</p>
             </div>
           )}
 
@@ -240,17 +212,19 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
             </div>
           )}
 
-          {status === 'error' && errorCopy && (
+          {status === 'error' && errorCode && (
             <div
               role="alert"
               className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-900 p-6 text-center text-slate-100"
             >
               <CameraOff className="h-9 w-9 text-amber-400" aria-hidden="true" />
               <div className="max-w-sm space-y-1">
-                <p className="text-base font-semibold">{errorCopy.title}</p>
-                <p className="text-xs leading-relaxed text-slate-300">{errorCopy.detail}</p>
+                <p className="text-base font-semibold">{t(`scanner.errors.${errorCode}.title`)}</p>
+                <p className="text-xs leading-relaxed text-slate-300">
+                  {t(`scanner.errors.${errorCode}.detail`)}
+                </p>
               </div>
-              {errorCopy.canRetry && (
+              {canRetryError && (
                 <button
                   type="button"
                   onClick={() => {
@@ -260,7 +234,7 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
                   className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-600"
                 >
                   <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                  Retry Camera
+                  {t('common.retry')}
                 </button>
               )}
             </div>
@@ -340,13 +314,13 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
               className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-slate-800 px-3 py-1.5 font-medium text-slate-100 hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-teal-400"
             >
               <ImageUp className="h-4 w-4" aria-hidden="true" />
-              <span>Scan Image</span>
+              <span>{t('scanner.uploadBarcode')}</span>
             </button>
             <input
               ref={fileInputRef}
               type="file"
               accept="image/*"
-              aria-label="Upload barcode image file"
+              aria-label={t('scanner.uploadImageAria')}
               onChange={(e) => void handleImageUpload(e)}
               className="hidden"
             />

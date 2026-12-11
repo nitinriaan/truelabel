@@ -1,5 +1,6 @@
 import { BookOpen, Cpu, Database, ExternalLink, Lock, Scale, ShieldAlert } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import type { OcrBudgetStatus } from '@truelabel/schemas';
 
@@ -34,12 +35,13 @@ const PRIMARY_SOURCES = [
   },
   {
     name: 'EFSA, WHO/JECFA & IARC Evaluations',
-    note: 'Primary toxicological & safety monographs cited across our 65 additives and 100 ingredients KB.',
+    note: 'Primary toxicological & safety monographs cited across our 100+ additives and 150+ ingredients KB.',
     url: 'https://apps.who.int/food-additives-contaminants-jecfa-database/',
   },
 ] as const;
 
 export function AboutPage() {
+  const { t } = useTranslation();
   const [ocrStats, setOcrStats] = useState<OcrStatsView | null>(null);
 
   useEffect(() => {
@@ -60,22 +62,19 @@ export function AboutPage() {
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900">
           <BookOpen className="h-6 w-6 text-teal-700" aria-hidden="true" />
-          About &amp; data sources
+          {t('about.title')}
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          TrueLabel is built for Indian shoppers to audit packaged foods transparently—with zero
-          brand sponsorships and zero AI black-box scoring.
-        </p>
+        <p className="mt-1 text-sm text-slate-600">{t('about.subtitle')}</p>
       </div>
 
       <section className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs">
         <div className="flex items-center justify-between gap-2">
           <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
             <Database className="h-4 w-4 text-teal-700" aria-hidden="true" />
-            Primary data sources &amp; licenses
+            {t('about.sourcesHeading')}
           </h2>
           <Link to="/how-we-score" className="text-xs font-semibold text-teal-800 hover:underline">
-            How we score →
+            {t('about.howWeScoreLink')}
           </Link>
         </div>
 
@@ -100,32 +99,24 @@ export function AboutPage() {
       <section className="space-y-2 rounded-3xl border border-slate-200 bg-white p-5 text-sm shadow-xs">
         <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
           <Scale className="h-4 w-4 text-teal-700" aria-hidden="true" />
-          Corrections &amp; independence policy
+          {t('about.independenceHeading')}
         </h2>
-        <p className="text-xs leading-relaxed text-slate-700">
-          Crowdsourced product entries can contain missing or outdated fields. Data-quality labels
-          are displayed on every scan, and submitted corrections are reviewed strictly against
-          physical label evidence—never on brand requests or payment.
-        </p>
+        <p className="text-xs leading-relaxed text-slate-700">{t('about.independenceBody')}</p>
       </section>
 
       <section className="space-y-2 rounded-3xl border border-slate-200 bg-white p-5 text-sm shadow-xs">
         <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
           <Lock className="h-4 w-4 text-teal-700" aria-hidden="true" />
-          Privacy by design
+          {t('about.privacyHeading')}
         </h2>
-        <p className="text-xs leading-relaxed text-slate-700">
-          Scanned products are cached locally in your browser for offline grocery-aisle access. Your
-          personal health profile stays in local device storage with zero selling or sharing of
-          health data.
-        </p>
+        <p className="text-xs leading-relaxed text-slate-700">{t('about.privacyBody')}</p>
       </section>
 
       {ocrStats && (
         <section className="space-y-2 rounded-3xl border border-slate-200 bg-white p-5 text-xs shadow-xs">
           <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
             <Cpu className="h-4 w-4 text-teal-700" aria-hidden="true" />
-            Label OCR cost &amp; fallback status ({ocrStats.budgetStatus.monthKey})
+            {t('about.ocrStatsHeading', { month: ocrStats.budgetStatus.monthKey })}
           </h2>
           <p className="text-slate-600">
             Monthly spend:{' '}

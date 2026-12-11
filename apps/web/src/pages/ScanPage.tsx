@@ -1,5 +1,6 @@
 import { ArrowRight, Barcode, History, Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import { BarcodeScannerView } from '../components/BarcodeScannerView.js';
 import { InstallBanner } from '../components/InstallBanner.js';
@@ -11,6 +12,7 @@ import {
 } from '../lib/barcode-utils.js';
 
 export function ScanPage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [manualInput, setManualInput] = useState('');
   const [validationError, setValidationError] = useState<string | null>(null);
@@ -31,7 +33,7 @@ export function ScanPage() {
     event.preventDefault();
     const normalized = normalizeBarcode(manualInput);
     if (!normalized) {
-      setValidationError('Enter a valid 8 to 14 digit EAN or UPC barcode.');
+      setValidationError(t('scan.invalidBarcode'));
       return;
     }
     setValidationError(null);
@@ -41,11 +43,8 @@ export function ScanPage() {
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">Scan a food pack</h1>
-        <p className="text-sm text-slate-600">
-          Point your camera at an EAN/UPC barcode or type the digits below for deterministic Health
-          Stars, Nutri-Score, and additive checks.
-        </p>
+        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">{t('scan.title')}</h1>
+        <p className="text-sm text-slate-600">{t('scan.subtitle')}</p>
       </div>
 
       <BarcodeScannerView onBarcodeDetected={handleDetected} />
@@ -62,7 +61,7 @@ export function ScanPage() {
             className="flex items-center gap-2 text-sm font-semibold text-slate-900"
           >
             <Barcode className="h-4 w-4 text-teal-700" aria-hidden="true" />
-            Enter barcode number manually
+            {t('scan.manualLabel')}
           </label>
           <div className="flex flex-col gap-2 sm:flex-row">
             <input
@@ -70,7 +69,7 @@ export function ScanPage() {
               type="text"
               inputMode="numeric"
               autoComplete="off"
-              placeholder="e.g. 8901491101837"
+              placeholder={t('scan.manualPlaceholder')}
               value={manualInput}
               onChange={(e) => {
                 setManualInput(e.target.value);
@@ -84,7 +83,7 @@ export function ScanPage() {
               type="submit"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-teal-700 px-5 text-sm font-semibold text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
             >
-              <span>Check Product</span>
+              <span>{t('scan.checkProduct')}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
@@ -94,7 +93,7 @@ export function ScanPage() {
               to="/scan-label"
               className="text-xs font-semibold text-teal-800 underline hover:text-teal-950"
             >
-              Barcode missing or unreadable? Photograph nutrition label →
+              {t('scan.photoFallbackLink')}
             </Link>
           </div>
 
@@ -108,7 +107,7 @@ export function ScanPage() {
         <div className="mt-4 border-t border-slate-100 pt-3">
           <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
             <Sparkles className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
-            Try Indian samples
+            {t('scan.trySamples')}
           </p>
           <div className="flex flex-wrap gap-2">
             {SAMPLE_INDIAN_BARCODES.map((sample) => (
@@ -133,10 +132,10 @@ export function ScanPage() {
           <div className="mb-3 flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
               <History className="h-4 w-4 text-teal-700" aria-hidden="true" />
-              Recent scans (available offline)
+              {t('scan.recentTitle')}
             </h2>
             <Link to="/history" className="text-xs font-semibold text-teal-700 hover:underline">
-              View all
+              {t('scan.viewAll')}
             </Link>
           </div>
           <ul className="divide-y divide-slate-100">
@@ -148,10 +147,10 @@ export function ScanPage() {
                 >
                   <div className="min-w-0">
                     <p className="truncate font-semibold text-slate-900">
-                      {item.name ?? `Barcode ${item.barcode}`}
+                      {item.name ?? t('scan.barcodeFallbackName', { barcode: item.barcode })}
                     </p>
                     <p className="truncate text-xs text-slate-600">
-                      {item.brand ?? 'Unknown brand'} · {item.barcode}
+                      {item.brand ?? t('common.unknownBrand')} · {item.barcode}
                     </p>
                   </div>
                   <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-800">

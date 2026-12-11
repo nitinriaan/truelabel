@@ -17,6 +17,7 @@ export default defineConfig({
         new URL('./packages/claims/src/index.ts', import.meta.url),
       ),
       '@truelabel/ocr': fileURLToPath(new URL('./packages/ocr/src/index.ts', import.meta.url)),
+      '@truelabel/i18n': fileURLToPath(new URL('./packages/i18n/src/index.ts', import.meta.url)),
       '@truelabel/api': fileURLToPath(new URL('./apps/api/src/index.ts', import.meta.url)),
     },
   },

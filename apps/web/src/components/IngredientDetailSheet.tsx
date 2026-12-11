@@ -8,6 +8,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ParsedIngredient } from '@truelabel/ingredients';
 import type { AdditiveEntry, ConcernLevel, IngredientEntry } from '@truelabel/schemas';
 
@@ -16,23 +17,17 @@ export type SelectedSheetItem =
   | { kind: 'ingredient'; entry: IngredientEntry; parsed?: ParsedIngredient }
   | { kind: 'parsed'; parsed: ParsedIngredient };
 
-const CONCERN_STYLE: Record<
-  ConcernLevel,
-  { badge: string; label: string; Icon: typeof CheckCircle2 }
-> = {
+const CONCERN_STYLE: Record<ConcernLevel, { badge: string; Icon: typeof CheckCircle2 }> = {
   low: {
     badge: 'border-emerald-300 bg-emerald-50 text-emerald-900',
-    label: 'Low concern',
     Icon: CheckCircle2,
   },
   moderate: {
     badge: 'border-amber-300 bg-amber-50 text-amber-900',
-    label: 'Moderate concern',
     Icon: AlertTriangle,
   },
   high: {
     badge: 'border-red-300 bg-red-50 text-red-900',
-    label: 'High concern',
     Icon: OctagonAlert,
   },
 };
@@ -44,6 +39,9 @@ export function IngredientDetailSheet({
   item: SelectedSheetItem | null;
   onClose: () => void;
 }) {
+  const { t, i18n } = useTranslation();
+  const localeKey = i18n.language.startsWith('hi') ? 'hi' : 'en';
+
   useEffect(() => {
     if (!item) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -58,13 +56,39 @@ export function IngredientDetailSheet({
   const isAdditive = item.kind === 'additive';
   const isIngredient = item.kind === 'ingredient';
   const kbEntry = item.kind === 'parsed' ? null : item.entry;
-  const concernMeta = kbEntry ? CONCERN_STYLE[kbEntry.concern_level] : null;
-  const ConcernIcon = concernMeta?.Icon ?? Info;
+  const concernStyle = kbEntry ? CONCERN_STYLE[kbEntry.concern_level] : null;
+  const ConcernIcon = concernStyle?.Icon ?? Info;
+
+  const localizedAddName =
+    isAdditive && localeKey === 'hi'
+      ? (item.entry.translations?.hi?.name ?? item.entry.name)
+      : isAdditive
+        ? item.entry.name
+        : '';
+  const localizedAddPurpose =
+    isAdditive && localeKey === 'hi'
+      ? (item.entry.translations?.hi?.purpose ?? item.entry.purpose)
+      : isAdditive
+        ? item.entry.purpose
+        : '';
+
+  const localizedIngName =
+    isIngredient && localeKey === 'hi'
+      ? (item.entry.translations?.hi?.canonical_name ?? item.entry.canonical_name)
+      : isIngredient
+        ? item.entry.canonical_name
+        : '';
+  const localizedIngSummary =
+    isIngredient && localeKey === 'hi'
+      ? (item.entry.translations?.hi?.summary ?? item.entry.summary)
+      : isIngredient
+        ? item.entry.summary
+        : '';
 
   const title = isAdditive
-    ? `INS ${item.entry.ins}: ${item.entry.name}`
+    ? `INS ${item.entry.ins}: ${localizedAddName}`
     : isIngredient
-      ? item.entry.canonical_name
+      ? localizedIngName
       : (item.parsed.canonicalName ?? item.parsed.raw);
 
   return (
@@ -88,7 +112,7 @@ export function IngredientDetailSheet({
                   ? `${item.entry.category.replace(/_/g, ' ')}${item.entry.e_number ? ` · ${item.entry.e_number}` : ''}`
                   : isIngredient
                     ? `${item.entry.category.replace(/_/g, ' ')} · ${item.entry.processing_level.replace(/_/g, ' ')}`
-                    : `Ingredient #${item.parsed.rank}`}
+                    : t('sheet.ingredientPos', { rank: item.parsed.rank })}
               </span>
             </div>
             <h2
@@ -102,7 +126,7 @@ export function IngredientDetailSheet({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close ingredient details"
+            aria-label={t('sheet.closeAria')}
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100"
           >
             <X className="h-5 w-5" aria-hidden="true" />
@@ -110,42 +134,40 @@ export function IngredientDetailSheet({
         </div>
 
         <div className="mt-4 space-y-4 text-sm text-slate-700">
-          {concernMeta && kbEntry && (
+          {concernStyle && kbEntry && (
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${concernMeta.badge}`}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${concernStyle.badge}`}
               >
                 <ConcernIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                {concernMeta.label}
+                {t(`sheet.concern.${kbEntry.concern_level}`)}
               </span>
               <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700">
-                Evidence: {kbEntry.evidence_strength}
+                {t('sheet.evidenceStrength', { level: kbEntry.evidence_strength })}
               </span>
             </div>
           )}
 
           {isAdditive && (
             <p className="rounded-2xl bg-slate-50 p-3 text-slate-800">
-              <span className="font-semibold">Purpose:</span> {item.entry.purpose}
+              <span className="font-semibold">{t('sheet.purpose')}</span> {localizedAddPurpose}
             </p>
           )}
 
           {isIngredient && (
-            <p className="rounded-2xl bg-slate-50 p-3 text-slate-800">{item.entry.summary}</p>
+            <p className="rounded-2xl bg-slate-50 p-3 text-slate-800">{localizedIngSummary}</p>
           )}
 
           {item.kind === 'parsed' && (
             <p className="rounded-2xl bg-slate-50 p-3 text-slate-800">
-              Appears at position <span className="font-semibold">#{item.parsed.rank}</span> on the
-              ingredient list ({item.parsed.raw}). Detailed KB note not yet cataloged for this
-              entry.
+              {t('sheet.uncataloged', { rank: item.parsed.rank, raw: item.parsed.raw })}
             </p>
           )}
 
           {kbEntry && kbEntry.merits.length > 0 && (
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wide text-emerald-900">
-                Benefits / functional role
+                {t('sheet.benefitsHeading')}
               </h3>
               <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs text-slate-700">
                 {kbEntry.merits.map((m) => (
@@ -158,7 +180,7 @@ export function IngredientDetailSheet({
           {kbEntry && kbEntry.demerits.length > 0 && (
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wide text-amber-900">
-                Health &amp; processing notes
+                {t('sheet.notesHeading')}
               </h3>
               <ul className="mt-1.5 list-disc space-y-1 pl-5 text-xs text-slate-700">
                 {kbEntry.demerits.map((d) => (
@@ -170,7 +192,7 @@ export function IngredientDetailSheet({
 
           {isAdditive && item.entry.who_should_be_careful.length > 0 && (
             <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
-              <p className="font-bold">Who should be careful</p>
+              <p className="font-bold">{t('sheet.carefulHeading')}</p>
               <p className="mt-1">{item.entry.who_should_be_careful.join(', ')}</p>
               <p className="mt-1.5 text-[11px] text-amber-900">{item.entry.regulatory_notes}</p>
             </div>
@@ -179,7 +201,7 @@ export function IngredientDetailSheet({
           {kbEntry && (
             <div className="border-t border-slate-100 pt-3">
               <p className="text-xs font-semibold text-slate-900">
-                Sources (last reviewed {kbEntry.last_reviewed})
+                {t('sheet.sourcesHeading', { date: kbEntry.last_reviewed })}
               </p>
               <ul className="mt-1.5 space-y-1">
                 {kbEntry.sources.map((src) => (

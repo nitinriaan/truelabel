@@ -1,5 +1,6 @@
 import { Download, Share, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   isIosSafari,
   isStandalonePwa,
@@ -9,6 +10,7 @@ import {
 } from '../lib/install-prompt.js';
 
 export function InstallBanner() {
+  const { t } = useTranslation();
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showIosHint, setShowIosHint] = useState(false);
   const [dismissed, setDismissed] = useState(
@@ -73,16 +75,11 @@ export function InstallBanner() {
             <Share className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" aria-hidden="true" />
           )}
           <div>
-            <p className="font-semibold">Install TrueLabel for instant aisle scanning</p>
+            <p className="font-semibold">{t('install.title')}</p>
             {deferredPrompt ? (
-              <p className="mt-0.5 text-xs text-teal-800">
-                Add to your home screen for full-screen camera scanning and offline product cache.
-              </p>
+              <p className="mt-0.5 text-xs text-teal-800">{t('install.androidBody')}</p>
             ) : (
-              <p className="mt-0.5 text-xs text-teal-800">
-                In Safari, tap the Share icon and choose{' '}
-                <span className="font-medium">Add to Home Screen</span>.
-              </p>
+              <p className="mt-0.5 text-xs text-teal-800">{t('install.iosBody')}</p>
             )}
           </div>
         </div>
@@ -90,7 +87,7 @@ export function InstallBanner() {
         <button
           type="button"
           onClick={handleDismiss}
-          aria-label="Dismiss install prompt"
+          aria-label={t('install.dismiss')}
           className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-teal-700 hover:bg-teal-100 focus-visible:outline-2 focus-visible:outline-teal-700"
         >
           <X className="h-4 w-4" aria-hidden="true" />
@@ -105,7 +102,7 @@ export function InstallBanner() {
             className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
-            Install App
+            {t('install.installButton')}
           </button>
         </div>
       )}

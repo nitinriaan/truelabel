@@ -16,6 +16,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import type { IngredientAnalysisResult, ParsedIngredient } from '@truelabel/ingredients';
 import type { AlternativesResponse } from '@truelabel/schemas';
@@ -39,14 +40,23 @@ import { countActiveProfileRules, loadUserProfile } from '../lib/profile-store.j
 
 function IngredientChip({
   ingredient,
+  locale,
   onSelect,
 }: {
   ingredient: ParsedIngredient;
+  locale: 'en' | 'hi';
   onSelect: (item: SelectedSheetItem) => void;
 }) {
+  const { t } = useTranslation();
   const additive = ingredient.matchedAdditive;
   const kbIngredient = ingredient.matchedIngredient;
   const hasDetails = Boolean(additive || kbIngredient);
+  const localizedIngName =
+    locale === 'hi'
+      ? (kbIngredient?.translations?.hi?.canonical_name ?? kbIngredient?.canonical_name)
+      : kbIngredient?.canonical_name;
+  const localizedAddName =
+    locale === 'hi' ? (additive?.translations?.hi?.name ?? additive?.name) : additive?.name;
 
   const handleOpen = () => {
     if (additive) {
@@ -80,9 +90,9 @@ function IngredientChip({
             </span>
             <span className="font-semibold">
               {additive
-                ? `${ingredient.raw} (INS ${additive.ins})`
+                ? `${localizedAddName} (INS ${additive.ins})`
                 : kbIngredient
-                  ? `${kbIngredient.canonical_name}`
+                  ? `${localizedIngName}`
                   : ingredient.raw}
             </span>
             {typeof ingredient.percentage === 'number' && (
@@ -94,20 +104,30 @@ function IngredientChip({
           {kbIngredient &&
             ingredient.raw.toLowerCase() !== kbIngredient.canonical_name.toLowerCase() && (
               <p className="mt-0.5 truncate text-[11px] text-slate-500">
-                On pack: {ingredient.raw}
+                {t('product.onPack', { raw: ingredient.raw })}
               </p>
             )}
         </div>
 
         <span className="shrink-0 text-[11px] font-semibold text-teal-800">
-          {additive ? additive.concern_level : kbIngredient ? 'Details' : 'Info'} →
+          {additive
+            ? t(`sheet.concern.${additive.concern_level}`)
+            : kbIngredient
+              ? t('common.details')
+              : t('common.info')}{' '}
+          →
         </span>
       </button>
 
       {ingredient.subIngredients.length > 0 && (
         <div className="ml-4 space-y-1 border-l-2 border-slate-200 pl-3">
           {ingredient.subIngredients.map((sub) => (
-            <IngredientChip key={`${sub.rank}-${sub.raw}`} ingredient={sub} onSelect={onSelect} />
+            <IngredientChip
+              key={`${sub.rank}-${sub.raw}`}
+              ingredient={sub}
+              locale={locale}
+              onSelect={onSelect}
+            />
           ))}
         </div>
       )}
@@ -116,6 +136,8 @@ function IngredientChip({
 }
 
 export function ProductPage() {
+  const { t, i18n } = useTranslation();
+  const localeKey = i18n.language.startsWith('hi') ? 'hi' : 'en';
   const { barcode = '' } = useParams();
   const [outcome, setOutcome] = useState<ProductFetchOutcome | null>(null);
   const [ingredientAnalysis, setIngredientAnalysis] = useState<IngredientAnalysisResult | null>(
@@ -188,7 +210,7 @@ export function ProductPage() {
           className="inline-flex min-h-10 items-center gap-1.5 rounded-xl px-2 py-1 text-sm font-semibold text-teal-800 hover:bg-teal-50"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Scan another
+          {t('common.backToScan')}
         </Link>
         <div className="flex items-center gap-2">
           {outcome?.status === 'ok' && (
@@ -197,7 +219,7 @@ export function ProductPage() {
               className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-800 hover:border-teal-300 hover:bg-teal-50"
             >
               <GitCompare className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
-              Compare
+              {t('product.compareButton')}
             </Link>
           )}
           <span className="font-mono text-xs text-slate-500">{barcode}</span>
@@ -207,7 +229,7 @@ export function ProductPage() {
       {!outcome && (
         <div
           aria-busy="true"
-          aria-label="Loading product nutrition report"
+          aria-label={t('product.loadingAria')}
           className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs"
         >
           <div className="h-6 w-2/3 animate-pulse rounded-lg bg-slate-200" />
@@ -245,8 +267,10 @@ export function ProductPage() {
           <div className="flex items-start gap-2.5">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
             <div>
-              <h1 className="text-base font-bold">Barcode {outcome.barcode} not found yet</h1>
-              <p className="mt-1 text-sm text-amber-900">{outcome.message}</p>
+              <h1 className="text-base font-bold">{t('product.notFoundTitle')}</h1>
+              <p className="mt-1 text-sm text-amber-900">
+                {t('product.notFoundBody', { barcode: outcome.barcode })}
+              </p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -254,13 +278,13 @@ export function ProductPage() {
               to={`/scan-label?barcode=${encodeURIComponent(outcome.barcode)}`}
               className="inline-flex min-h-11 items-center rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white hover:bg-teal-800"
             >
-              Photograph label &amp; ingredients
+              {t('product.photographLabelCta')}
             </Link>
             <Link
               to="/"
               className="inline-flex min-h-11 items-center rounded-xl border border-amber-300 bg-white px-4 text-sm font-semibold text-amber-950"
             >
-              Scan another product
+              {t('common.backToScan')}
             </Link>
           </div>
         </div>
@@ -321,9 +345,7 @@ export function ProductPage() {
               className="flex items-center gap-2 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-950"
             >
               <WifiOff className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
-              <span>
-                Offline cached result (saved {new Date(outcome.cachedAt).toLocaleString()}).
-              </span>
+              <span>{t('product.offlineServedBanner')}</span>
             </div>
           )}
 
@@ -378,30 +400,27 @@ export function ProductPage() {
               <div>
                 <h2 className="flex items-center gap-2 text-base font-bold text-indigo-950">
                   <HeartPulse className="h-5 w-5 text-indigo-700" aria-hidden="true" />
-                  For you
+                  {t('product.forYouTitle')}
                 </h2>
-                <p className="text-xs text-indigo-900/80">
-                  Tailored notes from your health profile. Never alters the general nutrition score.
-                </p>
+                <p className="text-xs text-indigo-900/80">{t('product.forYouSubtitle')}</p>
               </div>
               <Link
                 to="/profile"
                 className="inline-flex min-h-9 items-center rounded-xl border border-indigo-300 bg-white px-3 text-xs font-semibold text-indigo-900 hover:bg-indigo-100"
               >
-                {activeProfileRules > 0 ? `Edit profile (${activeProfileRules})` : 'Set up profile'}
+                {activeProfileRules > 0
+                  ? t('product.editProfile', { count: activeProfileRules })
+                  : t('product.setupProfile')}
               </Link>
             </div>
 
             {activeProfileRules === 0 ? (
               <p className="rounded-2xl bg-white/80 p-3 text-xs text-slate-700">
-                No health conditions or allergies selected yet. Configure your local profile for
-                diabetes, hypertension, cholesterol, kidney, celiac, allergen, child, or pregnancy
-                notes.
+                {t('product.noProfileHint')}
               </p>
             ) : personalizedWarnings.length === 0 ? (
               <p className="rounded-2xl border border-emerald-200 bg-white p-3 text-xs font-medium text-emerald-950">
-                No specific conflicts flagged against your active profile rules (still verify the
-                physical pack).
+                {t('product.noProfileConflicts')}
               </p>
             ) : (
               <div className="space-y-2.5">
@@ -435,7 +454,7 @@ export function ProductPage() {
           {/* Why this score */}
           <section className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-base font-bold text-slate-900">Why this score</h2>
+              <h2 className="text-base font-bold text-slate-900">{t('product.whyScoreTitle')}</h2>
               <Link
                 to="/how-we-score"
                 className="text-xs font-semibold text-teal-800 hover:underline"
@@ -472,7 +491,7 @@ export function ProductPage() {
                 {outcome.data.score.pros.length > 0 && (
                   <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-3.5">
                     <h3 className="text-xs font-bold uppercase tracking-wide text-emerald-900">
-                      Positives
+                      {t('product.positives')}
                     </h3>
                     <ul className="mt-2 space-y-1.5 text-sm text-emerald-950">
                       {outcome.data.score.pros.map((pro) => (
@@ -492,7 +511,7 @@ export function ProductPage() {
                   outcome.data.score.stars.adjustments.length > 0) && (
                   <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-3.5">
                     <h3 className="text-xs font-bold uppercase tracking-wide text-amber-900">
-                      Watch-outs &amp; deductions
+                      {t('product.concerns')}
                     </h3>
                     <ul className="mt-2 space-y-1.5 text-sm text-amber-950">
                       {outcome.data.score.cons.map((con) => (
@@ -515,7 +534,7 @@ export function ProductPage() {
           {(outcome.data.claims.flags.length > 0 ||
             outcome.data.claims.passedChecks.length > 0) && (
             <section className="space-y-3 rounded-3xl border border-red-200 bg-white p-5 shadow-xs">
-              <h2 className="text-base font-bold text-slate-900">Misleading-claim checks</h2>
+              <h2 className="text-base font-bold text-slate-900">{t('product.claimsTitle')}</h2>
               {outcome.data.claims.flags.length > 0 && (
                 <div className="space-y-2.5">
                   {outcome.data.claims.flags.map((flag) => (
@@ -581,14 +600,13 @@ export function ProductPage() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-bold text-slate-900">
-                  Ingredients &amp; additives (
-                  {ingredientAnalysis?.ingredients.length ??
-                    outcome.data.ingredientSummary.totalIngredients}
-                  )
+                  {t('product.ingredientsTitle', {
+                    count:
+                      ingredientAnalysis?.ingredients.length ??
+                      outcome.data.ingredientSummary.totalIngredients,
+                  })}
                 </h2>
-                <p className="text-xs text-slate-500">
-                  Ordered by weight (#1 is largest). Tap any item for evidence &amp; sources.
-                </p>
+                <p className="text-xs text-slate-500">{t('product.ingredientsOrderHint')}</p>
               </div>
               {outcome.data.product.ingredientsText && (
                 <button
@@ -596,7 +614,7 @@ export function ProductPage() {
                   onClick={() => setShowRawText((v) => !v)}
                   className="text-xs font-semibold text-teal-800 hover:underline"
                 >
-                  {showRawText ? 'Hide raw label text' : 'View raw label text'}
+                  {showRawText ? t('product.hideRawText') : t('product.viewRawText')}
                 </button>
               )}
             </div>
@@ -629,6 +647,7 @@ export function ProductPage() {
                   <IngredientChip
                     key={`${ing.rank}-${ing.raw}`}
                     ingredient={ing}
+                    locale={localeKey}
                     onSelect={setSelectedItem}
                   />
                 ))}
@@ -648,7 +667,7 @@ export function ProductPage() {
           <section className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs">
             <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
               <Sparkles className="h-4 w-4 text-teal-700" aria-hidden="true" />
-              Healthier alternatives in category
+              {t('product.alternativesTitle')}
             </h2>
 
             {alternativesLoading ? (
@@ -683,9 +702,7 @@ export function ProductPage() {
                 ))}
               </ul>
             ) : (
-              <p className="text-xs text-slate-500">
-                No higher-rated alternatives found in this category yet.
-              </p>
+              <p className="text-xs text-slate-500">{t('product.alternativesEmpty')}</p>
             )}
           </section>
 
@@ -698,10 +715,10 @@ export function ProductPage() {
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-800 hover:bg-slate-50"
               >
                 <Flag className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
-                Report a data error
+                {t('product.reportErrorButton')}
               </button>
               <Link to="/about" className="font-semibold text-teal-800 hover:underline">
-                Data sources &amp; policy
+                {t('about.sourcesHeading')}
               </Link>
             </div>
 
@@ -721,8 +738,7 @@ export function ProductPage() {
             )}
             <p className="flex items-start gap-1.5 text-[11px] text-slate-700">
               <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              Informational only, not medical advice. Always verify label details on the physical
-              package.
+              {t('common.disclaimer')}
             </p>
           </footer>
 

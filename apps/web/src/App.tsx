@@ -4,11 +4,15 @@ import {
   HeartPulse,
   History,
   Info,
+  Languages,
   ScanBarcode,
   WifiOff,
 } from 'lucide-react';
 import { lazy, Suspense, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
+import { LOCALE_METADATA, SUPPORTED_LOCALES, type SupportedLocale } from '@truelabel/i18n';
+import { changeAppLocale } from './lib/i18n.js';
 import { ScanPage } from './pages/ScanPage.js';
 
 const ProductPage = lazy(() =>
@@ -43,9 +47,12 @@ function PageFallback() {
 }
 
 export function App() {
+  const { t, i18n } = useTranslation();
   const [isOnline, setIsOnline] = useState(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true,
   );
+
+  const currentLocale: SupportedLocale = i18n.language.startsWith('hi') ? 'hi' : 'en';
 
   useEffect(() => {
     const onOnline = () => setIsOnline(true);
@@ -70,19 +77,46 @@ export function App() {
               <span className="text-lg tracking-tight">TrueLabel</span>
             </NavLink>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1">
               {!isOnline && (
                 <span
                   role="status"
                   className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900"
                 >
                   <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
-                  Offline
+                  {t('common.offlineBanner')}
                 </span>
               )}
+              <div
+                role="group"
+                aria-label={t('common.languageLabel')}
+                className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-50 p-0.5"
+              >
+                <Languages className="mx-1 h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+                {SUPPORTED_LOCALES.map((loc) => {
+                  const active = currentLocale === loc;
+                  const meta = LOCALE_METADATA[loc];
+                  return (
+                    <button
+                      key={loc}
+                      type="button"
+                      aria-label={meta.label}
+                      aria-pressed={active}
+                      onClick={() => void changeAppLocale(loc)}
+                      className={`rounded-lg px-2 py-1 text-xs font-bold transition ${
+                        active
+                          ? 'bg-teal-700 text-white'
+                          : 'text-slate-700 hover:bg-white hover:text-slate-900'
+                      }`}
+                    >
+                      {meta.nativeLabel}
+                    </button>
+                  );
+                })}
+              </div>
               <NavLink
                 to="/how-we-score"
-                aria-label="How we score"
+                aria-label={t('howWeScore.title')}
                 className={({ isActive }) =>
                   `inline-flex h-9 items-center gap-1 rounded-xl px-2.5 text-xs font-semibold ${
                     isActive
@@ -92,11 +126,11 @@ export function App() {
                 }
               >
                 <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline">Method</span>
+                <span className="hidden sm:inline">{t('nav.method')}</span>
               </NavLink>
               <NavLink
                 to="/about"
-                aria-label="About and data sources"
+                aria-label={t('about.title')}
                 className={({ isActive }) =>
                   `inline-flex h-9 items-center gap-1 rounded-xl px-2.5 text-xs font-semibold ${
                     isActive
@@ -106,7 +140,7 @@ export function App() {
                 }
               >
                 <Info className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline">Sources</span>
+                <span className="hidden sm:inline">{t('nav.sources')}</span>
               </NavLink>
             </div>
           </div>
@@ -142,7 +176,7 @@ export function App() {
               }
             >
               <ScanBarcode className="h-5 w-5" aria-hidden="true" />
-              <span>Scan</span>
+              <span>{t('nav.scan')}</span>
             </NavLink>
             <NavLink
               to="/compare"
@@ -153,7 +187,7 @@ export function App() {
               }
             >
               <GitCompare className="h-5 w-5" aria-hidden="true" />
-              <span>Compare</span>
+              <span>{t('nav.compare')}</span>
             </NavLink>
             <NavLink
               to="/history"
@@ -164,7 +198,7 @@ export function App() {
               }
             >
               <History className="h-5 w-5" aria-hidden="true" />
-              <span>History</span>
+              <span>{t('nav.history')}</span>
             </NavLink>
             <NavLink
               to="/profile"
@@ -175,7 +209,7 @@ export function App() {
               }
             >
               <HeartPulse className="h-5 w-5" aria-hidden="true" />
-              <span>Profile</span>
+              <span>{t('nav.profile')}</span>
             </NavLink>
           </div>
         </nav>

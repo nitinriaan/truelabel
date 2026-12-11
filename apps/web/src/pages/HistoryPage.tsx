@@ -1,5 +1,6 @@
 import { Cloud, GitCompare, HardDrive, History, Search, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { clearCloudHistory, fetchCloudHistory } from '../lib/account-sync.js';
 import {
@@ -21,6 +22,7 @@ interface DisplayHistoryItem {
 }
 
 export function HistoryPage() {
+  const { t } = useTranslation();
   const [session, setSession] = useState<AuthSessionUser | null>(null);
   const [items, setItems] = useState<DisplayHistoryItem[]>([]);
   const [query, setQuery] = useState('');
@@ -126,12 +128,12 @@ export function HistoryPage() {
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-slate-900">
             <History className="h-6 w-6 text-teal-700" aria-hidden="true" />
-            Scan history
+            {t('history.title')}
           </h1>
           <p className="text-sm text-slate-600">
             {session
-              ? `Synced with your account (${session.email ?? 'signed in'}) and cached offline on this device.`
-              : 'Products cached locally on your device work even without internet access.'}
+              ? t('history.subtitleSynced', { email: session.email ?? 'signed in' })
+              : t('history.subtitleLocal')}
           </p>
         </div>
 
@@ -142,14 +144,14 @@ export function HistoryPage() {
             className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-            {session ? 'Clear history' : 'Clear cache'}
+            {session ? t('history.clearHistory') : t('history.clearCache')}
           </button>
         )}
       </div>
 
       {syncing && (
         <p className="text-xs font-medium text-teal-800" role="status">
-          Syncing scan history…
+          {t('history.syncing')}
         </p>
       )}
 
@@ -163,8 +165,8 @@ export function HistoryPage() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter by product, brand, or barcode..."
-            aria-label="Filter cached scan history"
+            placeholder={t('history.filterPlaceholder')}
+            aria-label={t('history.filterPlaceholder')}
             className="min-h-11 w-full rounded-2xl border border-slate-200 bg-white pr-3 pl-10 text-sm text-slate-900 focus:border-teal-600 focus:outline-none"
           />
         </div>
@@ -172,17 +174,17 @@ export function HistoryPage() {
 
       {items.length === 0 ? (
         <div className="rounded-3xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">
-          <p>No cached scans yet.</p>
+          <p>{t('history.empty')}</p>
           <Link
             to="/"
             className="mt-3 inline-flex min-h-10 items-center rounded-xl bg-teal-700 px-4 font-semibold text-white"
           >
-            Scan your first product
+            {t('history.scanFirst')}
           </Link>
         </div>
       ) : filtered.length === 0 ? (
         <p className="rounded-2xl border border-slate-200 bg-white p-4 text-center text-xs text-slate-600">
-          No cached scans match “{query}”.
+          {t('history.noMatch', { query })}
         </p>
       ) : (
         <ul className="space-y-2.5">
@@ -196,22 +198,26 @@ export function HistoryPage() {
                 <Link to={productUrl} className="min-w-0 flex-1">
                   <p className="truncate font-bold text-slate-900">
                     {entry.productName ??
-                      (entry.barcode ? `Barcode ${entry.barcode}` : 'Scanned label')}
+                      (entry.barcode
+                        ? t('scan.barcodeFallbackName', { barcode: entry.barcode })
+                        : 'Scanned label')}
                   </p>
                   <p className="mt-0.5 flex flex-wrap items-center gap-1.5 truncate text-xs text-slate-500">
-                    <span>{entry.brand ?? 'Unknown brand'}</span>
+                    <span>{entry.brand ?? t('common.unknownBrand')}</span>
                     {entry.barcode && <span>· {entry.barcode}</span>}
                     <span>· {new Date(entry.timestamp).toLocaleDateString()}</span>
                     <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-700">
                       {entry.source === 'device' ? (
                         <>
                           <HardDrive className="h-3 w-3" aria-hidden="true" />
-                          Device
+                          {t('history.badgeDevice')}
                         </>
                       ) : (
                         <>
                           <Cloud className="h-3 w-3 text-teal-700" aria-hidden="true" />
-                          {entry.source === 'both' ? 'Synced' : 'Cloud'}
+                          {entry.source === 'both'
+                            ? t('history.badgeSynced')
+                            : t('history.badgeCloud')}
                         </>
                       )}
                     </span>

@@ -274,4 +274,42 @@ test.describe('Phase 5 PWA & barcode scanner E2E', () => {
     await page.goto('/history');
     await expect(page.getByText(/No cached scans yet/i)).toBeVisible();
   });
+
+  test('Phase 9 GATE 9: switches EN -> Hindi at 375px mobile width across screens without overflow', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 844 });
+    await page.goto('/');
+
+    // Switch header language toggle from EN -> Hindi (हिं)
+    await page.getByRole('button', { name: 'Hindi' }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
+    await expect(page.getByRole('heading', { name: /फ़ूड पैक स्कैन करें/i })).toBeVisible();
+
+    // Check 375px mobile layout has no horizontal overflow on home
+    const homeOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    expect(homeOverflow).toBe(false);
+
+    // Navigate to product 8901000000005 and verify Hindi verdict, For you, Why score & Ingredient Sheet
+    await page.goto('/product/8901000000005');
+    await expect(page.getByText(/आपके लिए/)).toBeVisible();
+    await expect(page.getByText(/यह स्कोर क्यों/)).toBeVisible();
+    await expect(page.getByText(/सामग्री और खाद्य योजक/)).toBeVisible();
+
+    await page.getByRole('button', { name: /322/i }).first().click();
+    await expect(page.getByRole('dialog')).toContainText(/लेसिथिन/);
+    await page.getByRole('button', { name: /सामग्री विवरण बंद करें/i }).click();
+
+    // Verify Compare, History, and Profile persist Hindi preference across navigation
+    await page.goto('/compare?left=8901000000001&right=8901000000005');
+    await expect(page.getByRole('heading', { name: /उत्पादों की तुलना करें/i })).toBeVisible();
+
+    await page.goto('/history');
+    await expect(page.getByRole('heading', { name: /स्कैन इतिहास/i })).toBeVisible();
+
+    await page.goto('/profile');
+    await expect(page.getByRole('heading', { name: /स्वास्थ्य प्रोफ़ाइल और खाता/i })).toBeVisible();
+  });
 });
