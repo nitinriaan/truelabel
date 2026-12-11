@@ -14,6 +14,7 @@
     "@supabase/supabase-js": "^2.120.0",
     "@truelabel/claims": "workspace:*",
     "@truelabel/ingredients": "workspace:*",
+    "@truelabel/ocr": "workspace:^",
     "@truelabel/schemas": "workspace:*",
     "@truelabel/scoring": "workspace:*"
   }

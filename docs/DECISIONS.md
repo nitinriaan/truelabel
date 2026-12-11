@@ -101,10 +101,20 @@ This log records key product, architectural, and dependency decisions made for *
 
 ---
 
+## Photo-OCR Fallback Decisions (Phase 7)
+
+- **Shared `@truelabel/ocr` deterministic bilingual label parser + strict Zod extraction schema**
+  - _Why:_ Keeps vision model output strictly validated (`OcrExtractionSchema` with 1 automatic repair retry) and lets the browser run free on-device `tesseract.js` fallback offline or when monthly budget caps hit—always passing through an editable user confirmation screen before scoring.
+- **Vision OCR cost control (`\$5.00`/month global cap, per-IP daily limit, SHA-256 hash & barcode caching)**
+  - _Why:_ Client resize/compression (`1280 px` max, JPEG `0.82`), conservative per-scan vision cost estimates (`~$0.0004/scan` Gemini Flash, `~$0.0015/scan` OpenAI), and SHA-256 + barcode caching keep marginal OCR cost minimal.
+
+---
+
 ## Dependencies Added
 
 | Package                              | Where              | Purpose (one-line explanation)                                             | Alternatives rejected                               |
 | ------------------------------------ | ------------------ | -------------------------------------------------------------------------- | --------------------------------------------------- |
+| `tesseract.js`                       | `apps/web`         | Lazy-loaded offline/free OCR engine when vision API key/budget unavailable | Cloud-only OCR (fails offline or past budget cap)   |
 | `react` / `react-dom`                | `apps/web`         | UI runtime for the mobile-first PWA                                        | Preact / Svelte (keep React ecosystem alignment)    |
 | `react-router-dom`                   | `apps/web`         | Client-side routing across `/`, `/product/:barcode`, `/history`, `/about`  | Custom hash routing                                 |
 | `@zxing/browser` / `-lib`            | `apps/web`         | Cross-browser JS barcode fallback when native `BarcodeDetector` is absent  | Quagga2 (heavier bundle for EAN/UPC + image decode) |

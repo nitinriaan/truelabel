@@ -49,7 +49,7 @@ export function scoreRequestToProductRecord(input: ScoreRequest): ProductRecord 
     fruitVegNutPct: input.fruitVegNutPct ?? null,
     novaGroup: input.novaGroup ?? null,
     claimsOnPack: input.claimsOnPack ?? [],
-    allergens: [],
+    allergens: input.allergens ?? [],
     imageUrl: null,
     source: 'user_photo',
     dataQuality: input.dataQuality ?? 'unverified',

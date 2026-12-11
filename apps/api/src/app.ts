@@ -1,14 +1,19 @@
+import { createHash } from 'node:crypto';
 import {
   API_VERSION,
   ApiErrorSchema,
   BarcodeSchema,
+  OcrRequestSchema,
   ReportCorrectionRequestSchema,
   ScoreRequestSchema,
   type AlternativeItem,
   type AlternativesResponse,
+  type OcrResponse,
   type ProductRecord,
 } from '@truelabel/schemas';
 import { loadKnowledgeBase, type LoadedKnowledgeBase } from './kb-loader.js';
+import { OcrBudgetTracker } from './ocr/budget-tracker.js';
+import { HttpVisionOcrProvider, type VisionOcrProvider } from './ocr/vision-provider.js';
 import type { OpenFoodFactsClient } from './off-client.js';
 import { evaluateProduct, scoreRequestToProductRecord } from './pipeline.js';
 import type { DataRepository, StoredProductEntry } from './repository.js';
@@ -17,6 +22,24 @@ export interface ApiDependencies {
   repository: DataRepository;
   offClient: OpenFoodFactsClient;
   kb?: LoadedKnowledgeBase;
+  ocrBudget?: OcrBudgetTracker;
+  visionProvider?: VisionOcrProvider | null;
+}
+
+const MAX_OCR_IMAGE_BYTES = 4 * 1024 * 1024; // 4 MB limit
+
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get('x-forwarded-for');
+  if (forwarded) {
+    const first = forwarded.split(',')[0]?.trim();
+    if (first) return first;
+  }
+  return request.headers.get('x-real-ip')?.trim() || '127.0.0.1';
+}
+
+function stripBase64Prefix(raw: string): string {
+  const idx = raw.indexOf('base64,');
+  return idx !== -1 ? raw.slice(idx + 'base64,'.length) : raw;
 }
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -77,6 +100,14 @@ function summarizeAlternativeReason(
 
 export function createApiHandler(deps: ApiDependencies): (request: Request) => Promise<Response> {
   const loadedKb = deps.kb ?? loadKnowledgeBase();
+  const ocrBudget = deps.ocrBudget ?? new OcrBudgetTracker();
+  const envOcrKey = process.env.OCR_LLM_API_KEY?.trim();
+  const visionProvider =
+    deps.visionProvider !== undefined
+      ? deps.visionProvider
+      : envOcrKey
+        ? new HttpVisionOcrProvider({ apiKey: envOcrKey })
+        : null;
 
   return async (request: Request): Promise<Response> => {
     const url = new URL(request.url);
@@ -154,7 +185,164 @@ export function createApiHandler(deps: ApiDependencies): (request: Request) => P
 
       const record = scoreRequestToProductRecord(parsed.data);
       const bundle = evaluateProduct(record, loadedKb, false);
+
+      if (parsed.data.saveToCommunity && parsed.data.barcode) {
+        const validBarcode = BarcodeSchema.safeParse(parsed.data.barcode);
+        if (validBarcode.success) {
+          await deps.repository.upsertProduct({
+            record: { ...bundle.response.product, barcode: validBarcode.data },
+            stars: bundle.response.score.stars.adjusted,
+            grade: bundle.response.score.nutriScore.grade,
+            ingredientsParsed: bundle.ingredientAnalysis?.ingredients ?? null,
+          });
+        }
+      }
+
       return jsonResponse(bundle.response, 200);
+    }
+
+    // GET /api/v1/ocr/stats
+    if (request.method === 'GET' && pathname === `${prefix}/ocr/stats`) {
+      return jsonResponse(ocrBudget.getAdminStats(), 200);
+    }
+
+    // POST /api/v1/ocr
+    if (request.method === 'POST' && pathname === `${prefix}/ocr`) {
+      const body = await parseJsonBody(request);
+      if (!body.ok) {
+        return errorResponse(400, 'INVALID_JSON', 'Request body must be valid JSON');
+      }
+
+      const parsed = OcrRequestSchema.safeParse(body.data);
+      if (!parsed.success) {
+        return errorResponse(400, 'VALIDATION_ERROR', 'Invalid OCR payload', parsed.error.issues);
+      }
+
+      const rawB64 = stripBase64Prefix(parsed.data.imageBase64);
+      const imageBytes = Buffer.from(rawB64, 'base64');
+      if (imageBytes.length === 0 || imageBytes.length > MAX_OCR_IMAGE_BYTES) {
+        return errorResponse(
+          413,
+          'IMAGE_TOO_LARGE',
+          `Label photo must be between 1 byte and ${MAX_OCR_IMAGE_BYTES} bytes.`,
+        );
+      }
+
+      const imageHash = createHash('sha256').update(imageBytes).digest('hex');
+      const clientIp = getClientIp(request);
+
+      // 1. Check cache by SHA-256 imageHash and optional barcode
+      const cached = await deps.repository.getOcrCache({
+        imageHash,
+        barcode: parsed.data.barcode,
+      });
+      if (cached) {
+        const budgetStatus = ocrBudget.recordUsage({
+          clientIp,
+          provider: 'cache',
+          costUsd: 0,
+          cached: true,
+        });
+        const payload: OcrResponse = {
+          status: 'ok',
+          provider: 'cache',
+          cached: true,
+          imageHash,
+          extraction: cached.extraction,
+          estimatedCostUsd: 0,
+          budgetStatus,
+        };
+        return jsonResponse(payload, 200);
+      }
+
+      // 2. Enforce per-IP daily cap
+      if (!ocrBudget.isIpAllowed(clientIp)) {
+        return errorResponse(
+          429,
+          'OCR_RATE_LIMITED',
+          'Daily OCR scan limit reached for your connection. Use offline Tesseract fallback or manual entry.',
+          { budgetStatus: ocrBudget.getStatus(clientIp) },
+        );
+      }
+
+      const currentBudget = ocrBudget.getStatus(clientIp);
+      if (parsed.data.mode === 'local_fallback' || currentBudget.capReached || !visionProvider) {
+        const notice = currentBudget.capReached
+          ? 'Monthly cloud OCR budget cap reached. Switched to free offline Tesseract OCR (lower accuracy—please check fields).'
+          : !visionProvider
+            ? 'Cloud vision OCR key not configured. Switched to free on-device Tesseract OCR (lower accuracy—please check fields).'
+            : 'Using free on-device Tesseract OCR (lower accuracy—please check fields).';
+
+        const budgetStatus = ocrBudget.recordUsage({
+          clientIp,
+          provider: 'tesseract_fallback',
+          costUsd: 0,
+          cached: false,
+        });
+        const payload: OcrResponse = {
+          status: 'fallback_required',
+          provider: 'tesseract_fallback',
+          cached: false,
+          imageHash,
+          extraction: null,
+          estimatedCostUsd: 0,
+          budgetStatus,
+          notice,
+        };
+        return jsonResponse(payload, 200);
+      }
+
+      // 3. Extract via Vision provider (with 1 automatic Zod retry)
+      const visionResult = await visionProvider.extract({
+        imageBase64: rawB64,
+        mimeType: parsed.data.mimeType,
+      });
+
+      if (!visionResult.ok) {
+        const budgetStatus = ocrBudget.recordUsage({
+          clientIp,
+          provider: 'tesseract_fallback',
+          costUsd: 0,
+          cached: false,
+        });
+        const payload: OcrResponse = {
+          status: 'fallback_required',
+          provider: 'tesseract_fallback',
+          cached: false,
+          imageHash,
+          extraction: null,
+          estimatedCostUsd: 0,
+          budgetStatus,
+          notice: `${visionResult.reason}. Using on-device Tesseract OCR fallback (lower accuracy—please verify fields).`,
+        };
+        return jsonResponse(payload, 200);
+      }
+
+      const budgetStatus = ocrBudget.recordUsage({
+        clientIp,
+        provider: visionResult.provider,
+        costUsd: visionResult.estimatedCostUsd,
+        cached: false,
+      });
+
+      await deps.repository.upsertOcrCache({
+        imageHash,
+        barcode: parsed.data.barcode ?? null,
+        provider: visionResult.provider,
+        extraction: visionResult.extraction,
+        estimatedCostUsd: visionResult.estimatedCostUsd,
+      });
+
+      const payload: OcrResponse = {
+        status: 'ok',
+        provider: visionResult.provider,
+        cached: false,
+        imageHash,
+        extraction: visionResult.extraction,
+        estimatedCostUsd: visionResult.estimatedCostUsd,
+        budgetStatus,
+      };
+      return jsonResponse(payload, 200);
     }
 
     // GET /api/v1/alternatives/:barcode

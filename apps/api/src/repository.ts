@@ -2,11 +2,21 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type {
   NutriGrade,
   NutritionPanel,
+  OcrExtraction,
+  OcrProviderName,
   ProductRecord,
   ReportCorrectionRequest,
   ReportCorrectionResponse,
   ScoringCategory,
 } from '@truelabel/schemas';
+
+export interface CachedOcrEntry {
+  imageHash: string;
+  barcode: string | null;
+  provider: OcrProviderName;
+  extraction: OcrExtraction;
+  estimatedCostUsd: number;
+}
 
 export interface StoredProductEntry {
   record: ProductRecord;
@@ -25,6 +35,8 @@ export interface DataRepository {
     limit: number;
   }): Promise<StoredProductEntry[]>;
   createCorrection(input: ReportCorrectionRequest): Promise<ReportCorrectionResponse>;
+  getOcrCache(params: { imageHash?: string; barcode?: string }): Promise<CachedOcrEntry | null>;
+  upsertOcrCache(entry: CachedOcrEntry): Promise<void>;
 }
 
 /**
@@ -33,6 +45,8 @@ export interface DataRepository {
 export class InMemoryDataRepository implements DataRepository {
   private readonly products = new Map<string, StoredProductEntry>();
   private readonly corrections: Array<ReportCorrectionRequest & ReportCorrectionResponse> = [];
+  private readonly ocrByHash = new Map<string, CachedOcrEntry>();
+  private readonly ocrByBarcode = new Map<string, CachedOcrEntry>();
 
   constructor(initialProducts: StoredProductEntry[] = []) {
     for (const item of initialProducts) {
@@ -88,6 +102,28 @@ export class InMemoryDataRepository implements DataRepository {
 
   getCorrections(): ReadonlyArray<ReportCorrectionRequest & ReportCorrectionResponse> {
     return this.corrections;
+  }
+
+  async getOcrCache(params: {
+    imageHash?: string;
+    barcode?: string;
+  }): Promise<CachedOcrEntry | null> {
+    if (params.imageHash) {
+      const byHash = this.ocrByHash.get(params.imageHash);
+      if (byHash) return byHash;
+    }
+    if (params.barcode) {
+      const byBarcode = this.ocrByBarcode.get(params.barcode);
+      if (byBarcode) return byBarcode;
+    }
+    return null;
+  }
+
+  async upsertOcrCache(entry: CachedOcrEntry): Promise<void> {
+    this.ocrByHash.set(entry.imageHash, entry);
+    if (entry.barcode) {
+      this.ocrByBarcode.set(entry.barcode, entry);
+    }
   }
 }
 
@@ -247,5 +283,60 @@ export class SupabaseDataRepository implements DataRepository {
       status: data.status as ReportCorrectionResponse['status'],
       createdAt: String(data.created_at),
     };
+  }
+
+  async getOcrCache(params: {
+    imageHash?: string;
+    barcode?: string;
+  }): Promise<CachedOcrEntry | null> {
+    if (params.imageHash) {
+      const { data, error } = await this.client
+        .from('ocr_cache')
+        .select('image_hash, barcode, provider, extraction, estimated_cost_usd')
+        .eq('image_hash', params.imageHash)
+        .maybeSingle();
+      if (!error && data) {
+        return {
+          imageHash: String(data.image_hash),
+          barcode: data.barcode ? String(data.barcode) : null,
+          provider: data.provider as OcrProviderName,
+          extraction: data.extraction as OcrExtraction,
+          estimatedCostUsd: Number(data.estimated_cost_usd ?? 0),
+        };
+      }
+    }
+    if (params.barcode) {
+      const { data, error } = await this.client
+        .from('ocr_cache')
+        .select('image_hash, barcode, provider, extraction, estimated_cost_usd')
+        .eq('barcode', params.barcode)
+        .maybeSingle();
+      if (!error && data) {
+        return {
+          imageHash: String(data.image_hash),
+          barcode: data.barcode ? String(data.barcode) : null,
+          provider: data.provider as OcrProviderName,
+          extraction: data.extraction as OcrExtraction,
+          estimatedCostUsd: Number(data.estimated_cost_usd ?? 0),
+        };
+      }
+    }
+    return null;
+  }
+
+  async upsertOcrCache(entry: CachedOcrEntry): Promise<void> {
+    const { error } = await this.client.from('ocr_cache').upsert(
+      {
+        image_hash: entry.imageHash,
+        barcode: entry.barcode,
+        provider: entry.provider,
+        extraction: entry.extraction,
+        estimated_cost_usd: entry.estimatedCostUsd,
+      },
+      { onConflict: 'image_hash' },
+    );
+    if (error) {
+      throw new Error(`Supabase upsertOcrCache failed: ${error.message}`);
+    }
   }
 }
