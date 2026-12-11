@@ -110,10 +110,20 @@ This log records key product, architectural, and dependency decisions made for *
 
 ---
 
+## Accounts, Personalization & History Decisions (Phase 8)
+
+- **Lazy-loaded Supabase Auth (Magic Link & Google OAuth) paired with Guest Local-Only Mode**
+  - _Why:_ Keeps initial PWA JS under budget via dynamic `import('@supabase/supabase-js')` only when Supabase public keys exist, lets anyone scan and use health conditions locally without an account, and gives signed-in users an explicit `localOnly` toggle that strips health conditions/allergies from cloud storage.
+- **Deterministic personalization strictly separated from `ScoreResult`, with one-click JSON export & full account deletion**
+  - _Why:_ Guarantees `nutriScore`, `stars`, `trafficLights`, and `nova` never vary by health profile, while `/api/v1/account/export` and `DELETE /api/v1/account` delete scan history, profile rows, Supabase Auth user (`auth.admin.deleteUser`), and device storage cleanly.
+
+---
+
 ## Dependencies Added
 
 | Package                              | Where              | Purpose (one-line explanation)                                             | Alternatives rejected                               |
 | ------------------------------------ | ------------------ | -------------------------------------------------------------------------- | --------------------------------------------------- |
+| `@supabase/supabase-js`              | `apps/web`         | Lazy-loaded Supabase Auth client for optional magic-link & Google sign-in  | Custom OAuth PKCE/JWT hand-rolling                  |
 | `tesseract.js`                       | `apps/web`         | Lazy-loaded offline/free OCR engine when vision API key/budget unavailable | Cloud-only OCR (fails offline or past budget cap)   |
 | `react` / `react-dom`                | `apps/web`         | UI runtime for the mobile-first PWA                                        | Preact / Svelte (keep React ecosystem alignment)    |
 | `react-router-dom`                   | `apps/web`         | Client-side routing across `/`, `/product/:barcode`, `/history`, `/about`  | Custom hash routing                                 |

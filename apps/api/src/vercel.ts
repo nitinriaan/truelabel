@@ -1,4 +1,5 @@
 import { createApiHandler } from './app.js';
+import { SupabaseAuthVerifier, type AuthVerifier } from './auth.js';
 import { OpenFoodFactsClient } from './off-client.js';
 import { SlidingWindowRateLimiter } from './rate-limiter.js';
 import {
@@ -10,21 +11,30 @@ import { buildSeedEntriesFromFixtures } from './scripts/seed.js';
 
 let cachedHandler: ((request: Request) => Promise<Response>) | undefined;
 
-function createRepositoryFromEnv(): DataRepository {
+function createBackendFromEnv(): {
+  repository: DataRepository;
+  authVerifier: AuthVerifier | null;
+} {
   const url = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (url && serviceRoleKey) {
-    return new SupabaseDataRepository(url, serviceRoleKey);
+    return {
+      repository: new SupabaseDataRepository(url, serviceRoleKey),
+      authVerifier: new SupabaseAuthVerifier(url, serviceRoleKey),
+    };
   }
-  return new InMemoryDataRepository(buildSeedEntriesFromFixtures());
+  return {
+    repository: new InMemoryDataRepository(buildSeedEntriesFromFixtures()),
+    authVerifier: null,
+  };
 }
 
 export function getDefaultHandler(): (request: Request) => Promise<Response> {
   if (!cachedHandler) {
-    const repository = createRepositoryFromEnv();
+    const { repository, authVerifier } = createBackendFromEnv();
     const rateLimiter = new SlidingWindowRateLimiter(60, 60_000);
     const offClient = new OpenFoodFactsClient({ rateLimiter });
-    cachedHandler = createApiHandler({ repository, offClient });
+    cachedHandler = createApiHandler({ repository, offClient, authVerifier });
   }
   return cachedHandler;
 }

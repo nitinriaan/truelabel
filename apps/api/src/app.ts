@@ -1,16 +1,23 @@
 import { createHash } from 'node:crypto';
 import {
+  AccountExportSchema,
+  AddScanHistoryRequestSchema,
   API_VERSION,
   ApiErrorSchema,
   BarcodeSchema,
+  DeleteAccountResponseSchema,
   OcrRequestSchema,
   ReportCorrectionRequestSchema,
   ScoreRequestSchema,
+  UserProfilePayloadSchema,
   type AlternativeItem,
   type AlternativesResponse,
   type OcrResponse,
   type ProductRecord,
+  type ScanHistoryListResponse,
+  type UserProfilePayload,
 } from '@truelabel/schemas';
+import { extractBearerToken, type AuthenticatedUser, type AuthVerifier } from './auth.js';
 import { loadKnowledgeBase, type LoadedKnowledgeBase } from './kb-loader.js';
 import { OcrBudgetTracker } from './ocr/budget-tracker.js';
 import { HttpVisionOcrProvider, type VisionOcrProvider } from './ocr/vision-provider.js';
@@ -24,6 +31,7 @@ export interface ApiDependencies {
   kb?: LoadedKnowledgeBase;
   ocrBudget?: OcrBudgetTracker;
   visionProvider?: VisionOcrProvider | null;
+  authVerifier?: AuthVerifier | null;
 }
 
 const MAX_OCR_IMAGE_BYTES = 4 * 1024 * 1024; // 4 MB limit
@@ -108,6 +116,36 @@ export function createApiHandler(deps: ApiDependencies): (request: Request) => P
       : envOcrKey
         ? new HttpVisionOcrProvider({ apiKey: envOcrKey })
         : null;
+
+  const requireUser = async (
+    request: Request,
+  ): Promise<{ ok: true; user: AuthenticatedUser } | { ok: false; response: Response }> => {
+    if (!deps.authVerifier) {
+      return {
+        ok: false,
+        response: errorResponse(
+          401,
+          'AUTH_REQUIRED',
+          'Account sign-in is not configured on this server. Use local-only guest mode.',
+        ),
+      };
+    }
+    const token = extractBearerToken(request);
+    if (!token) {
+      return {
+        ok: false,
+        response: errorResponse(401, 'UNAUTHORIZED', 'Missing Bearer access token.'),
+      };
+    }
+    const user = await deps.authVerifier.verifyToken(token);
+    if (!user) {
+      return {
+        ok: false,
+        response: errorResponse(401, 'UNAUTHORIZED', 'Invalid or expired access token.'),
+      };
+    }
+    return { ok: true, user };
+  };
 
   return async (request: Request): Promise<Response> => {
     const url = new URL(request.url);
@@ -410,6 +448,146 @@ export function createApiHandler(deps: ApiDependencies): (request: Request) => P
 
       const created = await deps.repository.createCorrection(parsed.data);
       return jsonResponse(created, 201);
+    }
+
+    // --- Authenticated Profile, Scan History, Data Export & Deletion ---
+
+    // GET /api/v1/profile
+    if (request.method === 'GET' && pathname === `${prefix}/profile`) {
+      const auth = await requireUser(request);
+      if (!auth.ok) return auth.response;
+
+      const profile = await deps.repository.getUserProfile(auth.user.id);
+      const payload: UserProfilePayload = profile ?? {
+        conditions: [],
+        allergies: [],
+        childAgeBand: null,
+        language: 'en',
+        localOnly: false,
+      };
+      return jsonResponse(payload, 200);
+    }
+
+    // PUT /api/v1/profile
+    if (request.method === 'PUT' && pathname === `${prefix}/profile`) {
+      const auth = await requireUser(request);
+      if (!auth.ok) return auth.response;
+
+      const body = await parseJsonBody(request);
+      if (!body.ok) {
+        return errorResponse(400, 'INVALID_JSON', 'Request body must be valid JSON');
+      }
+
+      const parsed = UserProfilePayloadSchema.safeParse(body.data);
+      if (!parsed.success) {
+        return errorResponse(
+          400,
+          'VALIDATION_ERROR',
+          'Invalid profile payload',
+          parsed.error.issues,
+        );
+      }
+
+      const saved = await deps.repository.upsertUserProfile(auth.user.id, parsed.data);
+      return jsonResponse(saved, 200);
+    }
+
+    // DELETE /api/v1/profile
+    if (request.method === 'DELETE' && pathname === `${prefix}/profile`) {
+      const auth = await requireUser(request);
+      if (!auth.ok) return auth.response;
+
+      await deps.repository.deleteUserProfile(auth.user.id);
+      return jsonResponse({ deleted: true }, 200);
+    }
+
+    // GET /api/v1/history
+    if (request.method === 'GET' && pathname === `${prefix}/history`) {
+      const auth = await requireUser(request);
+      if (!auth.ok) return auth.response;
+
+      const items = await deps.repository.listScanHistory(auth.user.id, 100);
+      const payload: ScanHistoryListResponse = { items };
+      return jsonResponse(payload, 200);
+    }
+
+    // POST /api/v1/history
+    if (request.method === 'POST' && pathname === `${prefix}/history`) {
+      const auth = await requireUser(request);
+      if (!auth.ok) return auth.response;
+
+      const body = await parseJsonBody(request);
+      if (!body.ok) {
+        return errorResponse(400, 'INVALID_JSON', 'Request body must be valid JSON');
+      }
+
+      const parsed = AddScanHistoryRequestSchema.safeParse(body.data);
+      if (!parsed.success) {
+        return errorResponse(
+          400,
+          'VALIDATION_ERROR',
+          'Invalid scan history payload',
+          parsed.error.issues,
+        );
+      }
+
+      const created = await deps.repository.addScanHistory(auth.user.id, parsed.data);
+      return jsonResponse(created, 201);
+    }
+
+    // DELETE /api/v1/history
+    if (request.method === 'DELETE' && pathname === `${prefix}/history`) {
+      const auth = await requireUser(request);
+      if (!auth.ok) return auth.response;
+
+      await deps.repository.clearScanHistory(auth.user.id);
+      return jsonResponse({ cleared: true }, 200);
+    }
+
+    // GET /api/v1/account/export
+    if (request.method === 'GET' && pathname === `${prefix}/account/export`) {
+      const auth = await requireUser(request);
+      if (!auth.ok) return auth.response;
+
+      const [profile, scanHistory] = await Promise.all([
+        deps.repository.getUserProfile(auth.user.id),
+        deps.repository.listScanHistory(auth.user.id, 200),
+      ]);
+
+      const payload = AccountExportSchema.parse({
+        exportedAt: new Date().toISOString(),
+        appVersion: API_VERSION,
+        account: {
+          mode: 'authenticated',
+          userId: auth.user.id,
+          email: auth.user.email,
+        },
+        profile: profile ?? {
+          conditions: [],
+          allergies: [],
+          childAgeBand: null,
+          language: 'en',
+          localOnly: false,
+        },
+        scanHistory,
+      });
+      return jsonResponse(payload, 200);
+    }
+
+    // DELETE /api/v1/account
+    if (request.method === 'DELETE' && pathname === `${prefix}/account`) {
+      const auth = await requireUser(request);
+      if (!auth.ok) return auth.response;
+
+      await deps.repository.clearScanHistory(auth.user.id);
+      await deps.repository.deleteUserProfile(auth.user.id);
+      await deps.authVerifier!.deleteUser(auth.user.id);
+
+      const payload = DeleteAccountResponseSchema.parse({
+        deleted: true,
+        deletedAt: new Date().toISOString(),
+      });
+      return jsonResponse(payload, 200);
     }
 
     return errorResponse(404, 'ROUTE_NOT_FOUND', `No handler for ${request.method} ${pathname}`);

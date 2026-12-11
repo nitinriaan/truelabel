@@ -1,5 +1,9 @@
+import { randomUUID } from 'node:crypto';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type {
+  AddScanHistoryRequest,
+  ChildAgeBand,
+  HealthConditionKeyDto,
   NutriGrade,
   NutritionPanel,
   OcrExtraction,
@@ -7,7 +11,9 @@ import type {
   ProductRecord,
   ReportCorrectionRequest,
   ReportCorrectionResponse,
+  ScanHistoryItem,
   ScoringCategory,
+  UserProfilePayload,
 } from '@truelabel/schemas';
 
 export interface CachedOcrEntry {
@@ -37,6 +43,12 @@ export interface DataRepository {
   createCorrection(input: ReportCorrectionRequest): Promise<ReportCorrectionResponse>;
   getOcrCache(params: { imageHash?: string; barcode?: string }): Promise<CachedOcrEntry | null>;
   upsertOcrCache(entry: CachedOcrEntry): Promise<void>;
+  getUserProfile(userId: string): Promise<UserProfilePayload | null>;
+  upsertUserProfile(userId: string, profile: UserProfilePayload): Promise<UserProfilePayload>;
+  deleteUserProfile(userId: string): Promise<void>;
+  listScanHistory(userId: string, limit?: number): Promise<ScanHistoryItem[]>;
+  addScanHistory(userId: string, input: AddScanHistoryRequest): Promise<ScanHistoryItem>;
+  clearScanHistory(userId: string): Promise<void>;
 }
 
 /**
@@ -47,6 +59,8 @@ export class InMemoryDataRepository implements DataRepository {
   private readonly corrections: Array<ReportCorrectionRequest & ReportCorrectionResponse> = [];
   private readonly ocrByHash = new Map<string, CachedOcrEntry>();
   private readonly ocrByBarcode = new Map<string, CachedOcrEntry>();
+  private readonly profiles = new Map<string, UserProfilePayload>();
+  private readonly scanHistory = new Map<string, ScanHistoryItem[]>();
 
   constructor(initialProducts: StoredProductEntry[] = []) {
     for (const item of initialProducts) {
@@ -124,6 +138,63 @@ export class InMemoryDataRepository implements DataRepository {
     if (entry.barcode) {
       this.ocrByBarcode.set(entry.barcode, entry);
     }
+  }
+
+  async getUserProfile(userId: string): Promise<UserProfilePayload | null> {
+    return this.profiles.get(userId) ?? null;
+  }
+
+  async upsertUserProfile(
+    userId: string,
+    profile: UserProfilePayload,
+  ): Promise<UserProfilePayload> {
+    const sanitized: UserProfilePayload = profile.localOnly
+      ? {
+          conditions: [],
+          allergies: [],
+          childAgeBand: null,
+          language: profile.language,
+          localOnly: true,
+          updatedAt: new Date().toISOString(),
+        }
+      : {
+          ...profile,
+          updatedAt: new Date().toISOString(),
+        };
+    this.profiles.set(userId, sanitized);
+    return sanitized;
+  }
+
+  async deleteUserProfile(userId: string): Promise<void> {
+    this.profiles.delete(userId);
+  }
+
+  async listScanHistory(userId: string, limit = 100): Promise<ScanHistoryItem[]> {
+    const items = this.scanHistory.get(userId) ?? [];
+    return items.slice(0, limit);
+  }
+
+  async addScanHistory(userId: string, input: AddScanHistoryRequest): Promise<ScanHistoryItem> {
+    const existing = this.scanHistory.get(userId) ?? [];
+    const product = input.barcode ? this.products.get(input.barcode) : null;
+    const item: ScanHistoryItem = {
+      id: randomUUID(),
+      barcode: input.barcode,
+      productName: input.productName ?? product?.record.name ?? null,
+      brand: input.brand ?? product?.record.brand ?? null,
+      stars: input.stars ?? product?.stars ?? null,
+      grade: input.grade ?? product?.grade ?? null,
+      scannedAt: new Date().toISOString(),
+    };
+    const filtered = input.barcode
+      ? existing.filter((row) => row.barcode !== input.barcode)
+      : existing;
+    this.scanHistory.set(userId, [item, ...filtered].slice(0, 200));
+    return item;
+  }
+
+  async clearScanHistory(userId: string): Promise<void> {
+    this.scanHistory.delete(userId);
   }
 }
 
@@ -337,6 +408,156 @@ export class SupabaseDataRepository implements DataRepository {
     );
     if (error) {
       throw new Error(`Supabase upsertOcrCache failed: ${error.message}`);
+    }
+  }
+
+  async getUserProfile(userId: string): Promise<UserProfilePayload | null> {
+    const { data, error } = await this.client
+      .from('profiles')
+      .select(
+        'conditions, allergies, is_pregnant, child_age_band, language, local_only, updated_at',
+      )
+      .eq('user_id', userId)
+      .maybeSingle();
+
+    if (error) {
+      throw new Error(`Supabase getUserProfile failed: ${error.message}`);
+    }
+    if (!data) return null;
+
+    const rawConditions = Array.isArray(data.conditions) ? (data.conditions as string[]) : [];
+    const conditionSet = new Set<HealthConditionKeyDto>(rawConditions as HealthConditionKeyDto[]);
+    if (data.is_pregnant) {
+      conditionSet.add('pregnancy');
+    }
+
+    return {
+      conditions: Array.from(conditionSet),
+      allergies: Array.isArray(data.allergies) ? (data.allergies as string[]) : [],
+      childAgeBand: (data.child_age_band as ChildAgeBand | null) ?? null,
+      language: typeof data.language === 'string' ? data.language : 'en',
+      localOnly: Boolean(data.local_only),
+      ...(data.updated_at ? { updatedAt: String(data.updated_at) } : {}),
+    };
+  }
+
+  async upsertUserProfile(
+    userId: string,
+    profile: UserProfilePayload,
+  ): Promise<UserProfilePayload> {
+    const conditions = profile.localOnly ? [] : profile.conditions;
+    const allergies = profile.localOnly ? [] : profile.allergies;
+    const childAgeBand = profile.localOnly ? null : profile.childAgeBand;
+    const isPregnant = !profile.localOnly && conditions.includes('pregnancy');
+
+    const { data, error } = await this.client
+      .from('profiles')
+      .upsert(
+        {
+          user_id: userId,
+          conditions,
+          allergies,
+          is_pregnant: isPregnant,
+          child_age_band: childAgeBand,
+          language: profile.language,
+          local_only: profile.localOnly,
+        },
+        { onConflict: 'user_id' },
+      )
+      .select('updated_at')
+      .single();
+
+    if (error) {
+      throw new Error(`Supabase upsertUserProfile failed: ${error.message}`);
+    }
+
+    return {
+      conditions,
+      allergies,
+      childAgeBand,
+      language: profile.language,
+      localOnly: profile.localOnly,
+      ...(data?.updated_at ? { updatedAt: String(data.updated_at) } : {}),
+    };
+  }
+
+  async deleteUserProfile(userId: string): Promise<void> {
+    const { error } = await this.client.from('profiles').delete().eq('user_id', userId);
+    if (error) {
+      throw new Error(`Supabase deleteUserProfile failed: ${error.message}`);
+    }
+  }
+
+  async listScanHistory(userId: string, limit = 100): Promise<ScanHistoryItem[]> {
+    const { data, error } = await this.client
+      .from('scan_history')
+      .select('id, barcode, product_name, brand, stars, grade, scanned_at')
+      .eq('user_id', userId)
+      .order('scanned_at', { ascending: false })
+      .limit(limit);
+
+    if (error) {
+      throw new Error(`Supabase listScanHistory failed: ${error.message}`);
+    }
+
+    return (data ?? []).map((row) => ({
+      id: String(row.id),
+      barcode: row.barcode ? String(row.barcode) : null,
+      productName: row.product_name ? String(row.product_name) : null,
+      brand: row.brand ? String(row.brand) : null,
+      stars:
+        typeof row.stars === 'number' ? row.stars : row.stars !== null ? Number(row.stars) : null,
+      grade: (row.grade as NutriGrade | null) ?? null,
+      scannedAt: String(row.scanned_at),
+    }));
+  }
+
+  async addScanHistory(userId: string, input: AddScanHistoryRequest): Promise<ScanHistoryItem> {
+    if (input.barcode) {
+      await this.client
+        .from('scan_history')
+        .delete()
+        .eq('user_id', userId)
+        .eq('barcode', input.barcode);
+    }
+
+    const { data, error } = await this.client
+      .from('scan_history')
+      .insert({
+        user_id: userId,
+        barcode: input.barcode,
+        product_name: input.productName ?? null,
+        brand: input.brand ?? null,
+        stars: input.stars ?? null,
+        grade: input.grade ?? null,
+      })
+      .select('id, barcode, product_name, brand, stars, grade, scanned_at')
+      .single();
+
+    if (error || !data) {
+      throw new Error(`Supabase addScanHistory failed: ${error?.message ?? 'no row returned'}`);
+    }
+
+    return {
+      id: String(data.id),
+      barcode: data.barcode ? String(data.barcode) : null,
+      productName: data.product_name ? String(data.product_name) : null,
+      brand: data.brand ? String(data.brand) : null,
+      stars:
+        typeof data.stars === 'number'
+          ? data.stars
+          : data.stars !== null
+            ? Number(data.stars)
+            : null,
+      grade: (data.grade as NutriGrade | null) ?? null,
+      scannedAt: String(data.scanned_at),
+    };
+  }
+
+  async clearScanHistory(userId: string): Promise<void> {
+    const { error } = await this.client.from('scan_history').delete().eq('user_id', userId);
+    if (error) {
+      throw new Error(`Supabase clearScanHistory failed: ${error.message}`);
     }
   }
 }

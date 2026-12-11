@@ -18,3 +18,4 @@ export * from './ingredients.js';
 export * from './claims.js';
 export * from './api.js';
 export * from './ocr.js';
+export * from './account.js';
