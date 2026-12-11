@@ -90,6 +90,8 @@ export const ScoreRequestSchema = z.object({
   novaGroup: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]).optional(),
   ingredientsText: z.string().optional(),
   claimsOnPack: z.array(z.string()).optional(),
+  allergens: z.array(z.string()).optional(),
+  saveToCommunity: z.boolean().optional(),
   dataQuality: DataQualitySchema.optional(),
 });
 export type ScoreRequest = z.infer<typeof ScoreRequestSchema>;
