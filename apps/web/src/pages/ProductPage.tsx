@@ -247,12 +247,20 @@ export function ProductPage() {
               <p className="mt-1 text-sm text-amber-900">{outcome.message}</p>
             </div>
           </div>
-          <Link
-            to="/"
-            className="inline-flex min-h-10 items-center rounded-xl bg-amber-800 px-4 text-sm font-semibold text-white"
-          >
-            Scan another product
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              to={`/scan-label?barcode=${encodeURIComponent(outcome.barcode)}`}
+              className="inline-flex min-h-11 items-center rounded-xl bg-teal-700 px-4 text-sm font-semibold text-white hover:bg-teal-800"
+            >
+              Photograph label &amp; ingredients
+            </Link>
+            <Link
+              to="/"
+              className="inline-flex min-h-11 items-center rounded-xl border border-amber-300 bg-white px-4 text-sm font-semibold text-amber-950"
+            >
+              Scan another product
+            </Link>
+          </div>
         </div>
       )}
 

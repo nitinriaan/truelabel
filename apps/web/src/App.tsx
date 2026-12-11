@@ -29,6 +29,9 @@ const HowWeScorePage = lazy(() =>
 const AboutPage = lazy(() =>
   import('./pages/AboutPage.js').then((m) => ({ default: m.AboutPage })),
 );
+const ScanLabelPage = lazy(() =>
+  import('./pages/ScanLabelPage.js').then((m) => ({ default: m.ScanLabelPage })),
+);
 
 function PageFallback() {
   return (
@@ -113,6 +116,7 @@ export function App() {
           <Suspense fallback={<PageFallback />}>
             <Routes>
               <Route path="/" element={<ScanPage />} />
+              <Route path="/scan-label" element={<ScanLabelPage />} />
               <Route path="/product/:barcode" element={<ProductPage />} />
               <Route path="/compare" element={<ComparePage />} />
               <Route path="/history" element={<HistoryPage />} />

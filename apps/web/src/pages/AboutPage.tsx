@@ -1,5 +1,15 @@
-import { BookOpen, Database, ExternalLink, Lock, Scale, ShieldAlert } from 'lucide-react';
+import { BookOpen, Cpu, Database, ExternalLink, Lock, Scale, ShieldAlert } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import type { OcrBudgetStatus } from '@truelabel/schemas';
+
+interface OcrStatsView {
+  budgetStatus: OcrBudgetStatus;
+  totalScans: number;
+  cacheHits: number;
+  visionScans: number;
+  fallbackScans: number;
+}
 
 const PRIMARY_SOURCES = [
   {
@@ -30,6 +40,21 @@ const PRIMARY_SOURCES = [
 ] as const;
 
 export function AboutPage() {
+  const [ocrStats, setOcrStats] = useState<OcrStatsView | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void fetch('/api/v1/ocr/stats')
+      .then((res) => (res.ok ? (res.json() as Promise<OcrStatsView>) : null))
+      .then((data) => {
+        if (active && data) setOcrStats(data);
+      })
+      .catch(() => null);
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <div className="space-y-5">
       <div>
@@ -95,6 +120,25 @@ export function AboutPage() {
           health data.
         </p>
       </section>
+
+      {ocrStats && (
+        <section className="space-y-2 rounded-3xl border border-slate-200 bg-white p-5 text-xs shadow-xs">
+          <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
+            <Cpu className="h-4 w-4 text-teal-700" aria-hidden="true" />
+            Label OCR cost &amp; fallback status ({ocrStats.budgetStatus.monthKey})
+          </h2>
+          <p className="text-slate-600">
+            Monthly spend:{' '}
+            <strong>
+              ${ocrStats.budgetStatus.spentUsd.toFixed(4)} / $
+              {ocrStats.budgetStatus.capUsd.toFixed(2)}
+            </strong>{' '}
+            · Cache hits: <strong>{ocrStats.cacheHits}</strong> · Vision scans:{' '}
+            <strong>{ocrStats.visionScans}</strong> · Free Tesseract fallbacks:{' '}
+            <strong>{ocrStats.fallbackScans}</strong>
+          </p>
+        </section>
+      )}
 
       <section className="space-y-2 rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950">
         <h2 className="flex items-center gap-2 text-base font-bold">

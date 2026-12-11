@@ -89,6 +89,15 @@ export function ScanPage() {
             </button>
           </div>
 
+          <div className="flex justify-end">
+            <Link
+              to="/scan-label"
+              className="text-xs font-semibold text-teal-800 underline hover:text-teal-950"
+            >
+              Barcode missing or unreadable? Photograph nutrition label →
+            </Link>
+          </div>
+
           {validationError && (
             <p id="manual-barcode-error" role="alert" className="text-xs font-medium text-red-700">
               {validationError}

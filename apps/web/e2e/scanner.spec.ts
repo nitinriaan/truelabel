@@ -141,4 +141,82 @@ test.describe('Phase 5 PWA & barcode scanner E2E', () => {
     await expect(page.getByRole('heading', { name: /About & data sources/i })).toBeVisible();
     await expect(page.getByText(/Open Food Facts/i)).toBeVisible();
   });
+
+  test('runs Phase 7 Photo-OCR fallback upload -> user confirmation/edit -> score & community save', async ({
+    page,
+  }) => {
+    const testBarcode = '8909876543210';
+
+    // Mock /api/v1/ocr returning structured extraction so confirmation UI can be verified offline/CI
+    await page.route('**/api/v1/ocr', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          status: 'ok',
+          provider: 'gemini',
+          cached: false,
+          imageHash: 'a'.repeat(64),
+          estimatedCostUsd: 0.0004,
+          budgetStatus: {
+            monthKey: '2026-12',
+            spentUsd: 0.0004,
+            capUsd: 5,
+            capReached: false,
+            remainingDailyIp: 9,
+            dailyIpLimit: 10,
+          },
+          extraction: {
+            product_name: 'OCR Extracted Oat Cookie',
+            brand: 'Gramin Bake',
+            serving_size_g: 25,
+            servings_per_pack: 4,
+            nutrition_basis: 'per_100g',
+            nutrition: {
+              energy_kcal: 455,
+              energy_kj: null,
+              fat_g: 16.5,
+              sat_fat_g: 7.2,
+              trans_fat_g: 0,
+              carbs_g: 68,
+              sugars_g: 24,
+              added_sugars_g: 20,
+              fiber_g: 4.1,
+              protein_g: 6.8,
+              sodium_mg: 280,
+              salt_g: null,
+            },
+            ingredients_text: 'Refined Wheat Flour (Maida), Sugar, Oats (18%), Palm Oil, Salt',
+            claims_on_pack: ['Multigrain'],
+            allergens: ['wheat'],
+            confidence: {
+              overall: 0.91,
+              fields_needing_review: ['nutrition.salt_g'],
+            },
+          },
+        }),
+      });
+    });
+
+    await page.goto(`/scan-label?barcode=${testBarcode}`);
+    await expect(page.getByRole('heading', { name: /Read food label photo/i })).toBeVisible();
+
+    // Upload a PNG image (triggers client resize/compression + /api/v1/ocr + confirmation screen)
+    await page.getByLabel('Upload nutrition label photo').setInputFiles(pngPath);
+    await expect(page.getByLabel('Product name')).toHaveValue('OCR Extracted Oat Cookie');
+    await expect(page.getByLabel('Ingredients list (exact pack text)')).toHaveValue(
+      /Refined Wheat Flour \(Maida\)/,
+    );
+
+    // User confirms/edits the product name before deterministic scoring
+    await page.getByLabel('Product name').fill('Confirmed Multigrain Oat Cookie');
+    await page.getByRole('button', { name: /Confirm & Calculate Score/i }).click();
+
+    await page.waitForURL(`**/product/${testBarcode}`, { timeout: 15_000 });
+    await expect(
+      page.getByRole('heading', { name: /Confirmed Multigrain Oat Cookie/i }),
+    ).toBeVisible();
+    // Multigrain claim flagged when maida is #1 ingredient
+    await expect(page.getByText(/Misleading-claim checks/i)).toBeVisible();
+  });
 });
