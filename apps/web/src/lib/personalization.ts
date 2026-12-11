@@ -327,14 +327,17 @@ export function evaluatePersonalizedWarnings(
       });
     }
 
-    if (chokingCue) {
+    if (chokingCue && profile.childAgeBand !== 'teen') {
       warnings.push({
         id: 'children-choking',
         condition: 'children',
-        severity: 'info',
-        title: 'Texture note for young children',
+        severity: profile.childAgeBand === 'toddler' ? 'caution' : 'info',
+        title:
+          profile.childAgeBand === 'toddler'
+            ? 'Choking caution for toddlers (<4 yrs)'
+            : 'Texture note for young children',
         detail:
-          'Whole nuts, hard candies, or chewy foods may pose a choking hazard for toddlers under 4.',
+          'Whole nuts, hard candies, or chewy foods may pose a choking hazard for children under 4.',
         evidence: 'Texture keywords matched in product name or ingredient list.',
       });
     }

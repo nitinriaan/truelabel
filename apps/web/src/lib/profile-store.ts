@@ -1,15 +1,13 @@
-export type HealthConditionKey =
-  | 'diabetes'
-  | 'hypertension'
-  | 'highCholesterol'
-  | 'kidneyDisease'
-  | 'celiac'
-  | 'children'
-  | 'pregnancy';
+import type { ChildAgeBand, HealthConditionKeyDto, UserProfilePayload } from '@truelabel/schemas';
+
+export type HealthConditionKey = HealthConditionKeyDto;
 
 export interface UserHealthProfile {
   conditions: Record<HealthConditionKey, boolean>;
   allergies: string[];
+  childAgeBand?: ChildAgeBand | null;
+  language?: string;
+  localOnly?: boolean;
 }
 
 export const PROFILE_STORAGE_KEY = 'truelabel:user-profile:v1';
@@ -83,7 +81,37 @@ export function createEmptyProfile(): UserHealthProfile {
       pregnancy: false,
     },
     allergies: [],
+    childAgeBand: null,
+    language: 'en',
+    localOnly: false,
   };
+}
+
+export function profileToPayload(profile: UserHealthProfile): UserProfilePayload {
+  const activeConditions = (Object.keys(profile.conditions) as HealthConditionKey[]).filter((key) =>
+    Boolean(profile.conditions[key]),
+  );
+  return {
+    conditions: activeConditions,
+    allergies: profile.allergies,
+    childAgeBand: activeConditions.includes('children') ? (profile.childAgeBand ?? null) : null,
+    language: profile.language ?? 'en',
+    localOnly: Boolean(profile.localOnly),
+  };
+}
+
+export function payloadToProfile(payload: UserProfilePayload): UserHealthProfile {
+  const next = createEmptyProfile();
+  for (const key of payload.conditions) {
+    next.conditions[key] = true;
+  }
+  next.allergies = Array.from(
+    new Set(payload.allergies.map((a) => a.trim().toLowerCase()).filter(Boolean)),
+  );
+  next.childAgeBand = payload.childAgeBand ?? null;
+  next.language = payload.language ?? 'en';
+  next.localOnly = Boolean(payload.localOnly);
+  return next;
 }
 
 function getDefaultStorage(): Storage | null {
@@ -117,7 +145,16 @@ export function loadUserProfile(storage: Storage | null = getDefaultStorage()): 
           ),
         )
       : [];
-    return { conditions, allergies };
+    const childAgeBand =
+      parsed.childAgeBand === 'toddler' ||
+      parsed.childAgeBand === 'child' ||
+      parsed.childAgeBand === 'teen'
+        ? parsed.childAgeBand
+        : null;
+    const language =
+      typeof parsed.language === 'string' && parsed.language ? parsed.language : 'en';
+    const localOnly = Boolean(parsed.localOnly);
+    return { conditions, allergies, childAgeBand, language, localOnly };
   } catch {
     return base;
   }
@@ -132,6 +169,15 @@ export function saveUserProfile(
     storage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
   } catch {
     // Ignore storage quota errors cleanly.
+  }
+}
+
+export function clearUserProfile(storage: Storage | null = getDefaultStorage()): void {
+  if (!storage) return;
+  try {
+    storage.removeItem(PROFILE_STORAGE_KEY);
+  } catch {
+    // Ignore storage removal errors cleanly.
   }
 }
 

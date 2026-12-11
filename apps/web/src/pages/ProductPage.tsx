@@ -30,6 +30,7 @@ import {
   StarRatingDisplay,
   TrafficLightGrid,
 } from '../components/ScoreBadges.js';
+import { recordCloudScan } from '../lib/account-sync.js';
 import { fetchAlternatives } from '../lib/api-client.js';
 import { analyzeIngredientsInBrowser } from '../lib/kb-browser.js';
 import { fetchProductWithOfflineFallback, type ProductFetchOutcome } from '../lib/offline-cache.js';
@@ -142,6 +143,7 @@ export function ProductPage() {
       setOutcome(result);
 
       if (result.status === 'ok') {
+        void recordCloudScan(result.data);
         setAlternativesLoading(true);
         const [alts] = await Promise.all([fetchAlternatives(result.data.product.barcode)]);
         if (!active) return;
@@ -379,7 +381,7 @@ export function ProductPage() {
                   For you
                 </h2>
                 <p className="text-xs text-indigo-900/80">
-                  Tailored notes from your local profile. Never alters the general nutrition score.
+                  Tailored notes from your health profile. Never alters the general nutrition score.
                 </p>
               </div>
               <Link

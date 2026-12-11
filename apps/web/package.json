@@ -11,6 +11,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "@truelabel/i18n": "workspace:^",
     "@truelabel/ingredients": "workspace:^",
     "@truelabel/ocr": "workspace:^",

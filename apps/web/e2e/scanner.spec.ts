@@ -219,4 +219,59 @@ test.describe('Phase 5 PWA & barcode scanner E2E', () => {
     // Multigrain claim flagged when maida is #1 ingredient
     await expect(page.getByText(/Misleading-claim checks/i)).toBeVisible();
   });
+
+  test('Phase 8 GATE 8: profile conditions change For you warnings without changing base score + JSON export & deletion', async ({
+    page,
+  }) => {
+    // 1. Visit product with empty guest profile -> capture baseline hero rating & Nutri-Score grade
+    await page.goto('/product/8901000000005');
+    await expect(page.getByRole('heading', { name: /Classic Glucose Biscuits/i })).toBeVisible();
+    const heroRatingBaseline = await page
+      .getByLabel(/Health Star Rating .* out of 5/i)
+      .textContent();
+    const gradeBaseline = await page.getByLabel(/Nutri-Score grade /i).textContent();
+
+    // 2. Enable multiple health conditions + toddler age band + allergy on /profile
+    await page.goto('/profile');
+    await expect(page.getByText(/Guest mode active/i)).toBeVisible();
+
+    await page.getByLabel(/Diabetes \/ pre-diabetes/i).check();
+    await page.getByLabel(/Hypertension \(high BP\)/i).check();
+    await page.getByLabel(/^Children/i).check();
+    await page.getByRole('button', { name: /Toddler \(< 4 yrs\)/i }).click();
+    await page.getByLabel(/^Pregnancy/i).check();
+    await page.getByRole('button', { name: 'Milk / Dairy' }).click();
+
+    // 3. Re-visit the exact same product -> base score & grade MUST be identical; "For you" shows alerts
+    await page.goto('/product/8901000000005');
+    await expect(page.getByRole('heading', { name: /Classic Glucose Biscuits/i })).toBeVisible();
+    const heroRatingWithProfile = await page
+      .getByLabel(/Health Star Rating .* out of 5/i)
+      .textContent();
+    const gradeWithProfile = await page.getByLabel(/Nutri-Score grade /i).textContent();
+
+    expect(heroRatingWithProfile).toBe(heroRatingBaseline);
+    expect(gradeWithProfile).toBe(gradeBaseline);
+
+    const forYouSection = page.getByRole('region', { name: /For you health warnings/i });
+    await expect(forYouSection).toContainText(/Sugars & glycemic watch/i);
+    await expect(forYouSection).toContainText(/consult your doctor/i);
+
+    // 4. Test Data Export & Local Data Deletion on /profile
+    await page.goto('/profile');
+    const downloadPromise = page.waitForEvent('download');
+    await page.getByRole('button', { name: /Export my data \(JSON\)/i }).click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toBe('truelabel-data-export.json');
+
+    await page.getByRole('button', { name: /Delete all local data/i }).click();
+    await page.getByRole('button', { name: /Confirm permanent deletion/i }).click();
+    await expect(
+      page.getByText(/All local profile preferences and cached scans cleared/i),
+    ).toBeVisible();
+
+    // Verify history was cleared too
+    await page.goto('/history');
+    await expect(page.getByText(/No cached scans yet/i)).toBeVisible();
+  });
 });
