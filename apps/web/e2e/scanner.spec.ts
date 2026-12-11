@@ -311,5 +311,14 @@ test.describe('Phase 5 PWA & barcode scanner E2E', () => {
 
     await page.goto('/profile');
     await expect(page.getByRole('heading', { name: /स्वास्थ्य प्रोफ़ाइल और खाता/i })).toBeVisible();
+
+    // Navigate to /about -> /legal in Hindi & verify disclaimer + ODbL + Privacy live
+    await page.goto('/about');
+    await page.getByRole('link', { name: /गोपनीयता नीति, शर्तें और अस्वीकरण/i }).click();
+    await page.waitForURL('**/legal');
+    await expect(
+      page.getByRole('heading', { name: /गोपनीयता नीति, शर्तें और अस्वीकरण/i }),
+    ).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Open Food Facts ODbL श्रेय/i })).toBeVisible();
   });
 });

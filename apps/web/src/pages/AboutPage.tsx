@@ -110,6 +110,9 @@ export function AboutPage() {
           {t('about.privacyHeading')}
         </h2>
         <p className="text-xs leading-relaxed text-slate-700">{t('about.privacyBody')}</p>
+        <Link to="/legal" className="inline-block text-xs font-semibold text-teal-800 underline">
+          {t('about.legalLink')}
+        </Link>
       </section>
 
       {ocrStats && (

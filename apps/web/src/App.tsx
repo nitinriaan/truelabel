@@ -33,6 +33,9 @@ const HowWeScorePage = lazy(() =>
 const AboutPage = lazy(() =>
   import('./pages/AboutPage.js').then((m) => ({ default: m.AboutPage })),
 );
+const LegalPage = lazy(() =>
+  import('./pages/LegalPage.js').then((m) => ({ default: m.LegalPage })),
+);
 const ScanLabelPage = lazy(() =>
   import('./pages/ScanLabelPage.js').then((m) => ({ default: m.ScanLabelPage })),
 );
@@ -157,6 +160,7 @@ export function App() {
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/how-we-score" element={<HowWeScorePage />} />
               <Route path="/about" element={<AboutPage />} />
+              <Route path="/legal" element={<LegalPage />} />
             </Routes>
           </Suspense>
         </main>

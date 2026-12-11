@@ -37,12 +37,20 @@ pnpm install        # Install dependencies
 pnpm lint           # Run ESLint across workspace
 pnpm format:check   # Check Prettier formatting
 pnpm typecheck      # Run TypeScript typechecking in all packages/apps
-pnpm test           # Run Vitest unit tests
-pnpm build          # Build all workspace packages/apps
+pnpm validate:kb   # Validate additive, ingredient, alias & claim rules JSON KBs
+pnpm test          # Run Vitest unit & API integration tests
+pnpm build         # Build all workspace packages & production PWA
+pnpm --filter @truelabel/web test:e2e  # Run Playwright mobile/PWA E2E suite
 ```
 
 ## Documentation
 
+- [docs/METHODOLOGY.md](docs/METHODOLOGY.md) — Deterministic Nutri-Score, Health Star, Traffic Light & NOVA algorithms
+- [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) — Data sources & licensing (ODbL, FSSAI, EFSA, JECFA, ICMR-NIN)
+- [docs/PRIVACY.md](docs/PRIVACY.md) — Plain-language privacy commitments, local-only mode & data rights
+- [docs/TERMS.md](docs/TERMS.md) — Terms of use, medical disclaimer & brand-dispute policy
+- [docs/LOCALIZATION.md](docs/LOCALIZATION.md) — Adding languages & native-speaker Hindi checklist
+- [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) — How to add new cited additives, ingredients & claim rules
+- [docs/RUNBOOK.md](docs/RUNBOOK.md) — Vercel & Supabase deployment runbook and OCR budget controls
 - [docs/DECISIONS.md](docs/DECISIONS.md) — Architectural & dependency log
 - [docs/OPEN_QUESTIONS.md](docs/OPEN_QUESTIONS.md) — Regulatory/data items pending verification
-- [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) — Data sources & licensing (ODbL, FSSAI, EFSA, JECFA, ICMR-NIN)

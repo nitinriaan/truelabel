@@ -128,6 +128,15 @@ This log records key product, architectural, and dependency decisions made for *
 
 ---
 
+## Security, Legal & Launch Hardening Decisions (Phase 10)
+
+- **Zero-dependency privacy-scrubbing Sentry error reporter & Vercel HTTP security headers**
+  - _Why:_ Enables optional free-tier `VITE_SENTRY_DSN` client error monitoring via native `fetch` while deterministically redacting `condition`, `allerg*`, `pregnan*`, `email`, and `authorization` fields (`[Filtered]`), paired with strict `Content-Security-Policy`, `X-Frame-Options: DENY`, `ALLOWED_ORIGIN` CORS allowlist, and JPEG/PNG/WebP magic-byte upload checks.
+- **Plain-language Privacy Policy, Terms & Brand Dispute Policy, Runbook & Contributor Guide**
+  - _Why:_ Documents ODbL attribution, evidence-only correction policy, DPDP Act 2023 `TODO: legal review` items, operational OCR cost kill-switches, and KB contribution workflow in both repository docs (`docs/*.md`) and the live bilingual `/legal` route.
+
+---
+
 ## Dependencies Added
 
 | Package                              | Where              | Purpose (one-line explanation)                                             | Alternatives rejected                                   |

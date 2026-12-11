@@ -339,6 +339,25 @@
     "independenceBody": "Crowdsourced product entries can contain missing or outdated fields. Data-quality labels are displayed on every scan, and submitted corrections are reviewed strictly against physical label evidence—never on brand requests or payment.",
     "privacyHeading": "Privacy by design",
     "privacyBody": "Scanned products are cached locally in your browser for offline grocery-aisle access. Your personal health profile stays in local device storage with zero selling or sharing of health data.",
-    "ocrStatsHeading": "Label OCR cost & fallback status ({{month}})"
+    "ocrStatsHeading": "Label OCR cost & fallback status ({{month}})",
+    "legalLink": "Privacy Policy, Terms & Disclaimers →"
+  },
+  "legal": {
+    "title": "Privacy Policy, Terms & Disclaimers",
+    "subtitle": "Plain-language commitments covering your health data privacy, Open Food Facts ODbL attribution, and medical disclaimers.",
+    "privacyHeading": "Privacy Policy (Plain Language)",
+    "privacyPoints": [
+      "Zero ads, zero tracking pixels, and zero selling or sharing of personal or health data.",
+      "Guest / Local-Only mode stores health conditions, allergies, and scan history strictly inside your browser storage.",
+      "Optional account sync stores only your profile preferences and barcode history under strict Supabase Row Level Security.",
+      "No health conditions, allergies, or pregnancy status are written into server logs or error telemetry.",
+      "You can export all stored data as JSON or permanently delete your account and device storage at any time from Profile."
+    ],
+    "termsHeading": "Terms of Use & Brand Disputes",
+    "termsBody": "TrueLabel scores are deterministic computations derived from Nutri-Score (2017), UK FSA traffic-light thresholds, NOVA cues, and cited additive safety monographs. Brand correction requests are reviewed strictly against physical food label evidence—never on payment.",
+    "odblHeading": "Open Food Facts ODbL Attribution",
+    "odblBody": "Catalog barcode metadata falls back to Open Food Facts under the Open Database License (ODbL). Any derived shared database adaptations remain documented in DATA_SOURCES.md.",
+    "disclaimerHeading": "Important Medical & Allergy Disclaimer",
+    "disclaimerBody": "TrueLabel is strictly informational and educational. It does not diagnose, treat, cure, or prevent any disease. Always verify ingredients and allergen warnings on the physical product wrapper before consuming."
   }
 }
