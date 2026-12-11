@@ -29,7 +29,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "मैदा (रिफ़ाइंड गेहूं का आटा)",
+        "summary": "चोकर और अंकुर हटाकर बारीक पिसा गेहूं; साबुत आटे से कम फ़ाइबर।"
+      }
+    }
   },
   {
     "id": "whole-wheat-flour",
@@ -58,7 +64,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "साबुत गेहूं का आटा",
+        "summary": "चोकर व पोषक तत्वों से भरपूर पारंपरिक साबुत आटा।"
+      }
+    }
   },
   {
     "id": "rolled-oats",
@@ -87,7 +99,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "रोल्ड ओट्स (जई)",
+        "summary": "बीटा-ग्लूकन घुलनशील फ़ाइबर से भरपूर साबुत अनाज।"
+      }
+    }
   },
   {
     "id": "rice-flour",
@@ -111,7 +129,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "चावल का आटा",
+        "summary": "प्राकृतिक रूप से ग्लूटेन-मुक्त पिसा हुआ चावल।"
+      }
+    }
   },
   {
     "id": "semolina",
@@ -133,7 +157,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "सूजी / रवा",
+        "summary": "गेहूं से बना दरदरा दानेदार आटा।"
+      }
+    }
   },
   {
     "id": "gram-flour",
@@ -157,7 +187,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "बेसन (चना आटा)",
+        "summary": "प्रोटीन व फ़ाइबर युक्त पिसी हुई चना दाल।"
+      }
+    }
   },
   {
     "id": "tepary-bean-flour",
@@ -179,7 +215,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Tepary / Moth Bean Flour",
+        "summary": "Pulse flour commonly used alongside gram flour in traditional bhujia namkeen."
+      }
+    }
   },
   {
     "id": "corn-starch",
@@ -208,7 +250,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Corn Starch / Maize Flour",
+        "summary": "Extracted starch or meal from maize used as a crispness enhancer and thickener."
+      }
+    }
   },
   {
     "id": "millet-flour",
@@ -243,7 +291,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Millet Flour (Ragi / Jowar / Bajra)",
+        "summary": "Traditional Indian nutrient-dense whole grains (finger millet, sorghum, pearl millet)."
+      }
+    }
   },
   {
     "id": "barley",
@@ -265,7 +319,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Barley / Malted Barley",
+        "summary": "Cereal grain used whole or sprouted/malted in beverages and cereals."
+      }
+    }
   },
   {
     "id": "tapioca-starch",
@@ -287,7 +347,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Tapioca Starch (Sabudana)",
+        "summary": "Gluten-free starch extracted from cassava root."
+      }
+    }
   },
   {
     "id": "wheat-gluten",
@@ -309,7 +375,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Wheat Gluten (Vital Wheat Gluten)",
+        "summary": "Concentrated wheat protein fraction added to noodles and breads for elasticity."
+      }
+    }
   },
   {
     "id": "wheat-bran",
@@ -333,7 +405,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Wheat Bran",
+        "summary": "Outer fibrous layer of the wheat kernel."
+      }
+    }
   },
   {
     "id": "quinoa",
@@ -355,7 +433,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Quinoa",
+        "summary": "Nutrient-dense pseudocereal seed with complete essential amino acid profile."
+      }
+    }
   },
   {
     "id": "sugar",
@@ -388,7 +472,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "चीनी / सुक्रोज़",
+        "summary": "अतिरिक्त रिफ़ाइंड शक्कर जो बिना फ़ाइबर के खाली कैलोरी देती है।"
+      }
+    }
   },
   {
     "id": "jaggery",
@@ -412,7 +502,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "गुड़",
+        "summary": "गन्ने या ताड़ का कम प्रोसेस्ड रूप; फ़िर भी मुक्त शक्कर माना जाता है।"
+      }
+    }
   },
   {
     "id": "honey",
@@ -436,7 +532,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Honey",
+        "summary": "Natural bee nectar sugar (still classified as a free sugar)."
+      }
+    }
   },
   {
     "id": "invert-sugar-syrup",
@@ -460,7 +562,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "इनवर्ट शुगर सिरप",
+        "summary": "बिस्कुट व मिठाई में प्रयुक्त अतिरिक्त तरल शक्कर।"
+      }
+    }
   },
   {
     "id": "liquid-glucose",
@@ -482,7 +590,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "लिक्विड ग्लूकोज़",
+        "summary": "स्टार्च से बना तेज़-ग्लैसीमिक मीठा सिरप।"
+      }
+    }
   },
   {
     "id": "dextrose",
@@ -504,7 +618,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Dextrose (Glucose)",
+        "summary": "Pure glucose sugar derived from starch."
+      }
+    }
   },
   {
     "id": "maltodextrin",
@@ -528,7 +648,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "माल्टोडेक्सट्रिन",
+        "summary": "तेज़ी से रक्त शर्करा बढ़ाने वाला अत्यधिक प्रोसेस्ड स्टार्च पाउडर।"
+      }
+    }
   },
   {
     "id": "malt-extract",
@@ -556,7 +682,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Malt Extract / Barley Malt Extract",
+        "summary": "Sweet, dark syrup extracted from malted barley used in malt drinks and biscuits."
+      }
+    }
   },
   {
     "id": "fruit-juice-concentrate",
@@ -587,7 +719,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Fruit Juice Concentrate",
+        "summary": "Dehydrated fruit juice used as a concentrated sweetener."
+      }
+    }
   },
   {
     "id": "high-fructose-corn-syrup",
@@ -611,7 +749,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "हाई-फ़्रक्टोज़ कॉर्न सिरप",
+        "summary": "पेय और सॉस में प्रयुक्त अतिरिक्त शक्कर सिरप।"
+      }
+    }
   },
   {
     "id": "lactose",
@@ -633,7 +777,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Lactose",
+        "summary": "Milk sugar extracted from whey."
+      }
+    }
   },
   {
     "id": "palm-oil",
@@ -673,7 +823,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "पाम ऑयल (ताड़ का तेल)",
+        "summary": "लगभग 50% संतृप्त वसा वाला वनस्पति तेल जो LDL कोलेस्ट्रॉल बढ़ा सकता है।"
+      }
+    }
   },
   {
     "id": "edible-vegetable-oil-unspecified",
@@ -704,7 +860,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "अस्पष्ट वनस्पति तेल",
+        "summary": "स्रोत न बताने पर यह प्रायः सस्ता रिफ़ाइंड पाम ऑयल होता है।"
+      }
+    }
   },
   {
     "id": "vanaspati-hydrogenated-fat",
@@ -739,7 +901,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "वनस्पति घी / हाइड्रोजनेटेड वसा",
+        "summary": "आंशिक हाइड्रोजनीकरण से ट्रांस-फ़ैट जोखिम वाला कठोर वसा।"
+      }
+    }
   },
   {
     "id": "interesterified-fat",
@@ -766,7 +934,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Interesterified Vegetable Fat",
+        "summary": "Industrial fat whose fatty acids are chemically or enzymatically rearranged to solidify without trans fats."
+      }
+    }
   },
   {
     "id": "sunflower-oil",
@@ -790,7 +964,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "सूरजमुखी तेल",
+        "summary": "असंतृप्त ओमेगा-6 वसा व विटामिन E युक्त तेल।"
+      }
+    }
   },
   {
     "id": "mustard-oil",
@@ -814,7 +994,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "सरसों का तेल",
+        "summary": "कम संतृप्त वसा वाला पारंपरिक भारतीय खाना पकाने का तेल।"
+      }
+    }
   },
   {
     "id": "groundnut-oil",
@@ -838,7 +1024,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "मूंगफली का तेल",
+        "summary": "मोनोअनसैचुरेटेड वसा से भरपूर (मूंगफली एलर्जी जांचें)।"
+      }
+    }
   },
   {
     "id": "rice-bran-oil",
@@ -860,7 +1052,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "राइस ब्रान ऑयल",
+        "summary": "चावल की भूसी से प्राप्त ओराइज़ेनॉल युक्त तेल।"
+      }
+    }
   },
   {
     "id": "olive-oil",
@@ -882,7 +1080,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Olive Oil",
+        "summary": "Mediterranean oil rich in monounsaturated oleic acid and (when extra virgin) polyphenols."
+      }
+    }
   },
   {
     "id": "coconut-oil",
@@ -906,7 +1110,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Coconut Oil",
+        "summary": "Traditional South Indian oil composed of ~85-90% saturated fatty acids (largely lauric acid)."
+      }
+    }
   },
   {
     "id": "butter",
@@ -928,7 +1138,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Butter",
+        "summary": "Churned dairy fat (~80% fat, ~50% saturated fat)."
+      }
+    }
   },
   {
     "id": "ghee",
@@ -959,7 +1175,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "देसी घी",
+        "summary": "पारंपरिक दुग्ध वसा; ~60% संतृप्त वसा होने से संतुलित मात्रा ज़रूरी।"
+      }
+    }
   },
   {
     "id": "soybean-oil",
@@ -983,7 +1205,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Soybean Oil",
+        "summary": "Polyunsaturated vegetable oil containing both omega-6 and omega-3 fatty acids."
+      }
+    }
   },
   {
     "id": "milk",
@@ -1016,7 +1244,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "दूध",
+        "summary": "प्रोटीन व कैल्शियम का प्राकृतिक स्रोत (डेयरी एलर्जी तत्व)।"
+      }
+    }
   },
   {
     "id": "milk-solids",
@@ -1045,7 +1279,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Milk Solids / Skimmed Milk Powder",
+        "summary": "Dehydrated dairy protein, lactose, and minerals used in chocolates, biscuits, and tea/coffee mixes."
+      }
+    }
   },
   {
     "id": "whey-protein",
@@ -1073,7 +1313,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Whey Protein (Concentrate / Isolate)",
+        "summary": "Fast-digesting milk protein fraction high in branched-chain amino acids."
+      }
+    }
   },
   {
     "id": "cheese",
@@ -1104,7 +1350,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Cheese / Paneer",
+        "summary": "Coagulated dairy curd rich in protein and calcium."
+      }
+    }
   },
   {
     "id": "active-lactic-cultures",
@@ -1132,7 +1384,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Active Lactic / Yogurt Cultures",
+        "summary": "Beneficial starter bacteria (such as Lactobacillus and Streptococcus) used to ferment curd/dahi."
+      }
+    }
   },
   {
     "id": "casein",
@@ -1160,7 +1418,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Casein / Sodium Caseinate",
+        "summary": "Primary slow-digesting dairy protein used in protein bars, creamers, and sports nutrition."
+      }
+    }
   },
   {
     "id": "peanuts",
@@ -1191,7 +1455,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "मूंगफली",
+        "summary": "प्रोटीन व स्वस्थ वसा युक्त, लेकिन गंभीर एलर्जी कारक।"
+      }
+    }
   },
   {
     "id": "almonds",
@@ -1213,7 +1483,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Almonds (Badam)",
+        "summary": "Nutrient-dense tree nut high in Vitamin E, fiber, and monounsaturated fats."
+      }
+    }
   },
   {
     "id": "cashews",
@@ -1235,7 +1511,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Cashews (Kaju)",
+        "summary": "Creamy tree nut rich in copper, magnesium, and monounsaturated fats."
+      }
+    }
   },
   {
     "id": "soy-protein",
@@ -1266,7 +1548,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Soybeans / Soy Protein Isolate",
+        "summary": "High-protein legume ingredient used in bars, noodles, and high-protein snacks."
+      }
+    }
   },
   {
     "id": "green-gram",
@@ -1288,7 +1576,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Green Gram / Moong Dal",
+        "summary": "Staple Indian pulse rich in easily digestible plant protein and fiber."
+      }
+    }
   },
   {
     "id": "lentils",
@@ -1310,7 +1604,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Lentils / Black Gram (Masoor / Urad Dal)",
+        "summary": "Traditional Indian pulses providing plant protein, fiber, and iron."
+      }
+    }
   },
   {
     "id": "flax-chia-seeds",
@@ -1334,7 +1634,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Flaxseeds & Chia Seeds",
+        "summary": "Tiny oilseeds rich in plant omega-3 (ALA), lignans, and soluble fiber."
+      }
+    }
   },
   {
     "id": "sesame-seeds",
@@ -1356,7 +1662,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Sesame Seeds (Til)",
+        "summary": "Oilseed rich in calcium, iron, and unsaturated fats."
+      }
+    }
   },
   {
     "id": "pumpkin-sunflower-seeds",
@@ -1378,7 +1690,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Pumpkin & Sunflower Seeds",
+        "summary": "Edible seeds providing magnesium, zinc, Vitamin E, and unsaturated fats."
+      }
+    }
   },
   {
     "id": "potato",
@@ -1402,7 +1720,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Potatoes / Potato Flakes",
+        "summary": "Starchy tuber forming the base of chips and extruded snacks."
+      }
+    }
   },
   {
     "id": "tomato-paste",
@@ -1424,7 +1748,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Tomato / Tomato Paste",
+        "summary": "Concentrated tomato solids used in ketchups, noodle seasonings, and sauces."
+      }
+    }
   },
   {
     "id": "mango-pulp",
@@ -1448,7 +1778,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Mango Pulp / Puree",
+        "summary": "Pulped mango fruit used in packaged fruit drinks and yogurts."
+      }
+    }
   },
   {
     "id": "orange-juice",
@@ -1472,7 +1808,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Orange Juice (100% / Reconstituted)",
+        "summary": "Fruit juice providing Vitamin C and potassium, though lacking whole-fruit fiber."
+      }
+    }
   },
   {
     "id": "dates-raisins",
@@ -1496,7 +1838,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Dates & Raisins",
+        "summary": "Naturally sweet dried fruits used in muesli, energy bars, and biscuits."
+      }
+    }
   },
   {
     "id": "dehydrated-vegetables",
@@ -1524,7 +1872,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Dehydrated Vegetables (Carrot / Peas / Corn)",
+        "summary": "Air- or freeze-dried vegetable pieces used in instant noodles and masala oats."
+      }
+    }
   },
   {
     "id": "onion-garlic",
@@ -1555,7 +1909,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Onion & Garlic (Fresh / Dehydrated)",
+        "summary": "Aromatic culinary alliums providing natural savoury depth."
+      }
+    }
   },
   {
     "id": "cocoa-solids",
@@ -1579,7 +1939,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "कोको सॉलिड्स",
+        "summary": "एंटीऑक्सीडेंट और प्राकृतिक फ़ाइबर से भरपूर कोको।"
+      }
+    }
   },
   {
     "id": "cocoa-butter",
@@ -1603,7 +1969,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Cocoa Butter",
+        "summary": "Natural fat pressed from cacao beans, hallmark of authentic chocolate."
+      }
+    }
   },
   {
     "id": "coffee-extract",
@@ -1625,7 +1997,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Coffee / Instant Coffee",
+        "summary": "Roasted coffee bean extract containing natural antioxidants and caffeine."
+      }
+    }
   },
   {
     "id": "tea-extract",
@@ -1647,7 +2025,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Tea / Green Tea Extract",
+        "summary": "Infused tea leaf solids providing catechins and mild natural caffeine."
+      }
+    }
   },
   {
     "id": "salt",
@@ -1682,7 +2066,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "नमक (सोडियम क्लोराइड)",
+        "summary": "अधिक सेवन से उच्च रक्तचाप बढ़ता है; दैनिक सीमा 5 ग्राम।"
+      }
+    }
   },
   {
     "id": "black-salt",
@@ -1706,7 +2096,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Black Salt (Kala Namak)",
+        "summary": "Sulfurous kiln-fired rock salt used in chaat masalas and Indian snacks."
+      }
+    }
   },
   {
     "id": "turmeric",
@@ -1728,7 +2124,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Turmeric (Haldi)",
+        "summary": "Traditional Indian rhizome spice providing golden colour and curcuminoids."
+      }
+    }
   },
   {
     "id": "red-chilli",
@@ -1757,7 +2159,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Red Chilli / Chilli Powder",
+        "summary": "Dried Capsicum spice providing heat and natural red-orange colour."
+      }
+    }
   },
   {
     "id": "cumin",
@@ -1779,7 +2187,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Cumin (Jeera)",
+        "summary": "Aromatic Indian seed spice used across namkeen, masalas, and snacks."
+      }
+    }
   },
   {
     "id": "coriander",
@@ -1801,7 +2215,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Coriander (Dhania)",
+        "summary": "Mild citrusy Indian spice staple in masala blends."
+      }
+    }
   },
   {
     "id": "black-pepper",
@@ -1823,7 +2243,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Black Pepper (Kali Mirch)",
+        "summary": "Pungent spice containing piperine."
+      }
+    }
   },
   {
     "id": "mixed-spices",
@@ -1857,7 +2283,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Spices & Condiments (Mixed)",
+        "summary": "Culinary blend of dried Indian spices and aromatics."
+      }
+    }
   },
   {
     "id": "vinegar",
@@ -1879,7 +2311,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Vinegar (Acetic Acid Fermentation)",
+        "summary": "Dilute acetic acid solution used for tanginess and natural preservation in pickles and sauces."
+      }
+    }
   },
   {
     "id": "water",
@@ -1909,7 +2347,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "पानी",
+        "summary": "कैलोरी-मुक्त प्राकृतिक आधार सामग्री।"
+      }
+    }
   },
   {
     "id": "added-flavourings",
@@ -1945,7 +2389,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Added Flavourings (Natural / Nature-Identical / Artificial)",
+        "summary": "Concentrated aromatic chemicals or extracts used to restore or mimic taste in packaged foods."
+      }
+    }
   },
   {
     "id": "caffeine",
@@ -1969,7 +2419,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "कैफ़ीन",
+        "summary": "उत्तेजक तत्व; बच्चों व गर्भावस्था में सीमित रखना ज़रूरी।"
+      }
+    }
   },
   {
     "id": "yeast-extract",
@@ -1993,7 +2449,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Yeast Extract",
+        "summary": "Concentrated yeast proteins rich in free glutamates used to boost savoury taste."
+      }
+    }
   },
   {
     "id": "hydrolysed-vegetable-protein",
@@ -2023,7 +2485,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Hydrolysed Vegetable / Groundnut Protein",
+        "summary": "Acid- or enzyme-broken plant protein rich in free glutamates used in instant noodle tastemakers and soups."
+      }
+    }
   },
   {
     "id": "chicory-root-fiber",
@@ -2052,7 +2520,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Chicory Root Fiber / Inulin / FOS",
+        "summary": "Prebiotic soluble fiber extracted from chicory root, common in protein bars and low-sugar snacks."
+      }
+    }
   },
   {
     "id": "corn-flakes-grits",
@@ -2074,7 +2548,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Corn Grits / Maize",
+        "summary": "Milled maize kernels forming the base of cornflakes and extruded corn snacks."
+      }
+    }
   },
   {
     "id": "rice-bran",
@@ -2096,7 +2576,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Rice Bran",
+        "summary": "Nutrient-rich outer layer of brown rice."
+      }
+    }
   },
   {
     "id": "desiccated-coconut",
@@ -2118,7 +2604,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Desiccated Coconut / Coconut Milk",
+        "summary": "Dried coconut kernel or pressed coconut emulsion used in biscuits, curries, and sweets."
+      }
+    }
   },
   {
     "id": "apple-juice",
@@ -2140,7 +2632,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Apple Juice / Puree",
+        "summary": "Pressed apple liquid or puree used in beverages and fruit bars."
+      }
+    }
   },
   {
     "id": "guava-pulp",
@@ -2162,7 +2660,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Guava Pulp / Puree",
+        "summary": "Tropical fruit pulp high in Vitamin C."
+      }
+    }
   },
   {
     "id": "lemon-juice",
@@ -2184,7 +2688,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Lemon / Lime Juice",
+        "summary": "Citrus juice used for natural sourness and Vitamin C."
+      }
+    }
   },
   {
     "id": "tamarind-pulp",
@@ -2206,7 +2716,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Tamarind Pulp (Imli)",
+        "summary": "Tangy traditional Indian fruit pulp used in chutneys, sauces, and snacks."
+      }
+    }
   },
   {
     "id": "mustard-seeds",
@@ -2228,7 +2744,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Mustard Seeds (Rai / Sarson)",
+        "summary": "Pungent tempering seed used in pickles, mayonnaise, and savoury mixes."
+      }
+    }
   },
   {
     "id": "asafoetida",
@@ -2252,7 +2774,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Asafoetida (Hing)",
+        "summary": "Aromatic resin spice staple in Indian namkeen and lentil dishes."
+      }
+    }
   },
   {
     "id": "fenugreek",
@@ -2274,7 +2802,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Fenugreek (Methi)",
+        "summary": "Bitter-aromatic Indian seed and dried leaf herb."
+      }
+    }
   },
   {
     "id": "dry-mango-powder",
@@ -2296,7 +2830,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Dry Mango Powder (Amchur)",
+        "summary": "Tangy spice made from dried unripe green mangoes."
+      }
+    }
   },
   {
     "id": "curry-leaves",
@@ -2318,7 +2858,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Curry Leaves (Kadi Patta)",
+        "summary": "Aromatic South Indian tempering leaf."
+      }
+    }
   },
   {
     "id": "raisin-paste-fruit-bits",
@@ -2340,7 +2886,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Candied / Tutti-Frutti Fruit Bits",
+        "summary": "Sugar-infused dehydrated papaya or fruit cubes often artificially coloured."
+      }
+    }
   },
   {
     "id": "pea-protein",
@@ -2362,7 +2914,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Pea Protein Isolate",
+        "summary": "Plant-based protein isolated from yellow split peas."
+      }
+    }
   },
   {
     "id": "pistachios",
@@ -2384,7 +2942,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Pistachios (Pista)",
+        "summary": "Tree nut rich in fiber, potassium, and unsaturated fats."
+      }
+    }
   },
   {
     "id": "walnuts",
@@ -2406,7 +2970,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Walnuts (Akhrot)",
+        "summary": "Tree nut exceptionally rich in plant omega-3 (alpha-linolenic acid)."
+      }
+    }
   },
   {
     "id": "hazelnuts",
@@ -2430,7 +3000,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Hazelnuts",
+        "summary": "Tree nut commonly used in chocolate spreads and pralines."
+      }
+    }
   },
   {
     "id": "bakers-yeast",
@@ -2452,7 +3028,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Baker's Yeast",
+        "summary": "Natural leavening fungus (Saccharomyces cerevisiae) for bread and crackers."
+      }
+    }
   },
   {
     "id": "microbial-rennet",
@@ -2474,7 +3056,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Microbial Rennet",
+        "summary": "Enzyme coagulant used to curdle milk in cheese making."
+      }
+    }
   },
   {
     "id": "vitamins-minerals-premix",
@@ -2508,7 +3096,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "Added Vitamins & Minerals Premix",
+        "summary": "Micronutrient fortification blend added to cereals, health drinks, and noodles."
+      }
+    }
   },
   {
     "id": "egg",
@@ -2530,6 +3124,1538 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "canonical_name": "अंडा",
+        "summary": "संपूर्ण प्रोटीन स्रोत और प्रमुख खाद्य एलर्जी तत्व।"
+      }
+    }
+  },
+  {
+    "id": "ragi-finger-millet",
+    "canonical_name": "Ragi (Finger Millet)",
+    "aliases": ["ragi", "finger millet", "nachni", "रागी", "नाचनी"],
+    "category": "grain_flour",
+    "processing_level": "minimally_processed",
+    "summary": "Nutrient-dense Indian whole millet exceptionally rich in calcium (~344 mg/100 g) and dietary fiber.",
+    "merits": ["Naturally gluten-free with high calcium and polyphenols"],
+    "demerits": ["Finely milled ragi flour digests faster than whole-grain porridge"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "रागी / नाचनी",
+        "summary": "कैल्शियम व फ़ाइबर से भरपूर पौष्टिक भारतीय मोटा अनाज (ग्लूटेन-मुक्त)।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "jowar-sorghum",
+    "canonical_name": "Jowar (Sorghum)",
+    "aliases": ["jowar", "sorghum", "ज्वार"],
+    "category": "grain_flour",
+    "processing_level": "minimally_processed",
+    "summary": "Traditional Indian gluten-free millet rich in fiber, iron, and resistant starch.",
+    "merits": ["Naturally gluten-free whole grain with moderate glycemic index"],
+    "demerits": ["None significant unless deep-fried into puffs"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "ज्वार",
+        "summary": "फ़ाइबर व आयरन युक्त पारंपरिक ग्लूटेन-मुक्त अनाज।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "bajra-pearl-millet",
+    "canonical_name": "Bajra (Pearl Millet)",
+    "aliases": ["bajra", "pearl millet", "बाजरा"],
+    "category": "grain_flour",
+    "processing_level": "minimally_processed",
+    "summary": "Hardy Indian millet high in iron, magnesium, and insoluble fiber.",
+    "merits": ["Higher iron and protein than polished white rice"],
+    "demerits": ["Flour turns rancid quickly if stored long without refrigeration"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "बाजरा",
+        "summary": "आयरन और फ़ाइबर से भरपूर पारंपरिक भारतीय अनाज।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "foxnut-makhana",
+    "canonical_name": "Foxnuts (Makhana / Lotus Seeds)",
+    "aliases": ["makhana", "foxnut", "foxnuts", "lotus seeds", "मखाना"],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Popped aquatic lotus seeds naturally low in fat and gluten-free.",
+    "merits": ["Low-calorie, gluten-free snack base when dry-roasted"],
+    "demerits": [
+      "Packaged roasted makhana frequently contains heavy palm oil and high seasoning salt"
+    ],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "मखाना",
+        "summary": "कम वसा वाला ग्लूटेन-मुक्त पारंपरिक भारतीय स्नैक।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "poha-flattened-rice",
+    "canonical_name": "Flattened Rice (Poha / Chivda)",
+    "aliases": ["poha", "flattened rice", "beaten rice", "rice flakes", "पोहा"],
+    "category": "grain_flour",
+    "processing_level": "minimally_processed",
+    "summary": "Parboiled, rolled rice flakes widely used in breakfast and roasted namkeen mixes.",
+    "merits": ["Naturally gluten-free and light to digest"],
+    "demerits": ["Moderate-to-high glycemic index; packaged chivda is often fried"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "पोहा (चिवड़ा)",
+        "summary": "ग्लूटेन-मुक्त चपटे चावल के दाने।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "puffed-rice-murmura",
+    "canonical_name": "Puffed Rice (Murmura / Mamra)",
+    "aliases": ["murmura", "puffed rice", "mamra", "kurmura", "मुरमुरा"],
+    "category": "grain_flour",
+    "processing_level": "processed",
+    "summary": "Air-expanded rice kernels used in bhel, chikki, and extruded snacks.",
+    "merits": ["Low fat unless coated in oil"],
+    "demerits": ["High glycemic index (~82) causing fast blood sugar rise"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "मुरमुरा (लाई)",
+        "summary": "भेल और चिक्की में प्रयुक्त कम-वसा वाला फूला चावल।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "sago-sabudana",
+    "canonical_name": "Sago / Tapioca Pearls (Sabudana)",
+    "aliases": ["sabudana", "sago", "tapioca pearls", "साबूदाना"],
+    "category": "starch_fiber",
+    "processing_level": "processed",
+    "summary": "Pure extracted cassava starch pearls delivering rapid energy during fasting.",
+    "merits": ["Naturally gluten-free and easy to digest"],
+    "demerits": ["Almost pure starch with negligible protein or fiber; high glycemic load"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "साबूदाना",
+        "summary": "व्रत व खिचड़ी में प्रयुक्त शुद्ध टैपिओका स्टार्च दाने।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "roasted-chana-sattu",
+    "canonical_name": "Roasted Bengal Gram Flour (Sattu)",
+    "aliases": ["sattu", "roasted chana", "roasted gram flour", "सत्तू"],
+    "category": "nut_seed_legume",
+    "processing_level": "minimally_processed",
+    "summary": "Stone-ground roasted Bengal gram flour rich in plant protein (~20 g/100 g) and fiber.",
+    "merits": ["Excellent low-glycemic plant protein and dietary fiber"],
+    "demerits": ["Ensure hygienically packed to avoid aflatoxin contamination"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "सत्तू (भुने चने का आटा)",
+        "summary": "प्रोटीन व फ़ाइबर से भरपूर भुने चने का पौष्टिक आटा।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "moong-dal-split",
+    "canonical_name": "Green Gram / Split Moong Dal",
+    "aliases": ["moong dal", "mung bean", "yellow moong dal", "मूंग दाल"],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Protein-rich Indian pulse used in fried namkeen, instant mixes, and chilla.",
+    "merits": ["High plant protein (~24 g/100 g) and folate"],
+    "demerits": ["Namkeen moong dal is deep-fried and salted (~18–25% fat)"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "मूंग दाल",
+        "summary": "आसानी से पचने वाली प्रोटीन युक्त भारतीय दाल।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "urad-dal",
+    "canonical_name": "Black Gram (Urad Dal)",
+    "aliases": ["urad dal", "black gram", "moth bean", "उड़द दाल"],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Lentil used in papad, idli-dosa batters, and namkeen snacks.",
+    "merits": ["Rich in protein, potassium, and soluble mucilage fiber"],
+    "demerits": ["Commercial papad mixes often contain very high sodium and soda"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "उड़द दाल",
+        "summary": "पापड़ और इडली बैटर में प्रयुक्त प्रोटीन युक्त दाल।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "chana-dal",
+    "canonical_name": "Split Chickpea (Chana Dal)",
+    "aliases": ["chana dal", "split bengal gram", "चना दाल"],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Nutty split Bengal gram pulse used across Indian snacks and sweets.",
+    "merits": ["Low glycemic index (~10–28), high fiber, and plant protein"],
+    "demerits": ["Fried dal snacks absorb substantial oil and salt"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "चना दाल",
+        "summary": "कम ग्लाइसेमिक इंडेक्स और उच्च फ़ाइबर वाली दाल।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "masoor-dal",
+    "canonical_name": "Red Lentil (Masoor Dal)",
+    "aliases": ["masoor dal", "red lentil", "मसूर दाल"],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Fast-cooking orange-red lentil used in dals, extruded snacks, and dalmoth.",
+    "merits": ["Rich in plant protein, iron, and dietary fiber"],
+    "demerits": ["Fried dalmoth snacks can contain high saturated fat from palm oil"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "मसूर दाल",
+        "summary": "प्रोटीन व आयरन से भरपूर लाल दाल।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "kabuli-chana",
+    "canonical_name": "Chickpeas (Kabuli Chana)",
+    "aliases": ["chickpea", "chickpeas", "kabuli chana", "garbanzo", "काबुली चना"],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Whole white chickpeas used in roasted snacks, hummus, and protein puffs.",
+    "merits": ["High fiber, slow-digesting carbs, and good plant protein"],
+    "demerits": ["Canned brine packs carry moderate added sodium"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "काबुली चना",
+        "summary": "फ़ाइबर व प्रोटीन से भरपूर सफ़ेद चना।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "soybean-flour",
+    "canonical_name": "Soybean Flour",
+    "aliases": ["soy flour", "soya flour", "defatted soy flour", "सोयाबीन आटा"],
+    "category": "nut_seed_legume",
+    "processing_level": "processed",
+    "summary": "High-protein legume flour used in multigrain atta, biscuits, and extruded snacks.",
+    "merits": ["Complete plant protein boosting lysine content of wheat/rice snacks"],
+    "demerits": ["Major soy allergen"],
+    "allergen_tags": ["soy"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "सोयाबीन का आटा",
+        "summary": "उच्च प्रोटीन वाला आटा (सोया एलर्जी कारक)।"
+      }
+    },
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "cornmeal-makki-atta",
+    "canonical_name": "Maize Flour (Makki Atta / Cornmeal)",
+    "aliases": ["cornmeal", "makki atta", "maize flour", "corn grits", "मक्की का आटा"],
+    "category": "grain_flour",
+    "processing_level": "minimally_processed",
+    "summary": "Ground yellow maize kernel used in nachos, extrudates, and traditional rotis.",
+    "merits": ["Naturally gluten-free and supplies lutein/zeaxanthin carotenoids"],
+    "demerits": ["Extruded degermed corn snacks have high glycemic load and low fiber"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "मक्की का आटा",
+        "summary": "नाचोज़ व रोटी में प्रयुक्त ग्लूटेन-मुक्त मक्का आटा।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "buckwheat-kuttu",
+    "canonical_name": "Buckwheat (Kuttu)",
+    "aliases": ["buckwheat", "kuttu", "कुट्टू"],
+    "category": "grain_flour",
+    "processing_level": "minimally_processed",
+    "summary": "Gluten-free pseudocereal seed widely eaten in India during Navratri fasting.",
+    "merits": ["Naturally gluten-free, rich in rutin antioxidants and magnesium"],
+    "demerits": ["Deep-fried kuttu puris carry high calories/fat"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "कुट्टू (बकव्हीट)",
+        "summary": "व्रत में खाया जाने वाला ग्लूटेन-मुक्त पौष्टिक बीज।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "amaranth-rajgira",
+    "canonical_name": "Amaranth (Rajgira / Ramdana)",
+    "aliases": ["amaranth", "rajgira", "ramdana", "राजगिरा"],
+    "category": "grain_flour",
+    "processing_level": "whole",
+    "summary": "Ancient puffed seed rich in lysine protein, iron, and calcium.",
+    "merits": ["Gluten-free whole seed with strong protein quality"],
+    "demerits": ["Rajgira chikki binds with heavy jaggery/sugar syrup"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "राजगिरा / रामदाना",
+        "summary": "प्रोटीन व आयरन युक्त ग्लूटेन-मुक्त बीज।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "coconut-milk",
+    "canonical_name": "Coconut Milk",
+    "aliases": ["coconut milk", "coconut cream", "नारियल का दूध"],
+    "category": "fruit_veg",
+    "processing_level": "minimally_processed",
+    "summary": "Rich emulsion pressed from grated mature coconut meat.",
+    "merits": ["Dairy-free culinary base with medium-chain triglycerides (MCTs)"],
+    "demerits": ["High in saturated fat (~15–21 g/100 ml)"],
+    "concern_level": "moderate",
+    "translations": {
+      "hi": {
+        "canonical_name": "नारियल का दूध",
+        "summary": "डेयरी-मुक्त क्रीमी आधार, लेकिन संतृप्त वसा अधिक।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "coconut-water",
+    "canonical_name": "Tender Coconut Water",
+    "aliases": ["coconut water", "tender coconut water", "नारियल पानी"],
+    "category": "fruit_veg",
+    "processing_level": "minimally_processed",
+    "summary": "Natural hydrating liquid rich in potassium with low natural sugars (~3–4 g/100 ml).",
+    "merits": ["Natural electrolyte hydration with low calorie density when unsweetened"],
+    "demerits": ["Bottled packs occasionally add sugar and preservatives"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "नारियल पानी",
+        "summary": "पोटैशियम युक्त प्राकृतिक हाइड्रेशन पेय।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "paneer-cottage-cheese",
+    "canonical_name": "Paneer (Indian Cottage Cheese)",
+    "aliases": ["paneer", "cottage cheese", "malai paneer", "पनीर"],
+    "category": "dairy",
+    "processing_level": "minimally_processed",
+    "summary": "Acid-curdled fresh milk cheese rich in dairy protein and calcium.",
+    "merits": ["Strong bioavailable protein (~18 g/100 g) and low carbohydrates"],
+    "demerits": ["Full-fat paneer contains ~14–16 g saturated fat/100 g; dairy allergen"],
+    "allergen_tags": ["milk"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "पनीर",
+        "summary": "प्रोटीन व कैल्शियम से भरपूर ताज़ा दुग्ध उत्पाद।"
+      }
+    },
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "skimmed-milk-powder",
+    "canonical_name": "Skimmed Milk Powder (SMP)",
+    "aliases": ["skimmed milk powder", "skim milk powder", "nonfat dry milk", "smp"],
+    "category": "dairy",
+    "processing_level": "processed",
+    "summary": "Spray-dried non-fat milk solids adding dairy protein and natural lactose.",
+    "merits": ["Low-fat dairy protein source (~35% protein)"],
+    "demerits": ["Contains ~50% lactose milk sugar; milk allergen"],
+    "allergen_tags": ["milk"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "स्किम्ड मिल्क पाउडर",
+        "summary": "वसा-रहित सूखा दूध पाउडर (प्रोटीन व लैक्टोज़ स्रोत)।"
+      }
+    },
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "cream-dairy",
+    "canonical_name": "Dairy Cream (Malai / Fresh Cream)",
+    "aliases": ["dairy cream", "fresh cream", "milk fat cream", "malai"],
+    "category": "dairy",
+    "processing_level": "minimally_processed",
+    "summary": "Concentrated milk fat layer used in ice creams, gravies, and chocolates.",
+    "merits": ["Natural dairy texture without hydrogenated vegetable fats"],
+    "demerits": ["Calorie-dense and high in saturated fat"],
+    "allergen_tags": ["milk"],
+    "concern_level": "moderate",
+    "translations": {
+      "hi": {
+        "canonical_name": "डेयरी क्रीम / मलाई",
+        "summary": "उच्च कैलोरी और संतृप्त वसा युक्त दुग्ध वसा।"
+      }
+    },
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "condensed-milk",
+    "canonical_name": "Sweetened Condensed Milk",
+    "aliases": ["sweetened condensed milk", "condensed milk", "कंडेंस्ड मिल्क"],
+    "category": "dairy",
+    "processing_level": "processed",
+    "summary": "Concentrated milk preserved with ~45% added sucrose sugar.",
+    "merits": ["Provides dairy solids and calcium"],
+    "demerits": ["Extremely high added sugar (~55 g total sugars/100 g)"],
+    "allergen_tags": ["milk"],
+    "concern_level": "high",
+    "translations": {
+      "hi": {
+        "canonical_name": "मीठा कंडेंस्ड मिल्क",
+        "summary": "गाढ़ा दूध जिसमें लगभग 45% अतिरिक्त चीनी होती है।"
+      }
+    },
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "butterfat-anhydrous",
+    "canonical_name": "Anhydrous Milk Fat (Butteroil)",
+    "aliases": ["anhydrous milk fat", "butteroil", "milk fat", "amf"],
+    "category": "oil_fat",
+    "processing_level": "culinary_ingredient",
+    "summary": "Pure >99.8% moisture-free dairy fat used in ice cream and confectionery.",
+    "merits": ["Free of industrial trans-fat hydrogenation"],
+    "demerits": ["Over 60% saturated fat; dense energy source"],
+    "allergen_tags": ["milk"],
+    "concern_level": "moderate",
+    "translations": {
+      "hi": {
+        "canonical_name": "शुद्ध दुग्ध वसा (बटर ऑयल)",
+        "summary": "संतृप्त वसा से भरपूर दुग्ध वसा।"
+      }
+    },
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "canola-oil",
+    "canonical_name": "Canola / Low-Erucic Rapeseed Oil",
+    "aliases": ["canola oil", "rapeseed oil", "कैनोला तेल"],
+    "category": "oil_fat",
+    "processing_level": "culinary_ingredient",
+    "summary": "Cooking oil low in saturated fat (~7%) and containing plant omega-3 (ALA).",
+    "merits": ["Among the lowest saturated fat profiles of common vegetable oils"],
+    "demerits": ["Calorie-dense pure fat"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "कैनोला तेल",
+        "summary": "कम संतृप्त वसा और ओमेगा-3 युक्त वनस्पति तेल।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "sesame-oil",
+    "canonical_name": "Sesame Oil (Gingelly / Til Oil)",
+    "aliases": ["sesame oil", "gingelly oil", "til oil", "तिल का तेल"],
+    "category": "oil_fat",
+    "processing_level": "culinary_ingredient",
+    "summary": "Aromatic cooking oil pressed from sesame seeds containing sesamol antioxidants.",
+    "merits": ["Predominantly unsaturated fatty acids and natural antioxidants"],
+    "demerits": ["Sesame allergen trigger"],
+    "allergen_tags": ["sesame"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "तिल का तेल",
+        "summary": "असंतृप्त वसा युक्त पारंपरिक तेल (तिल एलर्जी)।"
+      }
+    },
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "cottonseed-oil",
+    "canonical_name": "Refined Cottonseed Oil",
+    "aliases": ["cottonseed oil", "बिनौला तेल"],
+    "category": "oil_fat",
+    "processing_level": "processed",
+    "summary": "Low-cost industrial frying oil widely blended into Indian namkeen snacks.",
+    "merits": ["Contains ~50% polyunsaturated fat and Vitamin E"],
+    "demerits": ["Higher saturated fat (~26%) than sunflower/mustard oil; high omega-6 ratio"],
+    "concern_level": "moderate",
+    "translations": {
+      "hi": {
+        "canonical_name": "रिफ़ाइंड बिनौला तेल",
+        "summary": "नमकीन तलने में प्रयुक्त औद्योगिक तेल।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "corn-oil",
+    "canonical_name": "Refined Corn Oil",
+    "aliases": ["corn oil", "maize oil", "कॉर्न ऑयल"],
+    "category": "oil_fat",
+    "processing_level": "culinary_ingredient",
+    "summary": "Neutral oil extracted from corn germ with high linoleic (omega-6) fat.",
+    "merits": ["Low saturated fat (~13%) with plant phytosterols"],
+    "demerits": ["High omega-6 content if consumed as sole fat"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "कॉर्न ऑयल (मक्का तेल)",
+        "summary": "कम संतृप्त वसा वाला तटस्थ तेल।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "date-syrup",
+    "canonical_name": "Date Syrup (Khajoor Syrup)",
+    "aliases": ["date syrup", "date paste", "khajoor syrup", "खजूर सिरप"],
+    "category": "sugar_sweetener",
+    "processing_level": "processed",
+    "summary": "Concentrated liquid sweetener extracted from dates; still counts as free sugars.",
+    "merits": ["Retains potassium and polyphenols vs refined white sugar"],
+    "demerits": ["~65% free sugars driving rapid blood glucose rise"],
+    "concern_level": "moderate",
+    "translations": {
+      "hi": {
+        "canonical_name": "खजूर सिरप / पेस्ट",
+        "summary": "खजूर से बनी तरल मिठास (मुक्त शक्कर के रूप में गिनी जाती है)।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "palm-jaggery",
+    "canonical_name": "Palm Jaggery (Karupatti / Taal Gur)",
+    "aliases": ["palm jaggery", "karupatti", "coconut sugar", "ताड़ का गुड़"],
+    "category": "sugar_sweetener",
+    "processing_level": "culinary_ingredient",
+    "summary": "Unrefined concentrated sap sweetener from palm or coconut blossoms.",
+    "merits": ["Trace minerals relative to white table sugar"],
+    "demerits": ["Still ~80–90% sucrose/free sugar requiring moderation in diabetes"],
+    "concern_level": "moderate",
+    "translations": {
+      "hi": {
+        "canonical_name": "ताड़ का गुड़",
+        "summary": "अपरिष्कृत मिठास, फ़िर भी मुख्यतः मुक्त शक्कर।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "rock-sugar-mishri",
+    "canonical_name": "Rock Sugar (Mishri / Dhaga Mishri)",
+    "aliases": ["mishri", "rock sugar", "candy sugar", "मिश्री"],
+    "category": "sugar_sweetener",
+    "processing_level": "processed",
+    "summary": "Crystallized sucrose sugar lumps often positioned as a traditional sweetener.",
+    "merits": ["Additive-free sucrose crystals"],
+    "demerits": [
+      "Chemically 99%+ pure sucrose identical to white sugar in calories and blood glucose impact"
+    ],
+    "concern_level": "high",
+    "translations": {
+      "hi": {
+        "canonical_name": "मिश्री",
+        "summary": "क्रिस्टल रूप में लगभग 100% शुद्ध सुक्रोज़ चीनी।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "caramelized-sugar-syrup",
+    "canonical_name": "Caramelized Sugar Syrup (Burnt Sugar)",
+    "aliases": ["caramelized sugar", "caramel syrup", "burnt sugar syrup", "कैरामेल सिरप"],
+    "category": "sugar_sweetener",
+    "processing_level": "processed",
+    "summary": "Dark heated sugar syrup providing both sweetness and brown colour.",
+    "merits": ["Avoids ammonia-based E150c/d colour additives"],
+    "demerits": ["Added free sugar contributing calories without fiber"],
+    "concern_level": "moderate",
+    "translations": {
+      "hi": {
+        "canonical_name": "कैरामेल शुगर सिरप",
+        "summary": "जली हुई चीनी का सिरप जो रंग व मिठास देता है।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "pomegranate-juice",
+    "canonical_name": "Pomegranate Juice / Concentrate",
+    "aliases": ["pomegranate juice", "anar juice", "अनार का रस"],
+    "category": "fruit_veg",
+    "processing_level": "minimally_processed",
+    "summary": "Polyphenol-rich fruit juice containing natural fruit sugars.",
+    "merits": ["Antioxidant punicalagins and Vitamin C"],
+    "demerits": [
+      "Low fiber compared to eating whole pomegranate arils; free sugars if concentrated"
+    ],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "अनार का रस",
+        "summary": "एंटीऑक्सीडेंट युक्त फल का रस (फ़ाइबर कम)।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "lychee-pulp",
+    "canonical_name": "Lychee Pulp / Juice",
+    "aliases": ["lychee pulp", "litchi juice", "lychee juice", "लीची पल्प"],
+    "category": "fruit_veg",
+    "processing_level": "minimally_processed",
+    "summary": "Sweet tropical fruit pulp widely used in Indian packaged fruit drinks.",
+    "merits": ["Natural Vitamin C and aromatic fruit flavour"],
+    "demerits": ["Bottled lychee beverages often contain only ~10–15% pulp with heavy added sugar"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "लीची पल्प / रस",
+        "summary": "मीठा फल पल्प; पैकेज्ड ड्रिंक में अक्सर अधिक चीनी मिलाई जाती है।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "pineapple-juice",
+    "canonical_name": "Pineapple Juice / Pulp",
+    "aliases": ["pineapple juice", "pineapple pulp", "अनानास का रस"],
+    "category": "fruit_veg",
+    "processing_level": "minimally_processed",
+    "summary": "Tart tropical juice rich in Vitamin C and manganese.",
+    "merits": ["Vitamin C and natural fruit acids"],
+    "demerits": ["Concentrated free fruit sugars when fiber is removed"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "अनानास का रस",
+        "summary": "विटामिन C युक्त खट्टा-मीठा फल रस।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "kokum-extract",
+    "canonical_name": "Kokum (Garcinia indica)",
+    "aliases": ["kokum", "garcinia indica", "कोकम"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Tangy coastal Indian fruit rind used for souring, cooling drinks, and natural red tint.",
+    "merits": ["Provides sourness and natural anthocyanins without synthetic acids"],
+    "demerits": ["Ready-to-drink kokum sharbat bottles often add ~50% sugar"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "कोकम",
+        "summary": "पाचन व शीतल पेय में प्रयुक्त खट्टा भारतीय फल।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "gooseberry-amla",
+    "canonical_name": "Indian Gooseberry (Amla)",
+    "aliases": ["amla", "indian gooseberry", "आंवला"],
+    "category": "fruit_veg",
+    "processing_level": "whole",
+    "summary": "Potent traditional Vitamin C and polyphenol-rich fruit used in juices and candies.",
+    "merits": ["Exceptionally high Vitamin C and antioxidant tannins"],
+    "demerits": ["Packaged sweet amla candy contains substantial added sugar"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "आंवला",
+        "summary": "विटामिन C व एंटीऑक्सीडेंट से भरपूर भारतीय फल।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "ginger-powder",
+    "canonical_name": "Ginger / Dry Ginger (Sonth)",
+    "aliases": ["ginger", "dry ginger", "sonth", "ginger powder", "अदरक", "सोंठ"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Pungent rhizome spice used in chai premixes, chutneys, and namkeen.",
+    "merits": ["Rich in gingerols and anti-nausea/digestive bioactives"],
+    "demerits": ["None at culinary amounts"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "अदरक / सोंठ",
+        "summary": "पाचन व स्वाद के लिए पारंपरिक भारतीय मसाला।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "cardamom",
+    "canonical_name": "Green Cardamom (Elaichi)",
+    "aliases": ["cardamom", "elaichi", "green cardamom", "इलायची"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Aromatic spice pod flavouring Indian mithai, biscuits, and chai blends.",
+    "merits": ["Natural aromatic spice replacing artificial flavours"],
+    "demerits": ["None at food spice quantities"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "हरी इलायची",
+        "summary": "मिठाई व चाय में प्रयुक्त सुगंधित मसाला।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "cinnamon",
+    "canonical_name": "Cinnamon (Dalchini)",
+    "aliases": ["cinnamon", "dalchini", "cassia", "दालचीनी"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Warm sweet-woody bark spice used in bakery, masalas, and cereals.",
+    "merits": ["Antioxidant cinnamaldehyde polyphenols"],
+    "demerits": ["High chronic medicinal doses of Cassia cinnamon carry coumarin"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "दालचीनी",
+        "summary": "मसालों व बेकरी में प्रयुक्त सुगंधित छाल।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "clove",
+    "canonical_name": "Clove (Laung)",
+    "aliases": ["clove", "cloves", "laung", "लौंग"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Potent flower-bud spice containing eugenol antioxidant compounds.",
+    "merits": ["Natural antimicrobial spice in Indian spice blends"],
+    "demerits": ["Concentrated clove oil irritates mucosa"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "लौंग",
+        "summary": "गरम मसाले में प्रयुक्त सुगंधित मसाला।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "nutmeg-mace",
+    "canonical_name": "Nutmeg & Mace (Jaiphal / Javitri)",
+    "aliases": ["nutmeg", "mace", "jaiphal", "javitri", "जायफल"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Aromatic baking and garam masala spice from Myristica fragrans.",
+    "merits": ["Natural warming spice at pinch quantities"],
+    "demerits": ["Toxic only in multi-gram recreational overdoses"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "जायफल व जावित्री",
+        "summary": "मसाला व बेकरी में अल्प मात्रा में सुगंधित मसाला।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "fennel-seeds",
+    "canonical_name": "Fennel Seeds (Saunf)",
+    "aliases": ["fennel", "fennel seeds", "saunf", "सौंफ़"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Sweet anise-flavoured digestive seeds common in mouth fresheners and farsan.",
+    "merits": ["Natural anethole aroma and trace fiber"],
+    "demerits": ["Sugared saunf mixes frequently contain heavy sugar coating and synthetic dyes"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "सौंफ़",
+        "summary": "पाचन व सुगंध के लिए प्रयुक्त पारंपरिक बीज।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "carom-seeds-ajwain",
+    "canonical_name": "Carom Seeds (Ajwain)",
+    "aliases": ["ajwain", "carom seeds", "bishop weed", "अजवाइन"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Thymol-rich savoury spice baked into crackers, mathri, and namkeen.",
+    "merits": ["Traditional carminative spice adding savoury depth"],
+    "demerits": ["None at culinary amounts"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "अजवाइन",
+        "summary": "मठरी व नमकीन में प्रयुक्त पाचनकारी मसाला।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "nigella-kalonji",
+    "canonical_name": "Nigella Seeds (Kalonji / Black Seed)",
+    "aliases": ["kalonji", "nigella seeds", "black onion seed", "कलौंजी"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Peppery black seed containing thymoquinone used in pickles, biscuits, and breads.",
+    "merits": ["Whole culinary seed with beneficial fatty acids"],
+    "demerits": ["None at normal spice levels"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "कलौंजी",
+        "summary": "अचार व बेकरी में प्रयुक्त सुगंधित काला बीज।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "mint-leaves",
+    "canonical_name": "Mint / Pudina",
+    "aliases": ["mint", "pudina", "peppermint", "spearmint", "पुदीना"],
+    "category": "spice_herb",
+    "processing_level": "whole",
+    "summary": "Refreshing culinary herb used in green chutneys, masala drinks, and snacks.",
+    "merits": ["Natural menthol flavour without artificial cooling agents"],
+    "demerits": ["None typical; menthol may mildly worsen acid reflux in sensitive individuals"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "पुदीना",
+        "summary": "चटनी व पेय में प्रयुक्त ताज़गी भरा हर्ब।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "spinach-palak",
+    "canonical_name": "Spinach Powder / Flakes (Palak)",
+    "aliases": ["spinach", "palak", "spinach powder", "पालक"],
+    "category": "fruit_veg",
+    "processing_level": "minimally_processed",
+    "summary": "Dehydrated leafy vegetable used in green pasta, khakhra, and noodles.",
+    "merits": ["Adds natural green colour and micronutrients"],
+    "demerits": ["Often present in tiny <2% amounts in packaged snacks"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "पालक पाउडर / फ़्लेक्स",
+        "summary": "नाश्ते व पास्ता में प्रयुक्त सूखी हरी सब्ज़ी।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "beetroot-powder",
+    "canonical_name": "Beetroot Powder",
+    "aliases": ["beetroot powder", "beet powder", "चुकंदर पाउडर"],
+    "category": "fruit_veg",
+    "processing_level": "minimally_processed",
+    "summary": "Dried ground beetroot used for natural colour and dietary nitrates.",
+    "merits": ["Whole-food colour alternative to Red 40 / INS 129"],
+    "demerits": ["Small amounts mainly colour rather than replace fresh vegetables"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "चुकंदर पाउडर",
+        "summary": "प्राकृतिक लाल रंग व खनिज देने वाला सब्ज़ी पाउडर।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "soya-chunks",
+    "canonical_name": "Textured Soy Protein (Soya Chunks / Granules)",
+    "aliases": ["soya chunks", "soy granules", "textured vegetable protein", "tvp", "सोया चंक्स"],
+    "category": "protein",
+    "processing_level": "processed",
+    "summary": "High-protein (~52 g/100 g dry) extruded defatted soy meal nuggets.",
+    "merits": ["Very high vegetarian protein and dietary fiber with very low fat"],
+    "demerits": ["Major soy allergen; textured industrial soy extrusion"],
+    "allergen_tags": ["soy"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "सोया चंक्स / ग्रेन्यूल्स",
+        "summary": "लगभग 52% प्रोटीन वाला वसा-मुक्त सोया उत्पाद (सोया एलर्जी)।"
+      }
+    },
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "milk-chocolate-coating",
+    "canonical_name": "Compound Choco Coating (Cocoa Butter Substitute)",
+    "aliases": [
+      "choco coating",
+      "compound chocolate",
+      "cocoa butter substitute",
+      "cbs",
+      "कंपाउंड चॉकलेट"
+    ],
+    "category": "oil_fat",
+    "processing_level": "ultra_processed_marker",
+    "summary": "Sweet coating substituting real cocoa butter with lauric palm kernel oil or hydrogenated fats.",
+    "merits": ["Lower cost coating for biscuits and ice-cream bars"],
+    "demerits": ["High saturated/lauric fat replacing true cocoa butter polyphenols"],
+    "concern_level": "moderate",
+    "translations": {
+      "hi": {
+        "canonical_name": "कंपाउंड चॉकलेट कोटिंग",
+        "summary": "असली कोको बटर के बजाय पाम कर्नेल/वनस्पति वसा से बनी कोटिंग।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "rose-water-extract",
+    "canonical_name": "Rose Water (Gulab Jal)",
+    "aliases": ["rose water", "gulab jal", "rose extract", "गुलाब जल"],
+    "category": "flavour_extract",
+    "processing_level": "minimally_processed",
+    "summary": "Traditional steam-distilled petal distillate used in Indian mithai and sharbats.",
+    "merits": ["Natural botanical aroma free of synthetic ethyl-ester flavours"],
+    "demerits": ["None at culinary amounts"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "गुलाब जल (रोज़ अर्क)",
+        "summary": "मिठाई व शर्बत में प्रयुक्त प्राकृतिक फूलों की सुगंध।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "sabja-basil-seeds",
+    "canonical_name": "Sweet Basil Seeds (Sabja / Tukmaria)",
+    "aliases": ["sabja", "basil seeds", "tukmaria", "सब्ज़ा बीज"],
+    "category": "nut_seed_legume",
+    "processing_level": "whole",
+    "summary": "Mucilage-rich seeds swelling into gel in Indian falooda and lemon drinks.",
+    "merits": ["High soluble dietary fiber and ALA plant omega-3"],
+    "demerits": ["Should always be pre-soaked before eating to avoid choking"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "सब्ज़ा / तुकमरिया बीज",
+        "summary": "फालूदा व पेय में घुलनशील फ़ाइबर से भरपूर बीज (भिगोकर लें)।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "psyllium-husk",
+    "canonical_name": "Psyllium Husk (Isabgol)",
+    "aliases": ["psyllium", "psyllium husk", "isabgol", "ईसबगोल"],
+    "category": "starch_fiber",
+    "processing_level": "minimally_processed",
+    "summary": "Soluble gel-forming seed husk used to boost fiber in gluten-free baking and cereals.",
+    "merits": [
+      "Clinically backed prebiotic soluble fiber lowering LDL cholesterol and smoothing glycemic response"
+    ],
+    "demerits": ["Requires adequate hydration when consumed"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "ईसबगोल भूसी",
+        "summary": "घुलनशील प्रीबायोटिक फ़ाइबर जो पाचन व कोलेस्ट्रॉल में सहायक है।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "id": "spirulina",
+    "canonical_name": "Spirulina (Blue-Green Algae)",
+    "aliases": ["spirulina", "स्पिरुलिना"],
+    "category": "protein",
+    "processing_level": "minimally_processed",
+    "summary": "Nutrient-dense microalga providing >55% protein and natural blue phycocyanin pigment.",
+    "merits": ["Rich protein, B vitamins, and natural blue-green colour"],
+    "demerits": ["Must be quality-tested against heavy metals and microcystins"],
+    "concern_level": "low",
+    "translations": {
+      "hi": {
+        "canonical_name": "स्पिरुलिना",
+        "summary": "प्रोटीन व प्राकृतिक नीले-हरे रंग वाली सूक्ष्म शैवाल।"
+      }
+    },
+    "allergen_tags": [],
+    "dietary_flags": [],
+    "evidence_strength": "strong",
+    "sources": [
+      {
+        "title": "ICMR-NIN Indian Food Composition Tables & Dietary Guidelines",
+        "url": "https://www.nin.res.in/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
   }
 ]

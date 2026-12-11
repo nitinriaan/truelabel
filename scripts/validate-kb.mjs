@@ -14,13 +14,13 @@ const kb = assertValidKnowledgeBase({
   fatAliases: readJson('data/fat_aliases.json'),
 });
 
-if (kb.additives.length < 50) {
-  throw new Error(`Expected >= 50 additives in data/additives.json, found ${kb.additives.length}`);
+if (kb.additives.length < 100) {
+  throw new Error(`Expected >= 100 additives in data/additives.json, found ${kb.additives.length}`);
 }
 
-if (kb.ingredients.length < 75) {
+if (kb.ingredients.length < 150) {
   throw new Error(
-    `Expected >= 75 ingredients in data/ingredients.json, found ${kb.ingredients.length}`,
+    `Expected >= 150 ingredients in data/ingredients.json, found ${kb.ingredients.length}`,
   );
 }
 

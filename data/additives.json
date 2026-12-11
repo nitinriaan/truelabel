@@ -28,7 +28,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "करक्यूमिन (हल्दी अर्क)",
+        "purpose": "हल्दी से निकाला गया प्राकृतिक पीला रंग"
+      }
+    }
   },
   {
     "ins": "101",
@@ -55,7 +61,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "राइबोफ़्लेविन (विटामिन B2)",
+        "purpose": "पीला-नारंगी प्राकृतिक रंग और पोषक तत्व"
+      }
+    }
   },
   {
     "ins": "102",
@@ -90,7 +102,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "टार्ट्राज़ीन",
+        "purpose": "सिंथेटिक चमकीला पीला खाद्य रंग"
+      }
+    }
   },
   {
     "ins": "104",
@@ -119,7 +137,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "क्विनोलीन येलो",
+        "purpose": "सिंथेटिक पीला-हरा रंग"
+      }
+    }
   },
   {
     "ins": "110",
@@ -149,7 +173,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "सनसेट येलो FCF",
+        "purpose": "सिंथेटिक नारंगी-पीला खाद्य रंग"
+      }
+    }
   },
   {
     "ins": "122",
@@ -178,7 +208,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "कार्मोइसिन / एज़ोरूबिन",
+        "purpose": "सिंथेटिक लाल रंग"
+      }
+    }
   },
   {
     "ins": "124",
@@ -207,7 +243,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "पोंसो 4R",
+        "purpose": "सिंथेटिक स्ट्रॉबेरी-लाल रंग"
+      }
+    }
   },
   {
     "ins": "127",
@@ -236,7 +278,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "एरिथ्रोसिन",
+        "purpose": "सिंथेटिक चेरी-गुलाबी रंग (आयोडीन युक्त)"
+      }
+    }
   },
   {
     "ins": "129",
@@ -265,7 +313,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "अलुरा रेड AC",
+        "purpose": "सिंथेटिक गहरा लाल रंग"
+      }
+    }
   },
   {
     "ins": "133",
@@ -294,7 +348,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "ब्रिलियंट ब्लू FCF",
+        "purpose": "सिंथेटिक चमकीला नीला रंग"
+      }
+    }
   },
   {
     "ins": "150d",
@@ -330,7 +390,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "सल्फ़ाइट अमोनिया कैरामेल",
+        "purpose": "कोला और सॉस में गहरा भूरा रंग"
+      }
+    }
   },
   {
     "ins": "160a",
@@ -356,7 +422,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "बीटा-कैरोटीन",
+        "purpose": "गाजर व पौधों से प्राप्त प्राकृतिक नारंगी रंग"
+      }
+    }
   },
   {
     "ins": "160b",
@@ -378,7 +450,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "अनाट्टो अर्क",
+        "purpose": "बीज से प्राप्त प्राकृतिक पीला-नारंगी रंग"
+      }
+    }
   },
   {
     "ins": "160c",
@@ -400,7 +478,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "पैप्रिका अर्क",
+        "purpose": "मिर्च से प्राप्त प्राकृतिक लाल-नारंगी रंग"
+      }
+    }
   },
   {
     "ins": "171",
@@ -429,7 +513,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "टाइटेनियम डाइऑक्साइड",
+        "purpose": "सफ़ेद चमकदार रंग (EU में प्रतिबंधित)"
+      }
+    }
   },
   {
     "ins": "200",
@@ -451,7 +541,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "सॉर्बिक एसिड",
+        "purpose": "फफूंद व खमीर रोकने वाला परिरक्षक"
+      }
+    }
   },
   {
     "ins": "202",
@@ -478,7 +574,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "पोटैशियम सॉर्बेट",
+        "purpose": "फफूंद व बैक्टीरिया रोकने वाला परिरक्षक"
+      }
+    }
   },
   {
     "ins": "211",
@@ -511,7 +613,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "सोडियम बेंज़ोएट",
+        "purpose": "पेय और अचार में अम्लीय परिरक्षक"
+      }
+    }
   },
   {
     "ins": "223",
@@ -547,7 +655,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "सोडियम मेटाबाइसल्फ़ाइट",
+        "purpose": "सल्फ़ाइट परिरक्षक व रंग रक्षक (एलर्जी कारक)"
+      }
+    }
   },
   {
     "ins": "250",
@@ -580,7 +694,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "सोडियम नाइट्राइट",
+        "purpose": "प्रोसेस्ड मीट में परिरक्षक व रंग स्थिरीकरण"
+      }
+    }
   },
   {
     "ins": "282",
@@ -604,7 +724,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "कैल्शियम प्रोपियोनेट",
+        "purpose": "ब्रेड व बेकरी में फफूंद-रोधी परिरक्षक"
+      }
+    }
   },
   {
     "ins": "300",
@@ -628,7 +754,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "एस्कॉर्बिक एसिड (विटामिन C)",
+        "purpose": "प्राकृतिक एंटीऑक्सीडेंट और अम्लता नियंत्रक"
+      }
+    }
   },
   {
     "ins": "307",
@@ -650,7 +782,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "अल्फ़ा-टोकोफ़ेरॉल (विटामिन E)",
+        "purpose": "तेल खराब होने से बचाने वाला एंटीऑक्सीडेंट"
+      }
+    }
   },
   {
     "ins": "319",
@@ -683,7 +821,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "TBHQ (टर्ट-ब्यूटाइलहाइड्रोक्विनोन)",
+        "purpose": "तले नमकीन और तेलों में सिंथेटिक एंटीऑक्सीडेंट"
+      }
+    }
   },
   {
     "ins": "320",
@@ -712,7 +856,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "BHA",
+        "purpose": "वसा को खराब होने से रोकने वाला सिंथेटिक एंटीऑक्सीडेंट"
+      }
+    }
   },
   {
     "ins": "321",
@@ -736,7 +886,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "BHT",
+        "purpose": "सिंथेटिक एंटीऑक्सीडेंट"
+      }
+    }
   },
   {
     "ins": "322",
@@ -769,7 +925,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "लेसिथिन (सोया / सूरजमुखी)",
+        "purpose": "चॉकलेट व बिस्कुट में प्राकृतिक इमल्सीफ़ायर"
+      }
+    }
   },
   {
     "ins": "330",
@@ -793,7 +955,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "साइट्रिक एसिड",
+        "purpose": "नींबू जैसा खट्टा अम्लता नियंत्रक"
+      }
+    }
   },
   {
     "ins": "331",
@@ -815,7 +983,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "सोडियम साइट्रेट",
+        "purpose": "बफ़र, इमल्सीफ़ाइंग सॉल्ट व स्वाद संतुलन"
+      }
+    }
   },
   {
     "ins": "338",
@@ -844,7 +1018,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "फ़ॉस्फ़ोरिक एसिड",
+        "purpose": "कोला पेय में तेज़ अम्लता नियंत्रक"
+      }
+    }
   },
   {
     "ins": "407",
@@ -872,7 +1052,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "कैराजीनन",
+        "purpose": "समुद्री शैवाल से बना गाढ़ा करने वाला एजेंट"
+      }
+    }
   },
   {
     "ins": "412",
@@ -894,7 +1080,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "ग्वार गम",
+        "purpose": "ग्वार फली से बना प्राकृतिक गाढ़ापन एजेंट"
+      }
+    }
   },
   {
     "ins": "415",
@@ -918,7 +1110,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "ज़ैन्थेन गम",
+        "purpose": "किण्वन से बना स्थिरीकरण व गाढ़ापन एजेंट"
+      }
+    }
   },
   {
     "ins": "433",
@@ -942,7 +1140,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "पॉलीसॉर्बेट 80",
+        "purpose": "आइसक्रीम व सॉस में सिंथेटिक इमल्सीफ़ायर"
+      }
+    }
   },
   {
     "ins": "440",
@@ -964,7 +1168,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "पेक्टिन",
+        "purpose": "फलों से प्राप्त प्राकृतिक जैम-सेटिंग फ़ाइबर"
+      }
+    }
   },
   {
     "ins": "451",
@@ -988,7 +1198,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "ट्राइपॉलीफ़ॉस्फ़ेट",
+        "purpose": "नूडल्स व प्रोसेस्ड फूड में जल-धारण व स्थिरीकरण"
+      }
+    }
   },
   {
     "ins": "466",
@@ -1017,7 +1233,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "CMC (कार्बोक्सीमिथाइल सेलुलोज़)",
+        "purpose": "गाढ़ा करने व बनावट स्थिर रखने वाला एजेंट"
+      }
+    }
   },
   {
     "ins": "471",
@@ -1050,7 +1272,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "फैटी एसिड के मोनो- व डाइग्लिसराइड",
+        "purpose": "बेकरी व आइसक्रीम में इमल्सीफ़ायर"
+      }
+    }
   },
   {
     "ins": "476",
@@ -1076,7 +1304,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "PGPR",
+        "purpose": "चॉकलेट प्रवाह सुधारने वाला इमल्सीफ़ायर"
+      }
+    }
   },
   {
     "ins": "500",
@@ -1104,7 +1338,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "सोडियम बाइकार्बोनेट (बेकिंग सोडा)",
+        "purpose": "फुलाने वाला और अम्लता नियंत्रक"
+      }
+    }
   },
   {
     "ins": "503",
@@ -1126,7 +1366,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "अमोनियम बाइकार्बोनेट",
+        "purpose": "बिस्कुट को कुरकुरा बनाने वाला फुलाने का एजेंट"
+      }
+    }
   },
   {
     "ins": "551",
@@ -1150,7 +1396,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "सिलिकॉन डाइऑक्साइड",
+        "purpose": "मसाले और पाउडर में गांठ रोकने वाला एजेंट"
+      }
+    }
   },
   {
     "ins": "621",
@@ -1177,7 +1429,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "मोनोसोडियम ग्लूटामेट (MSG)",
+        "purpose": "उमामी स्वाद बढ़ाने वाला योजक"
+      }
+    }
   },
   {
     "ins": "627",
@@ -1201,7 +1459,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "डाइसोडियम ग्वानिलेट",
+        "purpose": "नूडल मसाले और चिप्स में स्वाद वर्धक"
+      }
+    }
   },
   {
     "ins": "631",
@@ -1223,7 +1487,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "डाइसोडियम इनोसिनेट",
+        "purpose": "चिप्स व स्नैक्स में स्वाद वर्धक"
+      }
+    }
   },
   {
     "ins": "924",
@@ -1254,7 +1524,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "पोटैशियम ब्रोमेट",
+        "purpose": "आटा उपचारक (FSSAI व EU में प्रतिबंधित)"
+      }
+    }
   },
   {
     "ins": "950",
@@ -1283,7 +1559,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "एसेसल्फ़ेम के (Ace-K)",
+        "purpose": "शून्य-कैलोरी कृत्रिम स्वीटनर"
+      }
+    }
   },
   {
     "ins": "951",
@@ -1317,7 +1599,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "एस्पार्टेम",
+        "purpose": "कम-कैलोरी कृत्रिम स्वीटनर (PKU चेतावनी)"
+      }
+    }
   },
   {
     "ins": "954",
@@ -1346,7 +1634,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "सैकरीन",
+        "purpose": "अत्यधिक मीठा कृत्रिम स्वीटनर"
+      }
+    }
   },
   {
     "ins": "955",
@@ -1375,7 +1669,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "सुक्रालोज़",
+        "purpose": "चीनी-व्युत्पन्न शून्य-कैलोरी स्वीटनर"
+      }
+    }
   },
   {
     "ins": "960",
@@ -1406,7 +1706,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "स्टीविया ग्लाइकोसाइड्स",
+        "purpose": "स्टीविया पत्ती से प्राप्त प्राकृतिक शून्य-कैलोरी स्वीटनर"
+      }
+    }
   },
   {
     "ins": "1442",
@@ -1436,7 +1742,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "हाइड्रॉक्सीप्रोपाइल डाइस्टार्च फ़ॉस्फ़ेट",
+        "purpose": "सॉस व नूडल्स में संशोधित गाढ़ापन स्टार्च"
+      }
+    }
   },
   {
     "ins": "1520",
@@ -1463,7 +1775,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "प्रोपिलीन ग्लाइकॉल",
+        "purpose": "फ़्लेवर वाहक व नमी नियंत्रक"
+      }
+    }
   },
   {
     "ins": "296",
@@ -1485,7 +1803,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "मैलिक एसिड",
+        "purpose": "सेब जैसा तीखा खट्टा अम्लता नियंत्रक"
+      }
+    }
   },
   {
     "ins": "270",
@@ -1507,7 +1831,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "लैक्टिक एसिड",
+        "purpose": "हल्का खट्टा अम्लता नियंत्रक व परिरक्षक"
+      }
+    }
   },
   {
     "ins": "334",
@@ -1531,7 +1861,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "टार्टरिक एसिड",
+        "purpose": "इमली/अंगूर जैसा अम्लता नियंत्रक"
+      }
+    }
   },
   {
     "ins": "422",
@@ -1553,7 +1889,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "ग्लिसरॉल / ग्लिसरीन",
+        "purpose": "मिठाई व केक में नमी बनाए रखने वाला ह्यूमेक्टेंट"
+      }
+    }
   },
   {
     "ins": "450",
@@ -1583,7 +1925,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "डाइफ़ॉस्फ़ेट्स",
+        "purpose": "बेकिंग व पनीर उत्पादों में बफ़र व फुलाने का एजेंट"
+      }
+    }
   },
   {
     "ins": "472e",
@@ -1607,7 +1955,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "DATEM",
+        "purpose": "ब्रेड आयतन बढ़ाने वाला डौ कंडीशनर"
+      }
+    }
   },
   {
     "ins": "481",
@@ -1629,7 +1983,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "सोडियम स्टीयरॉयल लैक्टिलेट (SSL)",
+        "purpose": "ब्रेड व केक नरम रखने वाला इमल्सीफ़ायर"
+      }
+    }
   },
   {
     "ins": "491",
@@ -1651,7 +2011,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "सॉर्बिटन मोनोस्टीयरेट",
+        "purpose": "बेकिंग व यीस्ट में इमल्सीफ़ायर"
+      }
+    }
   },
   {
     "ins": "508",
@@ -1677,7 +2043,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "पोटैशियम क्लोराइड",
+        "purpose": "कम-सोडियम नमक विकल्प व गाढ़ापन नियंत्रक"
+      }
+    }
   },
   {
     "ins": "965",
@@ -1707,7 +2079,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "माल्टिटॉल",
+        "purpose": "शुगर-फ़्री चॉकलेट में पॉलियॉल स्वीटनर"
+      }
+    }
   },
   {
     "ins": "967",
@@ -1731,7 +2109,13 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "ज़ाइलिटॉल",
+        "purpose": "च्युइंग गम व मिठाई में पॉलियॉल स्वीटनर"
+      }
+    }
   },
   {
     "ins": "385",
@@ -1755,6 +2139,1959 @@
         "retrieved": "2026-12-01"
       }
     ],
-    "last_reviewed": "2026-12-01"
+    "last_reviewed": "2026-12-01",
+    "translations": {
+      "hi": {
+        "name": "कैल्शियम डाइसोडियम EDTA",
+        "purpose": "मेयोनीज़ व सॉस में रंग/स्वाद रक्षक सीक्वेस्ट्रेंट"
+      }
+    }
+  },
+  {
+    "ins": "120",
+    "e_number": "E120",
+    "name": "Cochineal / Carmine",
+    "aliases": ["carmine", "cochineal", "carminic acid", "ins 120", "e120"],
+    "category": "colour",
+    "purpose": "Bright crimson-red natural dye extracted from scale insects",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Stable natural-origin red shade resistant to heat and light"],
+    "demerits": [
+      "Can trigger rare IgE-mediated allergic reactions; non-vegetarian origin (insect-derived)"
+    ],
+    "who_should_be_careful": ["Strict vegetarians/vegans and individuals with carmine allergy"],
+    "regulatory_notes": "Permitted under FSSAI category limits; requires non-veg symbol in India where applicable (TODO: verify exact FSSAI MPL).",
+    "translations": {
+      "hi": {
+        "name": "कार्मिन / कोचिनील",
+        "purpose": "कीटों से प्राप्त गहरा लाल प्राकृतिक रंग (मांसाहारी स्रोत)"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "132",
+    "e_number": "E132",
+    "name": "Indigotine (Indigo Carmine)",
+    "aliases": ["indigotine", "indigo carmine", "fd&c blue no 2", "ins 132", "e132"],
+    "category": "colour",
+    "purpose": "Synthetic dark-blue food colour used in confectionery and drinks",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Provides uniform royal-blue hue"],
+    "demerits": ["Synthetic petroleum-derived dye with no nutritional benefit"],
+    "who_should_be_careful": ["Those avoiding synthetic coal-tar dyes"],
+    "regulatory_notes": "Permitted by FSSAI within synthetic colour cap (TODO: verify exact category MPL) and EFSA (ADI 5 mg/kg bw/day).",
+    "translations": {
+      "hi": {
+        "name": "इंडिगोटिन (इंडिगो कार्मिन)",
+        "purpose": "मिठाई व पेय में सिंथेटिक नीला खाद्य रंग"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "140",
+    "e_number": "E140",
+    "name": "Chlorophylls",
+    "aliases": ["chlorophyll", "chlorophylls", "ins 140", "e140"],
+    "category": "colour",
+    "purpose": "Green pigment extracted from edible plants and algae",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Plant-derived alternative to synthetic green dyes"],
+    "demerits": ["Can fade under heat or acidic conditions"],
+    "who_should_be_careful": ["None at normal food levels"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA at GMP levels.",
+    "translations": {
+      "hi": {
+        "name": "क्लोरोफ़िल",
+        "purpose": "पौधों से प्राप्त प्राकृतिक हरा रंग"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "141",
+    "e_number": "E141",
+    "name": "Copper Complexes of Chlorophylls",
+    "aliases": ["chlorophyllin copper", "copper chlorophyll", "ins 141", "e141"],
+    "category": "colour",
+    "purpose": "Heat-stable olive-to-emerald green colour derived from plant chlorophyll",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["More colour-stable than natural chlorophyll while retaining low concern"],
+    "demerits": ["Bound copper contribution is minor at normal food intakes"],
+    "who_should_be_careful": ["Individuals with Wilson disease on strict copper restriction"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA (ADI 15 mg/kg bw/day).",
+    "translations": {
+      "hi": {
+        "name": "कॉपर क्लोरोफ़िल कॉम्प्लेक्स",
+        "purpose": "स्थिर हरा खाद्य रंग"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "150a",
+    "e_number": "E150a",
+    "name": "Plain Caramel (Class I)",
+    "aliases": ["plain caramel", "caramel colour i", "ins 150a", "e150a"],
+    "category": "colour",
+    "purpose": "Brown colour made by heating food-grade sugars without ammonium or sulfite reagents",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Free of 4-MEI byproduct formed in ammonia-sulfite caramel classes"],
+    "demerits": ["Purely cosmetic browning"],
+    "who_should_be_careful": ["None at typical levels"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "प्लेन कैरामेल (क्लास I)",
+        "purpose": "चीनी को गर्म कर बनाया गया भूरा रंग"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "150c",
+    "e_number": "E150c",
+    "name": "Ammonia Caramel (Class III)",
+    "aliases": ["ammonia caramel", "caramel iii", "ins 150c", "e150c"],
+    "category": "colour",
+    "purpose": "Dark-brown colour commonly used in soy sauce, bakery, and gravy mixes",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Intense stable dark-brown colour"],
+    "demerits": ["Contains trace THI byproduct regulated by EFSA/JECFA ADI limits"],
+    "who_should_be_careful": ["High consumers of dark sauces and coloured bakery items"],
+    "regulatory_notes": "Permitted with EFSA/JECFA ADI 100 mg/kg bw/day.",
+    "translations": {
+      "hi": {
+        "name": "अमोनिया कैरामेल (क्लास III)",
+        "purpose": "सॉस व बेकरी में गहरा भूरा रंग"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "151",
+    "e_number": "E151",
+    "name": "Brilliant Black BN",
+    "aliases": ["brilliant black", "black pn", "ins 151", "e151"],
+    "category": "colour",
+    "purpose": "Synthetic black bis-azo dye used in sauces and confectionery",
+    "concern_level": "high",
+    "evidence_strength": "moderate",
+    "merits": ["Visual black colouring only"],
+    "demerits": ["Disallowed in USA/Japan; synthetic azo dye"],
+    "who_should_be_careful": ["Children and aspirin-sensitive or dye-sensitive individuals"],
+    "regulatory_notes": "Not permitted in some regions; EFSA ADI 5 mg/kg bw/day (check local FSSAI schedule).",
+    "translations": {
+      "hi": {
+        "name": "ब्रिलियंट ब्लैक BN",
+        "purpose": "सिंथेटिक काला एज़ो रंग"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "153",
+    "e_number": "E153",
+    "name": "Vegetable Carbon",
+    "aliases": ["vegetable carbon", "activated charcoal colour", "carbon black", "ins 153", "e153"],
+    "category": "colour",
+    "purpose": "Black pigment produced by carbonizing plant matter",
+    "concern_level": "low",
+    "evidence_strength": "moderate",
+    "merits": ["Botanical-origin black colourant free of synthetic azo dyes"],
+    "demerits": ["Cosmetic blackening; excessive medicinal charcoal can bind nutrients/drugs"],
+    "who_should_be_careful": [
+      "Avoid heavy medicinal charcoal quantities alongside oral medications"
+    ],
+    "regulatory_notes": "Permitted under FSSAI GMP / EFSA PAH purity specs.",
+    "translations": {
+      "hi": {
+        "name": "वेजिटेबल कार्बन",
+        "purpose": "पौधों से बना प्राकृतिक काला रंग"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "162",
+    "e_number": "E162",
+    "name": "Beetroot Red (Betanin)",
+    "aliases": ["beetroot red", "beet red", "betanin", "ins 162", "e162"],
+    "category": "colour",
+    "purpose": "Pink-red pigment extracted from red beetroot juice",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Whole-plant pigment replacing synthetic reds in dairy and sweets"],
+    "demerits": ["Fades on prolonged boiling"],
+    "who_should_be_careful": ["None at normal dietary intake"],
+    "regulatory_notes": "Permitted at quantum satis / GMP by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "चुकंदर लाल (बीटानिन)",
+        "purpose": "चुकंदर से प्राप्त प्राकृतिक गुलाबी-लाल रंग"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "163",
+    "e_number": "E163",
+    "name": "Anthocyanins",
+    "aliases": ["anthocyanins", "grape skin extract", "black carrot extract", "ins 163", "e163"],
+    "category": "colour",
+    "purpose": "Red, purple, and blue pigments from berries, black carrot, and grape skins",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Natural polyphenol-rich plant pigments"],
+    "demerits": ["Shade varies with food pH"],
+    "who_should_be_careful": ["None at dietary levels"],
+    "regulatory_notes": "Permitted under FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "एंथोसायनिन",
+        "purpose": "जामुन, काली गाजर व अंगूर से प्राप्त प्राकृतिक रंग"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "170",
+    "e_number": "E170",
+    "name": "Calcium Carbonate",
+    "aliases": ["calcium carbonate", "chalk", "ins 170", "e170"],
+    "category": "anti_caking",
+    "purpose": "Mineral salt used as white pigment, acidity buffer, anti-caking agent, and calcium fortificant",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Provides bioavailable calcium while preventing caking"],
+    "demerits": ["Very high supplemental intake can cause mild constipation"],
+    "who_should_be_careful": ["Patients with hypercalcemia"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "कैल्शियम कार्बोनेट",
+        "purpose": "सफ़ेद खनिज रंग, कैल्शियम पूरक व गांठ-रोधी"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "172",
+    "e_number": "E172",
+    "name": "Iron Oxides and Hydroxides",
+    "aliases": ["iron oxide", "iron oxides", "ins 172", "e172"],
+    "category": "colour",
+    "purpose": "Earthy yellow, red, and black mineral surface pigments",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Poorly absorbed mineral pigment; passes largely unchanged"],
+    "demerits": ["Cosmetic coating/colouring only"],
+    "who_should_be_careful": [
+      "People with iron-overload conditions if consuming heavy coated supplements"
+    ],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "आयरन ऑक्साइड",
+        "purpose": "खनिज लाल, पीला व काला सतह रंग"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "210",
+    "e_number": "E210",
+    "name": "Benzoic Acid",
+    "aliases": ["benzoic acid", "ins 210", "e210"],
+    "category": "preservative",
+    "purpose": "Antimicrobial preservative for acidic sauces, squashes, and pickles",
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "merits": ["Prevents yeast and bacterial spoilage in acidic drinks"],
+    "demerits": ["Can form trace benzene if heated in presence of ascorbic acid and light"],
+    "who_should_be_careful": ["Individuals sensitive to benzoates or salicylates"],
+    "regulatory_notes": "Permitted by FSSAI/EFSA within group ADI 5 mg/kg bw/day.",
+    "translations": {
+      "hi": {
+        "name": "बेंज़ोइक एसिड",
+        "purpose": "अचार व पेय में अम्लीय परिरक्षक"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "220",
+    "e_number": "E220",
+    "name": "Sulphur Dioxide",
+    "aliases": ["sulphur dioxide", "sulfur dioxide", "sulphites", "sulfites", "ins 220", "e220"],
+    "category": "preservative",
+    "purpose": "Preservative and anti-browning agent in dried fruits, juices, and syrups",
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "merits": ["Prevents enzymatic browning and microbial spoilage in dried raisins/apricots"],
+    "demerits": ["Recognized sulfite allergen that can trigger asthma bronchospasm"],
+    "who_should_be_careful": ["People with asthma or sulfite sensitivity"],
+    "regulatory_notes": "Mandatory allergen labeling above 10 mg/kg under FSSAI & EU rules.",
+    "translations": {
+      "hi": {
+        "name": "सल्फ़र डाइऑक्साइड",
+        "purpose": "सूखे मेवे व जूस में परिरक्षक (सल्फ़ाइट एलर्जी)"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "234",
+    "e_number": "E234",
+    "name": "Nisin",
+    "aliases": ["nisin", "ins 234", "e234"],
+    "category": "preservative",
+    "purpose": "Natural peptide preservative produced by Lactococcus lactis bacteria used in cheese",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Targets spore-forming spoilage bacteria cleanly; broken down during digestion"],
+    "demerits": ["Processed cheese preservative indicator"],
+    "who_should_be_careful": ["None at dietary levels"],
+    "regulatory_notes": "Permitted by FSSAI in cheese/paneer spreads and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "नाइसिन",
+        "purpose": "चीज़ में बैक्टीरिया रोकने वाला प्राकृतिक परिरक्षक"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "235",
+    "e_number": "E235",
+    "name": "Natamycin (Pimaricin)",
+    "aliases": ["natamycin", "pimaricin", "ins 235", "e235"],
+    "category": "preservative",
+    "purpose": "Antifungal surface preservative on hard cheese rinds and yogurt",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Prevents mold mycotoxins on aged cheese with negligible gut absorption"],
+    "demerits": ["Surface antifungal treatment"],
+    "who_should_be_careful": ["None at approved food levels"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "नैटामाइसिन",
+        "purpose": "चीज़ सतह पर फफूंद रोकने वाला परिरक्षक"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "260",
+    "e_number": "E260",
+    "name": "Acetic Acid",
+    "aliases": ["acetic acid", "glacial acetic acid", "ins 260", "e260"],
+    "category": "acidity_regulator",
+    "purpose": "Primary acid of vinegar used for sour taste and preservation in sauces and pickles",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Traditional culinary acidifier with excellent safety history"],
+    "demerits": ["Can irritate tooth enamel in high-acid pickles/drinks"],
+    "who_should_be_careful": ["Individuals with severe acid reflux"],
+    "regulatory_notes": "Permitted at GMP levels by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "एसिटिक एसिड (सिरका अम्ल)",
+        "purpose": "सॉस व अचार में खट्टापन व संरक्षण"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "262",
+    "e_number": "E262",
+    "name": "Sodium Acetates",
+    "aliases": ["sodium acetate", "sodium diacetate", "ins 262", "e262"],
+    "category": "acidity_regulator",
+    "purpose": "Salt-and-vinegar flavouring acidifier and shelf-life preservative in chips and bread",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Commonly imparts salt-vinegar flavour while controlling microbial growth"],
+    "demerits": ["Contributes extra sodium to savoury snacks"],
+    "who_should_be_careful": ["People on sodium-restricted diets"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA at GMP.",
+    "translations": {
+      "hi": {
+        "name": "सोडियम एसीटेट",
+        "purpose": "चिप्स व ब्रेड में खट्टा स्वाद और संरक्षण"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "280",
+    "e_number": "E280",
+    "name": "Propionic Acid",
+    "aliases": ["propionic acid", "ins 280", "e280"],
+    "category": "preservative",
+    "purpose": "Mold inhibitor in packaged breads and rotis",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Effective at preventing bakery mold spoilage at small doses"],
+    "demerits": [
+      "Minor animal studies explored metabolic effects at high doses; EFSA upheld safety"
+    ],
+    "who_should_be_careful": ["None at dietary levels"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "प्रोपियोनिक एसिड",
+        "purpose": "ब्रेड व बेकरी में फफूंद रोकने वाला परिरक्षक"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "281",
+    "e_number": "E281",
+    "name": "Sodium Propionate",
+    "aliases": ["sodium propionate", "ins 281", "e281"],
+    "category": "preservative",
+    "purpose": "Bakery mold inhibitor used in sandwich bread and buns",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Extends packaged bread shelf life safely"],
+    "demerits": ["Adds small sodium contribution"],
+    "who_should_be_careful": ["Sodium-restricted diets if consuming heavy packaged bread"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "सोडियम प्रोपियोनेट",
+        "purpose": "पाव और ब्रेड में फफूंद-रोधी परिरक्षक"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "290",
+    "e_number": "E290",
+    "name": "Carbon Dioxide",
+    "aliases": ["carbon dioxide", "carbonated", "ins 290", "e290"],
+    "category": "acidity_regulator",
+    "purpose": "Dissolved gas giving fizz to sodas and protective modified-atmosphere packaging",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Harmless dissolved gas used cleanly for carbonation"],
+    "demerits": ["Mild carbonic acid contributes to soda acidity and bloating in sensitive people"],
+    "who_should_be_careful": ["Individuals with severe GERD or bloating"],
+    "regulatory_notes": "Permitted at GMP by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "कार्बन डाइऑक्साइड (कार्बोनेशन)",
+        "purpose": "कोल्ड ड्रिंक में बुलबुले और पैकेजिंग सुरक्षा गैस"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "297",
+    "e_number": "E297",
+    "name": "Fumaric Acid",
+    "aliases": ["fumaric acid", "ins 297", "e297"],
+    "category": "acidity_regulator",
+    "purpose": "Long-lasting tart acidifier used in dry beverage mixes and candies",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Non-hygroscopic dry acid keeping drink powders free-flowing"],
+    "demerits": ["High acidity can affect tooth enamel in sour candies"],
+    "who_should_be_careful": ["None at dietary levels"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "फ़्यूमेरिक एसिड",
+        "purpose": "ड्राई ड्रिंक मिक्स व टॉफ़ी में खटास नियंत्रक"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "301",
+    "e_number": "E301",
+    "name": "Sodium Ascorbate",
+    "aliases": ["sodium ascorbate", "ins 301", "e301"],
+    "category": "antioxidant",
+    "purpose": "Buffered Vitamin C salt preventing oxidation and colour loss",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Non-acidic Vitamin C antioxidant protecting freshness"],
+    "demerits": ["Minimal sodium content"],
+    "who_should_be_careful": ["None at food-additive levels"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "सोडियम एस्कॉर्बेट (विटामिन C नमक)",
+        "purpose": "ऑक्सीकरण रोकने वाला विटामिन C एंटीऑक्सीडेंट"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "304",
+    "e_number": "E304",
+    "name": "Ascorbyl Palmitate",
+    "aliases": ["ascorbyl palmitate", "vitamin c ester", "ins 304", "e304"],
+    "category": "antioxidant",
+    "purpose": "Fat-soluble Vitamin C ester preventing oil rancidity in snacks and infant formulas",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Natural-derived fat antioxidant replacing synthetic BHA/TBHQ"],
+    "demerits": ["None at typical levels"],
+    "who_should_be_careful": ["None at normal dietary intakes"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "एस्कॉर्बिल पामिटेट",
+        "purpose": "तेल व स्नैक्स को ताज़ा रखने वाला विटामिन C एंटीऑक्सीडेंट"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "325",
+    "e_number": "E325",
+    "name": "Sodium Lactate",
+    "aliases": ["sodium lactate", "ins 325", "e325"],
+    "category": "humectant",
+    "purpose": "Moisture binder, buffer, and shelf-life extender from lactic acid",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Mild salt-compatible humectant supporting food safety"],
+    "demerits": ["Adds sodium"],
+    "who_should_be_careful": ["Low-sodium diets if consumed frequently"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "सोडियम लैक्टेट",
+        "purpose": "नमी बनाए रखने व अम्लता नियंत्रक"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "327",
+    "e_number": "E327",
+    "name": "Calcium Lactate",
+    "aliases": ["calcium lactate", "ins 327", "e327"],
+    "category": "acidity_regulator",
+    "purpose": "Firming agent and calcium source for fruits, desserts, and baked goods",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Non-dairy-derived calcium salt helping stabilize fruit texture"],
+    "demerits": ["None at food levels"],
+    "who_should_be_careful": ["None at normal intake"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "कैल्शियम लैक्टेट",
+        "purpose": "बनावट स्थिरक व कैल्शियम स्रोत"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "339",
+    "e_number": "E339",
+    "name": "Sodium Phosphates",
+    "aliases": [
+      "sodium phosphate",
+      "monosodium phosphate",
+      "disodium phosphate",
+      "trisodium phosphate",
+      "ins 339",
+      "e339"
+    ],
+    "category": "emulsifier",
+    "purpose": "Emulsifying salt and stabilizer in processed cheese, noodles, and UHT milk",
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "merits": ["Keeps processed cheese smooth and milk proteins dispersed"],
+    "demerits": [
+      "Inorganic phosphate additives are highly absorbed and stress impaired kidneys; adds sodium"
+    ],
+    "who_should_be_careful": [
+      "Chronic kidney disease (CKD) patients and people limiting dietary phosphate"
+    ],
+    "regulatory_notes": "Permitted under FSSAI and EFSA group phosphate ADI 40 mg/kg bw/day as P.",
+    "translations": {
+      "hi": {
+        "name": "सोडियम फ़ॉस्फ़ेट",
+        "purpose": "प्रोसेस्ड चीज़ व नूडल्स में इमल्सीफ़ायर (किडनी सावधानी)"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "341",
+    "e_number": "E341",
+    "name": "Calcium Phosphates (TCP / DCP)",
+    "aliases": [
+      "tricalcium phosphate",
+      "dicalcium phosphate",
+      "calcium phosphate",
+      "ins 341",
+      "e341"
+    ],
+    "category": "anti_caking",
+    "purpose": "Anti-caking powder flow agent, calcium fortificant, and leavening phosphate",
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "merits": ["Keeps seasoning/milk powders clump-free and fortifies calcium"],
+    "demerits": ["Inorganic phosphate source relevant in chronic kidney disease"],
+    "who_should_be_careful": ["Kidney disease patients limiting inorganic phosphorus"],
+    "regulatory_notes": "Permitted under FSSAI & EFSA group phosphate ADI 40 mg/kg bw/day.",
+    "translations": {
+      "hi": {
+        "name": "कैल्शियम फ़ॉस्फ़ेट (TCP)",
+        "purpose": "पाउडर में गांठ-रोधी व कैल्शियम पूरक"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "392",
+    "e_number": "E392",
+    "name": "Extracts of Rosemary",
+    "aliases": ["rosemary extract", "extracts of rosemary", "ins 392", "e392"],
+    "category": "antioxidant",
+    "purpose": "Botanical antioxidant protecting savoury snacks and oils from rancidity",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Herb-derived antioxidant replacing synthetic TBHQ/BHA in clean-label snacks"],
+    "demerits": ["Can add subtle herbal aroma"],
+    "who_should_be_careful": ["None at dietary levels"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "रोज़मेरी अर्क",
+        "purpose": "जड़ी-बूटी आधारित प्राकृतिक एंटीऑक्सीडेंट"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "401",
+    "e_number": "E401",
+    "name": "Sodium Alginate",
+    "aliases": ["sodium alginate", "ins 401", "e401"],
+    "category": "stabilizer_thickener",
+    "purpose": "Brown-seaweed thickener and gelling agent in ice cream, sauces, and restructured fruits",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Soluble dietary fiber derived from marine algae"],
+    "demerits": ["Marker of industrial texture formulation"],
+    "who_should_be_careful": ["None at food levels"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "सोडियम एल्जिनेट",
+        "purpose": "समुद्री शैवाल से बना गाढ़ा करने वाला एजेंट"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "406",
+    "e_number": "E406",
+    "name": "Agar (Agar-Agar)",
+    "aliases": ["agar", "agar-agar", "china grass", "ins 406", "e406"],
+    "category": "stabilizer_thickener",
+    "purpose": "Vegetarian plant-based gelling agent from red algae replacing animal gelatin",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["100% vegetarian/vegan gelatin substitute high in indigestible fiber"],
+    "demerits": ["Excessive pure intake can have mild laxative effect"],
+    "who_should_be_careful": ["None at normal jelly/dessert portions"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "अगर-अगर (चाइना ग्रास)",
+        "purpose": "पौधे/शैवाल आधारित शाकाहारी जेलिंग एजेंट"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "410",
+    "e_number": "E410",
+    "name": "Locust Bean Gum (Carob Gum)",
+    "aliases": ["locust bean gum", "carob bean gum", "ins 410", "e410"],
+    "category": "stabilizer_thickener",
+    "purpose": "Seed-derived thickener keeping ice cream creamy and preventing ice crystals",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Natural carob-seed soluble fiber with very low concern"],
+    "demerits": ["Marker of formulated desserts/sauces"],
+    "who_should_be_careful": ["Rarely causes mild bloating in sensitive guts"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "लोकस्ट बीन गम (कैरोब गम)",
+        "purpose": "आइसक्रीम व सॉस में प्राकृतिक गाढ़ापन"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "414",
+    "e_number": "E414",
+    "name": "Gum Arabic (Acacia Gum)",
+    "aliases": ["gum arabic", "acacia gum", "edible gum", "gond", "ins 414", "e414"],
+    "category": "stabilizer_thickener",
+    "purpose": "Natural tree-sap emulsifier and soluble prebiotic fiber in beverages and coatings",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Prebiotic soluble fiber traditionally consumed in India (gond)"],
+    "demerits": ["Minimal; mild bloating only at high supplement doses"],
+    "who_should_be_careful": ["None at dietary levels"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "गम अरेबिक (बबूल गोंद)",
+        "purpose": "पेय और कैंडी में प्राकृतिक गोंद व इमल्सीफ़ायर"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "418",
+    "e_number": "E418",
+    "name": "Gellan Gum",
+    "aliases": ["gellan gum", "ins 418", "e418"],
+    "category": "stabilizer_thickener",
+    "purpose": "Fermentation-derived suspending stabilizer in plant milks and flavoured beverages",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Keeps cocoa or calcium particles suspended in milk drinks at tiny levels"],
+    "demerits": ["Indicates formulated packaged beverage"],
+    "who_should_be_careful": ["None at food levels"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "गेलान गम",
+        "purpose": "पेय में कणों को स्थिर रखने वाला गाढ़ापन एजेंट"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "420",
+    "e_number": "E420",
+    "name": "Sorbitol / Sorbitol Syrup",
+    "aliases": ["sorbitol", "sorbitol syrup", "ins 420", "e420"],
+    "category": "sweetener",
+    "purpose": "Reduced-calorie sugar alcohol sweetener and moisture retainer in sugar-free candies and cakes",
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "merits": ["Does not promote tooth decay and produces lower glycemic spike than sucrose"],
+    "demerits": ["FODMAP polyol causing bloating, gas, or osmotic diarrhea above ~10–20 g"],
+    "who_should_be_careful": ["People with IBS or FODMAP sensitivity and young children"],
+    "regulatory_notes": "FSSAI/EU require laxative warning above 10% polyol content.",
+    "translations": {
+      "hi": {
+        "name": "सॉर्बिटॉल",
+        "purpose": "शुगर-फ़्री मिठाई में कम-कैलोरी मीठा व नमी रक्षक"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "452",
+    "e_number": "E452",
+    "name": "Polyphosphates",
+    "aliases": [
+      "polyphosphates",
+      "sodium polyphosphate",
+      "sodium hexametaphosphate",
+      "ins 452",
+      "e452"
+    ],
+    "category": "stabilizer_thickener",
+    "purpose": "Water-binding and emulsifying phosphate in instant noodles, processed meats, and beverages",
+    "concern_level": "moderate",
+    "evidence_strength": "strong",
+    "merits": ["Improves noodle springiness and prevents separation"],
+    "demerits": ["Adds highly bioavailable inorganic phosphorus (kidney burden) and often sodium"],
+    "who_should_be_careful": [
+      "Chronic kidney disease patients and individuals limiting phosphate additives"
+    ],
+    "regulatory_notes": "Included in EFSA group phosphate ADI 40 mg/kg bw/day.",
+    "translations": {
+      "hi": {
+        "name": "पॉलीफ़ॉस्फ़ेट्स",
+        "purpose": "इंस्टैंट नूडल्स व पेय में स्थिरीकरण (किडनी सावधानी)"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "460",
+    "e_number": "E460",
+    "name": "Microcrystalline Cellulose (MCC)",
+    "aliases": ["microcrystalline cellulose", "cellulose", "ins 460", "e460"],
+    "category": "anti_caking",
+    "purpose": "Purified plant fiber used to prevent caking in shredded cheese, add bulk, or stabilize foams",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Zero-calorie insoluble plant cellulose fiber passing unabsorbed"],
+    "demerits": ["Marker of ultra-processed texture modification"],
+    "who_should_be_careful": ["None at normal dietary intake"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "माइक्रोक्रिस्टलाइन सेलुलोज़",
+        "purpose": "पौधे का रेशा जो गांठ व चिपकाव रोकता है"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "464",
+    "e_number": "E464",
+    "name": "Hydroxypropyl Methylcellulose (HPMC)",
+    "aliases": ["hpmc", "hydroxypropyl methylcellulose", "hypromellose", "ins 464", "e464"],
+    "category": "stabilizer_thickener",
+    "purpose": "Plant-cellulose thickener and binder used in gluten-free bakery and vegetarian capsules",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Substitutes gluten structure safely in gluten-free breads"],
+    "demerits": ["Ultra-processed binder"],
+    "who_should_be_careful": ["None at dietary levels"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "HPMC (सेलुलोज़ बाइंडर)",
+        "purpose": "ग्लूटेन-फ़्री बेकरी में बनावट बांधने वाला एजेंट"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "501",
+    "e_number": "E501",
+    "name": "Potassium Carbonates",
+    "aliases": ["potassium carbonate", "potassium bicarbonate", "ins 501", "e501"],
+    "category": "acidity_regulator",
+    "purpose": "Alkaline salt giving springy chewiness to instant noodles and Dutch-process cocoa",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Provides alkaline noodle texture without adding sodium"],
+    "demerits": ["Extra potassium source relevant in advanced kidney disease if concentrated"],
+    "who_should_be_careful": ["Severe kidney impairment on potassium restriction"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "पोटैशियम कार्बोनेट",
+        "purpose": "नूडल्स व कोको में क्षारीय बनावट नियंत्रक"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "509",
+    "e_number": "E509",
+    "name": "Calcium Chloride",
+    "aliases": ["calcium chloride", "ins 509", "e509"],
+    "category": "acidity_regulator",
+    "purpose": "Firming salt used in canned vegetables, paneer/tofu coagulation, and bottled water minerals",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Keeps canned tomatoes firm and adds trace calcium electrolyte"],
+    "demerits": ["Bitter taste if overused"],
+    "who_should_be_careful": ["None at normal food levels"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "कैल्शियम क्लोराइड",
+        "purpose": "पैकेज्ड सब्ज़ी व पनीर जमाने में खनिज लवण"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "541",
+    "e_number": "E541",
+    "name": "Sodium Aluminium Phosphate",
+    "aliases": ["sodium aluminium phosphate", "salp", "ins 541", "e541"],
+    "category": "raising_agent",
+    "purpose": "Slow-acting acidic leavening salt in cake mixes and baked snacks",
+    "concern_level": "high",
+    "evidence_strength": "moderate",
+    "merits": ["Controlled oven rise in commercial baking mixes"],
+    "demerits": [
+      "Contributes dietary aluminium; EFSA warns many consumers already approach the weekly tolerable aluminium intake (TWI 1 mg/kg bw/week)"
+    ],
+    "who_should_be_careful": ["Children and patients with impaired kidney clearance"],
+    "regulatory_notes": "Strictly limited under FSSAI and EU aluminium additive ceilings.",
+    "translations": {
+      "hi": {
+        "name": "सोडियम एल्युमिनियम फ़ॉस्फ़ेट",
+        "purpose": "केक मिक्स में फुलाने का एजेंट (एल्युमिनियम स्रोत)"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "554",
+    "e_number": "E554",
+    "name": "Sodium Aluminosilicate",
+    "aliases": ["sodium aluminosilicate", "sodium silicoaluminate", "ins 554", "e554"],
+    "category": "anti_caking",
+    "purpose": "Free-flowing anti-caking powder used in table salt, coffee whitener, and spice mixes",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Prevents clumping in humid Indian weather"],
+    "demerits": ["Contains aluminium compounds subject to tolerable weekly intake limits"],
+    "who_should_be_careful": ["Frequent consumers and individuals with kidney impairment"],
+    "regulatory_notes": "Restricted by EFSA; permitted in limited dry powders under FSSAI/Codex.",
+    "translations": {
+      "hi": {
+        "name": "सोडियम एल्युमिनोसिलिकेट",
+        "purpose": "नमक व मसाला पाउडर में गांठ-रोधी एजेंट"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "635",
+    "e_number": "E635",
+    "name": "Disodium 5'-Ribonucleotides (I+G)",
+    "aliases": ["disodium ribonucleotides", "disodium 5-ribonucleotides", "i+g", "ins 635", "e635"],
+    "category": "flavour_enhancer",
+    "purpose": "Synergistic umami flavour booster combining IMP and GMP in instant noodles and namkeen",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Allows manufacturers to intensify savoury umami taste"],
+    "demerits": [
+      "Purine-derived additive metabolized to uric acid; marker of ultra-processed savoury snacks"
+    ],
+    "who_should_be_careful": [
+      "Individuals with gout or hyperuricemia and flavour-enhancer-sensitive consumers"
+    ],
+    "regulatory_notes": "Permitted under FSSAI GMP.",
+    "translations": {
+      "hi": {
+        "name": "डाइसोडियम राइबोन्यूक्लियोटाइड्स (635)",
+        "purpose": "नूडल्स व नमकीन में तीव्र उमामी स्वाद वर्धक"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "900",
+    "e_number": "E900",
+    "name": "Polydimethylsiloxane (Dimethylpolysiloxane)",
+    "aliases": ["polydimethylsiloxane", "dimethylpolysiloxane", "dmps", "ins 900", "e900"],
+    "category": "other",
+    "purpose": "Silicone anti-foaming agent in commercial frying oils, jams, and juices",
+    "concern_level": "low",
+    "evidence_strength": "moderate",
+    "merits": ["Prevents dangerous hot-oil spattering and foaming during deep frying"],
+    "demerits": ["Synthetic silicone polymer (unabsorbed); indicates deep-fried industrial oil"],
+    "who_should_be_careful": ["None at tiny regulatory trace levels (ADI 1.5 mg/kg bw/day)"],
+    "regulatory_notes": "Permitted in frying oils up to 10 ppm under FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "पॉलीडाइमिथाइलसिलोक्सेन (एंटी-फ़ोम)",
+        "purpose": "तलने वाले तेल में झाग रोकने वाला एजेंट"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "903",
+    "e_number": "E903",
+    "name": "Carnauba Wax",
+    "aliases": ["carnauba wax", "ins 903", "e903"],
+    "category": "other",
+    "purpose": "Plant-based palm-leaf wax giving glossy shine to coated candies, chocolates, and citrus fruit",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["100% plant-derived vegan glazing agent"],
+    "demerits": ["Indigestible wax coating passing unchanged"],
+    "who_should_be_careful": ["None at dietary levels"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA (ADI 7 mg/kg bw/day).",
+    "translations": {
+      "hi": {
+        "name": "कार्नाउबा वैक्स",
+        "purpose": "चॉकलेट व कैंडी पर पौधे-आधारित चमक परत"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "904",
+    "e_number": "E904",
+    "name": "Shellac",
+    "aliases": ["shellac", "confectioner glaze", "ins 904", "e904"],
+    "category": "other",
+    "purpose": "Resinous glaze secreted by lac insects used to shine chocolate-coated nuts and candies",
+    "concern_level": "low",
+    "evidence_strength": "moderate",
+    "merits": ["Forms moisture barrier keeping coated nuts crisp"],
+    "demerits": ["Insect-derived resin (important for strict vegan/vegetarian choices)"],
+    "who_should_be_careful": ["Vegans and strict vegetarians avoiding insect secretions"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA.",
+    "translations": {
+      "hi": {
+        "name": "शैलैक (लाख चमक)",
+        "purpose": "चॉकलेट कैंडी पर कीट-जनित चमकदार परत"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "928",
+    "e_number": "E928",
+    "name": "Benzoyl Peroxide",
+    "aliases": ["benzoyl peroxide", "ins 928", "e928"],
+    "category": "flour_treatment",
+    "purpose": "Flour bleaching agent used to make refined wheat flour look stark white",
+    "concern_level": "high",
+    "evidence_strength": "moderate",
+    "merits": ["None nutritionally (purely cosmetic whitening; oxidizes natural carotenoids)"],
+    "demerits": [
+      "Banned as a flour additive in the EU, UK, and China; destroys Vitamin E/carotenoids in flour"
+    ],
+    "who_should_be_careful": ["Consumers preferring unbleached flour"],
+    "regulatory_notes": "Disallowed in EU; check current FSSAI flour bleaching regulations (TODO: verify current FSSAI status).",
+    "translations": {
+      "hi": {
+        "name": "बेंज़ॉयल पेरोक्साइड",
+        "purpose": "मैदा सफ़ेद करने वाला ब्लीचिंग एजेंट (EU में प्रतिबंधित)"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "952",
+    "e_number": "E952",
+    "name": "Cyclamates (Cyclamic Acid)",
+    "aliases": ["cyclamate", "sodium cyclamate", "calcium cyclamate", "ins 952", "e952"],
+    "category": "sweetener",
+    "purpose": "Artificial sweetener 30–50x sweeter than sugar",
+    "concern_level": "high",
+    "evidence_strength": "strong",
+    "merits": ["Heat-stable non-caloric sweetener where allowed"],
+    "demerits": [
+      "Banned in the USA and not permitted under standard FSSAI sweetener approvals due to historical safety/metabolite concerns"
+    ],
+    "who_should_be_careful": ["Everyone in India/US jurisdictions where non-permitted"],
+    "regulatory_notes": "Not permitted in India (FSSAI) or USA (FDA); EFSA permits restricted drinks up to ADI 7 mg/kg bw/day.",
+    "translations": {
+      "hi": {
+        "name": "साइक्लामेट्स (952)",
+        "purpose": "कृत्रिम स्वीटनर (भारत व अमेरिका में अस्वीकृत)"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "968",
+    "e_number": "E968",
+    "name": "Erythritol",
+    "aliases": ["erythritol", "ins 968", "e968"],
+    "category": "sweetener",
+    "purpose": "Zero-calorie fermented polyol sweetener (~70% as sweet as sucrose) in keto/sugar-free foods",
+    "concern_level": "moderate",
+    "evidence_strength": "moderate",
+    "merits": ["Zero glycemic index and better GI tolerance than sorbitol/maltitol"],
+    "demerits": [
+      "Recent 2023–2024 observational and mechanistic studies flagged possible platelet/thrombosis associations at high blood levels under ongoing EFSA review"
+    ],
+    "who_should_be_careful": [
+      "People with high cardiovascular risk consuming frequent large doses"
+    ],
+    "regulatory_notes": "Permitted under FSSAI and EFSA; re-evaluation ongoing.",
+    "translations": {
+      "hi": {
+        "name": "एरिथ्रिटॉल",
+        "purpose": "लगभग शून्य-कैलोरी किण्वित स्वीटनर"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
+  },
+  {
+    "ins": "1422",
+    "e_number": "E1422",
+    "name": "Acetylated Distarch Adipate",
+    "aliases": ["acetylated distarch adipate", "modified starch 1422", "ins 1422", "e1422"],
+    "category": "stabilizer_thickener",
+    "purpose": "Cross-linked modified starch withstanding freeze-thaw cycles and acidic sauces",
+    "concern_level": "low",
+    "evidence_strength": "strong",
+    "merits": ["Prevents water weeping in ketchups, yogurts, and gravies"],
+    "demerits": ["Ultra-processed refined starch marker digesting like starch"],
+    "who_should_be_careful": ["Diabetes patients counting rapidly digestible carbs"],
+    "regulatory_notes": "Permitted by FSSAI and EFSA at GMP.",
+    "translations": {
+      "hi": {
+        "name": "संशोधित स्टार्च (INS 1422)",
+        "purpose": "सॉस व दही में गाढ़ापन और स्थिरता रखने वाला स्टार्च"
+      }
+    },
+    "sources": [
+      {
+        "title": "EFSA Food Additives Re-evaluation Database",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/food-additives",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "FSSAI Food Products Standards and Food Additives Regulations",
+        "url": "https://www.fssai.gov.in/cms/food-safety-and-standards-regulations.php",
+        "retrieved": "2026-12-12"
+      },
+      {
+        "title": "WHO / FAO JECFA Food Additives Database",
+        "url": "https://apps.who.int/food-additives-contaminants-jecfa-database/",
+        "retrieved": "2026-12-12"
+      }
+    ],
+    "last_reviewed": "2026-12-12"
   }
 ]

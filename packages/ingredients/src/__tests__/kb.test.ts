@@ -29,9 +29,17 @@ describe('Knowledge Base integrity & citation checks', () => {
     ).not.toThrow();
   });
 
-  it('meets Phase 2 seed coverage (>= 50 additives and >= 75 ingredients)', () => {
-    expect(additives.length).toBeGreaterThanOrEqual(50);
-    expect(ingredients.length).toBeGreaterThanOrEqual(75);
+  it('meets Phase 9 KB coverage (>= 100 additives and >= 150 ingredients with Hindi translations)', () => {
+    expect(additives.length).toBeGreaterThanOrEqual(100);
+    expect(ingredients.length).toBeGreaterThanOrEqual(150);
+    expect(
+      additives.every((a) => Boolean(a.translations?.hi?.name && a.translations?.hi?.purpose)),
+    ).toBe(true);
+    expect(
+      ingredients.every((i) =>
+        Boolean(i.translations?.hi?.canonical_name && i.translations?.hi?.summary),
+      ),
+    ).toBe(true);
   });
 
   it('ensures every additive and ingredient entry has cited sources and last_reviewed date', () => {
