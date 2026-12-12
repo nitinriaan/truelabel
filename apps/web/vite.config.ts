@@ -86,9 +86,31 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        globIgnores: [
+          '**/zxing-worker*',
+          '**/kb-worker*',
+          '**/esm-*',
+          '**/_virtual_truelabel-kb*',
+          '**/dist-*',
+        ],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
+          {
+            urlPattern: ({ url, request }) =>
+              request.method === 'GET' && url.pathname.startsWith('/assets/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'truelabel-lazy-assets-v1',
+              expiration: {
+                maxEntries: 60,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
           {
             urlPattern: ({ url, request }) =>
               request.method === 'GET' && url.pathname.startsWith('/api/v1/product/'),
@@ -109,11 +131,42 @@ export default defineConfig({
       },
     }),
   ],
+  worker: {
+    format: 'es',
+    plugins: () => [truelabelKbPlugin()],
+  },
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+        experimentalMinChunkSize: 20_000,
+        manualChunks(id) {
+          if (
+            id.includes('/node_modules/react/') ||
+            id.includes('\\node_modules\\react\\') ||
+            id.includes('/node_modules/react-dom/') ||
+            id.includes('\\node_modules\\react-dom\\') ||
+            id.includes('/node_modules/scheduler/') ||
+            id.includes('\\node_modules\\scheduler\\') ||
+            id.includes('/node_modules/react-router') ||
+            id.includes('\\node_modules\\react-router')
+          ) {
+            return 'vendor-react';
+          }
+          if (
+            id.includes('/node_modules/i18next') ||
+            id.includes('\\node_modules\\i18next') ||
+            id.includes('/node_modules/react-i18next') ||
+            id.includes('\\node_modules\\react-i18next')
+          ) {
+            return 'vendor-i18n';
+          }
+          if (
+            id.includes('/node_modules/lucide-react/') ||
+            id.includes('\\node_modules\\lucide-react\\')
+          ) {
+            return 'vendor-icons';
+          }
+          return undefined;
         },
       },
     },

@@ -1,7 +1,8 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { existsSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { basename, dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gzipSync } from 'node:zlib';
 import type { Plugin, PreviewServer, ViteDevServer } from 'vite';
 
 const THIS_DIR = dirname(fileURLToPath(import.meta.url));
@@ -97,6 +98,55 @@ async function mountApiMiddleware(
   });
 }
 
+function mountStaticGzipPreview(middlewares: PreviewServer['middlewares'], webRoot: string) {
+  const distAssetsDir = resolve(webRoot, 'dist', 'assets');
+  const mimeByExt: Record<string, string> = {
+    '.js': 'application/javascript; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+  };
+  const cache = new Map<string, { gzip: Buffer; mime: string }>();
+
+  middlewares.use((req: IncomingMessage, res: ServerResponse, next: () => void) => {
+    const urlPath = (req.url ?? '').split('?')[0] ?? '';
+    const acceptEncoding = String(req.headers['accept-encoding'] ?? '');
+    if (
+      req.method !== 'GET' ||
+      !acceptEncoding.includes('gzip') ||
+      !urlPath.startsWith('/assets/')
+    ) {
+      next();
+      return;
+    }
+
+    const fileName = basename(urlPath);
+    const ext = extname(fileName).toLowerCase();
+    const mime = mimeByExt[ext];
+    if (!mime) {
+      next();
+      return;
+    }
+
+    let entry = cache.get(fileName);
+    if (!entry) {
+      const fullPath = resolve(distAssetsDir, fileName);
+      if (!existsSync(fullPath)) {
+        next();
+        return;
+      }
+      entry = { gzip: gzipSync(readFileSync(fullPath)), mime };
+      cache.set(fileName, entry);
+    }
+
+    res.statusCode = 200;
+    res.setHeader('content-type', entry.mime);
+    res.setHeader('content-encoding', 'gzip');
+    res.setHeader('vary', 'Accept-Encoding');
+    res.setHeader('cache-control', 'public, max-age=31536000, immutable');
+    res.setHeader('content-length', String(entry.gzip.length));
+    res.end(entry.gzip);
+  });
+}
+
 /**
  * Serves `/api/v1/*` inside Vite dev and preview servers so mobile HTTPS tunnels
  * and Playwright tests work against one origin with real scoring + OFF lookups.
@@ -108,6 +158,7 @@ export function truelabelApiPlugin(): Plugin {
       await mountApiMiddleware(server.middlewares);
     },
     async configurePreviewServer(server) {
+      mountStaticGzipPreview(server.middlewares, server.config.root);
       await mountApiMiddleware(server.middlewares);
     },
   };

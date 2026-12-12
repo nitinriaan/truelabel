@@ -192,7 +192,7 @@ export function BarcodeScannerView({ onBarcodeDetected }: BarcodeScannerViewProp
 
           {status === 'starting' && cameraActive && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/90 p-6 text-center text-slate-200">
-              <Camera className="h-8 w-8 animate-pulse text-teal-300" aria-hidden="true" />
+              <Camera className="h-8 w-8 text-teal-300" aria-hidden="true" />
               <p className="text-sm font-medium">{t('scanner.starting')}</p>
             </div>
           )}

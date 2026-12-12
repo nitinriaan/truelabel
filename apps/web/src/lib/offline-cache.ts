@@ -134,6 +134,20 @@ export type ProductFetchOutcome =
       message: string;
     };
 
+const inFlightProductFetches = new Map<string, Promise<ProductFetchOutcome>>();
+
+export function prefetchProduct(rawBarcode: string): Promise<ProductFetchOutcome> | null {
+  const normalized = normalizeBarcode(rawBarcode);
+  if (!normalized) return null;
+  const existing = inFlightProductFetches.get(normalized);
+  if (existing) return existing;
+  const promise = fetchProductWithOfflineFallback(normalized).finally(() => {
+    inFlightProductFetches.delete(normalized);
+  });
+  inFlightProductFetches.set(normalized, promise);
+  return promise;
+}
+
 export async function fetchProductWithOfflineFallback(
   rawBarcode: string,
   options: {
@@ -144,6 +158,11 @@ export async function fetchProductWithOfflineFallback(
   const normalized = normalizeBarcode(rawBarcode);
   if (!normalized) {
     return { status: 'invalid_barcode', barcode: rawBarcode };
+  }
+
+  if (!options.fetchImpl && !options.cache) {
+    const existing = inFlightProductFetches.get(normalized);
+    if (existing) return existing;
   }
 
   const fetchFn = options.fetchImpl ?? globalThis.fetch.bind(globalThis);
