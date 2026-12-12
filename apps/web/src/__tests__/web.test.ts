@@ -11,6 +11,12 @@ import {
   OfflineProductCache,
 } from '../lib/offline-cache.js';
 import { buildLocalDataExport, clearAllLocalUserData } from '../lib/account-sync.js';
+import {
+  localizeAlternativeReason,
+  localizeClaimVerdict,
+  localizeIngredientWarningBanner,
+  localizeScoringNote,
+} from '../lib/localize-results.js';
 import { parseSentryDsn, sanitizeTelemetryPayload } from '../lib/monitoring.js';
 import { evaluatePersonalizedWarnings, type WarningCondition } from '../lib/personalization.js';
 import {
@@ -512,5 +518,32 @@ describe('Phase 6 user profile store and personalization warnings', () => {
       headers: { authorization: '[Filtered]' },
       tags: { screen: 'product' },
     });
+  });
+
+  it('localizes personalized warnings and computed scoring/claims phrases into Hindi', () => {
+    const product = makeSampleResponse('8901000000005');
+    product.score.trafficLights.sugars = { value: 26, level: 'red', perServing: 6.5, pctDaily: 13 };
+    product.score.trafficLights.salt = { value: 1.8, level: 'red', perServing: 0.45, pctDaily: 9 };
+    const profile = createEmptyProfile();
+    profile.conditions.diabetes = true;
+    profile.conditions.hypertension = true;
+    profile.conditions.pregnancy = true;
+    profile.allergies = ['milk'];
+
+    const hiWarnings = evaluatePersonalizedWarnings(product, profile, null, 'hi');
+    expect(hiWarnings.some((w) => /एलर्जी चेतावनी/.test(w.title))).toBe(true);
+    expect(hiWarnings.some((w) => /शक्कर व ग्लाइसेमिक सावधानी/.test(w.title))).toBe(true);
+    expect(hiWarnings.some((w) => /सोडियम सावधानी/.test(w.title))).toBe(true);
+    expect(hiWarnings.some((w) => /डॉक्टर से सलाह/.test(w.disclaimer ?? ''))).toBe(true);
+
+    expect(localizeScoringNote('Zero calories and zero added sugars', 'hi')).toBe(
+      'शून्य कैलोरी और शून्य अतिरिक्त शक्कर',
+    );
+    expect(localizeScoringNote('High sugar (26 g/100 g)', 'hi')).toBe('अधिक शक्कर (26 g/100 g)');
+    expect(localizeIngredientWarningBanner('Contains palm oil', 'hi')).toBe(
+      'पाम ऑयल (संतृप्त वसा) मौजूद',
+    );
+    expect(localizeAlternativeReason('+1.5★ higher, Grade A', 'hi')).toBe('+1.5★ अधिक, ग्रेड A');
+    expect(localizeClaimVerdict('misleading', 'hi')).toBe('भ्रामक दावा');
   });
 });

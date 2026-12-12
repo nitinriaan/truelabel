@@ -72,7 +72,9 @@ export function evaluatePersonalizedWarnings(
   data: ProductApiResponse,
   profile: UserHealthProfile,
   analysis: IngredientAnalysisResult | null = null,
+  locale: 'en' | 'hi' = 'en',
 ): PersonalizedWarning[] {
+  const hi = locale === 'hi';
   const warnings: PersonalizedWarning[] = [];
   const nutrition = data.product.nutritionPer100g;
   const tl = data.score.trafficLights;
@@ -101,18 +103,22 @@ export function evaluatePersonalizedWarnings(
     }
 
     if (matched.length > 0) {
+      const joined = matched.join(', ');
       warnings.push({
         id: 'allergies-match',
         condition: 'allergies',
         severity: 'high',
-        title: `Allergen alert: contains or may contain ${matched.join(', ')}`,
-        detail:
-          'Matched against your saved allergens in product allergen tags, ingredients, or "may contain" statements. Verify the physical wrapper before eating.',
+        title: hi
+          ? `एलर्जी चेतावनी: इसमें ${joined} मौजूद या संभावित है`
+          : `Allergen alert: contains or may contain ${joined}`,
+        detail: hi
+          ? 'यह आपकी सहेजी एलर्जी सूची से उत्पाद एलर्जी टैग, सामग्री या “may contain” कथन में मिला है। खाने से पहले पैकेट अवश्य जांचें।'
+          : 'Matched against your saved allergens in product allergen tags, ingredients, or "may contain" statements. Verify the physical wrapper before eating.',
         evidence:
           [...data.product.allergens, ...(analysis?.mayContainAllergens ?? [])]
             .filter(Boolean)
             .slice(0, 5)
-            .join(', ') || `Matched text: ${matched.join(', ')}`,
+            .join(', ') || (hi ? `मिला शब्द: ${joined}` : `Matched text: ${joined}`),
       });
     }
   }
@@ -131,22 +137,32 @@ export function evaluatePersonalizedWarnings(
         id: 'diabetes-sugars',
         condition: 'diabetes',
         severity: sugarLevel === 'red' ? 'high' : 'caution',
-        title: `Sugars & glycemic watch (${tl.sugars.value.toFixed(1)} g sugars/100g)`,
-        detail:
-          'This product contains notable sugars or fast-digesting sugar/starch ingredients that can raise blood glucose quickly.',
+        title: hi
+          ? `शक्कर व ग्लाइसेमिक सावधानी (${tl.sugars.value.toFixed(1)} ग्रा शक्कर/100g)`
+          : `Sugars & glycemic watch (${tl.sugars.value.toFixed(1)} g sugars/100g)`,
+        detail: hi
+          ? 'इस उत्पाद में उल्लेखनीय शक्कर या तेज़ी से पचने वाले मीठे/स्टार्च घटक हैं जो ब्लड शुगर बढ़ा सकते हैं।'
+          : 'This product contains notable sugars or fast-digesting sugar/starch ingredients that can raise blood glucose quickly.',
         evidence:
           data.ingredientSummary.sugarWarnings.join(' · ') ||
-          `Traffic light: ${tl.sugars.level.toUpperCase()} (${tl.sugars.value.toFixed(1)} g/100g)`,
+          (hi
+            ? `शक्कर ट्रैफ़िक लाइट: ${tl.sugars.value.toFixed(1)} g/100g`
+            : `Traffic light: ${tl.sugars.level.toUpperCase()} (${tl.sugars.value.toFixed(1)} g/100g)`),
       });
     } else if (hasRefinedFlour) {
       warnings.push({
         id: 'diabetes-refined-carbs',
         condition: 'diabetes',
         severity: 'caution',
-        title: 'Refined carbohydrate / high-glycemic ingredients present',
-        detail:
-          'Contains refined flour (maida) or rapidly absorbed starch derivatives despite modest total sugars.',
-        evidence: 'Detected maida / maltodextrin / syrup in ingredient list.',
+        title: hi
+          ? 'रिफ़ाइंड कार्बोहाइड्रेट / मैदा मौजूद'
+          : 'Refined carbohydrate / high-glycemic ingredients present',
+        detail: hi
+          ? 'कुल शक्कर कम दिखने के बावजूद इसमें मैदा, माल्टोडेक्सट्रिन या तेज़ी से पचने वाले स्टार्च मौजूद हैं।'
+          : 'Contains refined flour (maida) or rapidly absorbed starch derivatives despite modest total sugars.',
+        evidence: hi
+          ? 'सामग्री सूची में मैदा / माल्टोडेक्सट्रिन / सिरप मिला।'
+          : 'Detected maida / maltodextrin / syrup in ingredient list.',
       });
     }
 
@@ -159,9 +175,10 @@ export function evaluatePersonalizedWarnings(
         id: 'diabetes-sweeteners',
         condition: 'diabetes',
         severity: 'info',
-        title: 'Non-nutritive sweetener note',
-        detail:
-          'Uses non-sugar sweeteners instead of sucrose; check overall carbohydrate load separately.',
+        title: hi ? 'गैर-शक्कर स्वीटनर टिप्पणी' : 'Non-nutritive sweetener note',
+        detail: hi
+          ? 'इसमें चीनी के बजाय स्वीटनर का उपयोग हुआ है; कुल कार्बोहाइड्रेट मात्रा अलग से जांचें।'
+          : 'Uses non-sugar sweeteners instead of sucrose; check overall carbohydrate load separately.',
         evidence: sweetenerNames,
       });
     }
@@ -180,21 +197,30 @@ export function evaluatePersonalizedWarnings(
         id: 'hypertension-sodium',
         condition: 'hypertension',
         severity: saltLevel === 'red' ? 'high' : 'caution',
-        title: `Sodium watch (${tl.salt.value.toFixed(2)} g salt/100g)`,
-        detail:
-          'High or moderate sodium adds significantly to daily blood-pressure sodium budgets (FSSAI 2,000 mg/day benchmark).',
+        title: hi
+          ? `सोडियम सावधानी (${tl.salt.value.toFixed(2)} ग्रा नमक/100g)`
+          : `Sodium watch (${tl.salt.value.toFixed(2)} g salt/100g)`,
+        detail: hi
+          ? 'मध्यम या उच्च नमक रक्तचाप बढ़ा सकता है (FSSAI दैनिक सीमा: 2,000 मिग्रा सोडियम)।'
+          : 'High or moderate sodium adds significantly to daily blood-pressure sodium budgets (FSSAI 2,000 mg/day benchmark).',
         evidence:
           [
-            typeof sodiumMg === 'number' ? `${Math.round(sodiumMg)} mg sodium/100g` : null,
+            typeof sodiumMg === 'number'
+              ? hi
+                ? `${Math.round(sodiumMg)} मिग्रा सोडियम/100g`
+                : `${Math.round(sodiumMg)} mg sodium/100g`
+              : null,
             typeof tl.salt.pctDaily === 'number'
-              ? `${tl.salt.pctDaily}% daily limit per serving`
+              ? hi
+                ? `दैनिक सीमा का ${tl.salt.pctDaily}% प्रति सर्विंग`
+                : `${tl.salt.pctDaily}% daily limit per serving`
               : null,
             sodiumAdditives.length > 0
-              ? `Sodium additives: ${sodiumAdditives.map((a) => a.name).join(', ')}`
+              ? `${hi ? 'सोडियम योजक' : 'Sodium additives'}: ${sodiumAdditives.map((a) => a.name).join(', ')}`
               : null,
           ]
             .filter(Boolean)
-            .join(' · ') || `Salt traffic light: ${saltLevel}`,
+            .join(' · ') || `${hi ? 'नमक स्तर' : 'Salt traffic light'}: ${saltLevel}`,
       });
     }
   }
@@ -213,18 +239,24 @@ export function evaluatePersonalizedWarnings(
         id: 'cholesterol-fats',
         condition: 'highCholesterol',
         severity: satLevel === 'red' || hasTransRisk ? 'high' : 'caution',
-        title: `Saturated / trans-fat watch (${tl.saturatedFat.value.toFixed(1)} g sat fat/100g)`,
-        detail:
-          'Saturated fat, palm oil, hydrogenated fat (vanaspati), and trans fats elevate LDL cholesterol.',
+        title: hi
+          ? `संतृप्त / ट्रांस-फ़ैट सावधानी (${tl.saturatedFat.value.toFixed(1)} ग्रा/100g)`
+          : `Saturated / trans-fat watch (${tl.saturatedFat.value.toFixed(1)} g sat fat/100g)`,
+        detail: hi
+          ? 'संतृप्त वसा, पाम ऑयल, वनस्पति और ट्रांस फ़ैट LDL कोलेस्ट्रॉल बढ़ाते हैं।'
+          : 'Saturated fat, palm oil, hydrogenated fat (vanaspati), and trans fats elevate LDL cholesterol.',
         evidence:
           [
             data.ingredientSummary.fatWarnings.join(' · '),
             typeof nutrition?.transFatG === 'number' && nutrition.transFatG > 0
-              ? `Trans fat: ${nutrition.transFatG} g/100g`
+              ? `${hi ? 'ट्रांस फ़ैट' : 'Trans fat'}: ${nutrition.transFatG} g/100g`
               : null,
           ]
             .filter(Boolean)
-            .join(' · ') || `Saturated fat light: ${satLevel.toUpperCase()}`,
+            .join(' · ') ||
+          (hi
+            ? `संतृप्त वसा स्तर: ${satLevel.toUpperCase()}`
+            : `Saturated fat light: ${satLevel.toUpperCase()}`),
       });
     }
   }
@@ -242,30 +274,39 @@ export function evaluatePersonalizedWarnings(
         id: 'kidney-additives',
         condition: 'kidneyDisease',
         severity: 'high',
-        title: 'Phosphate / potassium additive or high-sodium alert',
-        detail:
-          'Inorganic phosphate/potassium additives and high sodium require caution for reduced kidney clearance.',
+        title: hi
+          ? 'फ़ॉस्फ़ेट / पोटैशियम योजक या उच्च नमक चेतावनी'
+          : 'Phosphate / potassium additive or high-sodium alert',
+        detail: hi
+          ? 'अकार्बनिक फ़ॉस्फ़ेट/पोटैशियम एडिटिव्स और उच्च सोडियम किडनी पर दबाव डाल सकते हैं।'
+          : 'Inorganic phosphate/potassium additives and high sodium require caution for reduced kidney clearance.',
         evidence: [
           kidneyAdditives.length > 0
-            ? `Matched additives: ${kidneyAdditives.map((a) => `INS ${a.ins} (${a.name})`).join(', ')}`
+            ? `${hi ? 'मिले योजक' : 'Matched additives'}: ${kidneyAdditives.map((a) => `INS ${a.ins} (${a.name})`).join(', ')}`
             : null,
-          highSodium ? `High salt: ${tl.salt.value.toFixed(2)} g/100g` : null,
+          highSodium ? `${hi ? 'उच्च नमक' : 'High salt'}: ${tl.salt.value.toFixed(2)} g/100g` : null,
         ]
           .filter(Boolean)
           .join(' · '),
-        disclaimer:
-          'Clinician / nephrologist guidance recommended before consuming phosphate or potassium additives.',
+        disclaimer: hi
+          ? 'फ़ॉस्फ़ेट या पोटैशियम युक्त खाद्य पदार्थ लेने से पहले अपने डॉक्टर / नेफ़्रोलॉजिस्ट से सलाह लें।'
+          : 'Clinician / nephrologist guidance recommended before consuming phosphate or potassium additives.',
       });
     } else {
       warnings.push({
         id: 'kidney-baseline',
         condition: 'kidneyDisease',
         severity: 'info',
-        title: 'Kidney profile active',
-        detail:
-          'No explicit phosphate/potassium INS additives were matched, though potassium is rarely listed on Indian nutrition panels.',
-        evidence: 'Checked against known phosphate/potassium INS codes and sodium.',
-        disclaimer: 'Always follow your clinician or renal dietitian guidance.',
+        title: hi ? 'किडनी प्रोफ़ाइल सक्रिय' : 'Kidney profile active',
+        detail: hi
+          ? 'कोई स्पष्ट फ़ॉस्फ़ेट/पोटैशियम INS कोड नहीं मिला, हालांकि भारतीय पैकेटों पर पोटैशियम प्रायः छपा नहीं होता।'
+          : 'No explicit phosphate/potassium INS additives were matched, though potassium is rarely listed on Indian nutrition panels.',
+        evidence: hi
+          ? 'ज्ञात फ़ॉस्फ़ेट/पोटैशियम INS कोड और सोडियम की जांच की गई।'
+          : 'Checked against known phosphate/potassium INS codes and sodium.',
+        disclaimer: hi
+          ? 'हमेशा अपने डॉक्टर या रीनल डायटीशियन के निर्देशों का पालन करें।'
+          : 'Always follow your clinician or renal dietitian guidance.',
       });
     }
   }
@@ -285,16 +326,17 @@ export function evaluatePersonalizedWarnings(
         id: 'celiac-gluten',
         condition: 'celiac',
         severity: 'high',
-        title: 'Gluten / wheat source detected',
-        detail:
-          'Contains wheat, maida, atta, barley, malt, rye, or may-contain gluten traces unsuitable for celiac disease.',
+        title: hi ? 'ग्लूटेन / गेहूं स्रोत मिला' : 'Gluten / wheat source detected',
+        detail: hi
+          ? 'इसमें गेहूं, मैदा, आटा, जौ, माल्ट या ग्लूटेन के संभावित अंश हैं जो सीलिएक में असुरक्षित हैं।'
+          : 'Contains wheat, maida, atta, barley, malt, rye, or may-contain gluten traces unsuitable for celiac disease.',
         evidence:
           matchedIngs
             .map((i) => i.raw)
             .slice(0, 4)
             .join(', ') ||
           data.product.allergens.join(', ') ||
-          'Gluten/wheat keyword found in ingredients',
+          (hi ? 'सामग्री में ग्लूटेन/गेहूं शब्द मिला' : 'Gluten/wheat keyword found in ingredients'),
       });
     }
   }
@@ -312,15 +354,22 @@ export function evaluatePersonalizedWarnings(
         id: 'children-watch',
         condition: 'children',
         severity: hyperColours.length > 0 || hasCaffeine ? 'high' : 'caution',
-        title: 'Children nutrition & additive notice',
-        detail:
-          'Flags synthetic colours linked to hyperactivity (Southampton Six), caffeine sources, or high free sugars.',
+        title: hi ? 'बच्चों के लिए पोषण व योजक चेतावनी' : 'Children nutrition & additive notice',
+        detail: hi
+          ? 'बच्चों में अतिसक्रियता से जुड़े कृत्रिम रंग (Southampton Six), कैफ़ीन या अत्यधिक शक्कर की जांच।'
+          : 'Flags synthetic colours linked to hyperactivity (Southampton Six), caffeine sources, or high free sugars.',
         evidence: [
           hyperColours.length > 0
-            ? `Synthetic colours: ${hyperColours.map((a) => `INS ${a.ins} (${a.name})`).join(', ')}`
+            ? `${hi ? 'कृत्रिम रंग' : 'Synthetic colours'}: ${hyperColours.map((a) => `INS ${a.ins} (${a.name})`).join(', ')}`
             : null,
-          hasCaffeine ? 'Contains caffeine / cola ingredients' : null,
-          highSugar ? `High sugar (${tl.sugars.value.toFixed(1)} g/100g)` : null,
+          hasCaffeine
+            ? hi
+              ? 'कैफ़ीन / कोला घटक मौजूद'
+              : 'Contains caffeine / cola ingredients'
+            : null,
+          highSugar
+            ? `${hi ? 'अधिक शक्कर' : 'High sugar'} (${tl.sugars.value.toFixed(1)} g/100g)`
+            : null,
         ]
           .filter(Boolean)
           .join(' · '),
@@ -334,11 +383,18 @@ export function evaluatePersonalizedWarnings(
         severity: profile.childAgeBand === 'toddler' ? 'caution' : 'info',
         title:
           profile.childAgeBand === 'toddler'
-            ? 'Choking caution for toddlers (<4 yrs)'
-            : 'Texture note for young children',
-        detail:
-          'Whole nuts, hard candies, or chewy foods may pose a choking hazard for children under 4.',
-        evidence: 'Texture keywords matched in product name or ingredient list.',
+            ? hi
+              ? 'छोटे बच्चों (<4 वर्ष) के लिए गले में अटकने की चेतावनी'
+              : 'Choking caution for toddlers (<4 yrs)'
+            : hi
+              ? 'छोटे बच्चों के लिए बनावट टिप्पणी'
+              : 'Texture note for young children',
+        detail: hi
+          ? 'साबुत मेवे, कठोर टॉफ़ी या चबाने योग्य टुकड़े 4 वर्ष से कम उम्र के बच्चों के गले में अटक सकते हैं।'
+          : 'Whole nuts, hard candies, or chewy foods may pose a choking hazard for toddlers under 4.',
+        evidence: hi
+          ? 'नाम या सामग्री में कठोर/साबुत बनावट शब्द मिले।'
+          : 'Texture keywords matched in product name or ingredient list.',
       });
     }
   }
@@ -354,23 +410,37 @@ export function evaluatePersonalizedWarnings(
       severity: hasCaffeine || sensitiveAdditives.length > 0 ? 'caution' : 'info',
       title:
         hasCaffeine || sensitiveAdditives.length > 0
-          ? 'Pregnancy caution: caffeine or sensitive additive matched'
-          : 'Pregnancy reminder',
+          ? hi
+            ? 'गर्भावस्था सावधानी: कैफ़ीन या संवेदनशील योजक मिला'
+            : 'Pregnancy caution: caffeine or sensitive additive matched'
+          : hi
+            ? 'गर्भावस्था अनुस्मारक'
+            : 'Pregnancy reminder',
       detail:
         hasCaffeine || sensitiveAdditives.length > 0
-          ? 'Detected caffeine-containing ingredients or additives requiring moderation during pregnancy.'
-          : 'No specific high-risk pregnancy trigger additives were matched in available text.',
+          ? hi
+            ? 'कैफ़ीन या ऐसे योजक मिले हैं जिनकी गर्भावस्था में सीमित मात्रा रखनी चाहिए।'
+            : 'Detected caffeine-containing ingredients or additives requiring moderation during pregnancy.'
+          : hi
+            ? 'उपलब्ध पाठ में कोई विशेष उच्च-जोखिम योजक नहीं मिला।'
+            : 'No specific high-risk pregnancy trigger additives were matched in available text.',
       evidence:
         [
-          hasCaffeine ? 'Caffeine / coffee ingredient present' : null,
+          hasCaffeine
+            ? hi
+              ? 'कैफ़ीन / कॉफ़ी घटक मौजूद'
+              : 'Caffeine / coffee ingredient present'
+            : null,
           sensitiveAdditives.length > 0
             ? sensitiveAdditives.map((a) => `INS ${a.ins} (${a.name})`).join(', ')
             : null,
         ]
           .filter(Boolean)
-          .join(' · ') || 'Review full ingredient panel on physical label.',
-      disclaimer:
-        'Consult your doctor or obstetrician regarding dietary suitability during pregnancy.',
+          .join(' · ') ||
+        (hi ? 'पैकेट की पूरी सामग्री सूची जांचें।' : 'Review full ingredient panel on physical label.'),
+      disclaimer: hi
+        ? 'गर्भावस्था के दौरान आहार उपयुक्तता के लिए अपने डॉक्टर से सलाह लें।'
+        : 'Consult your doctor or obstetrician regarding dietary suitability during pregnancy.',
     });
   }
 

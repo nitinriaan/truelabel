@@ -11,7 +11,7 @@ import {
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
-import { LOCALE_METADATA, SUPPORTED_LOCALES, type SupportedLocale } from '@truelabel/i18n';
+import { LOCALE_METADATA, SUPPORTED_LOCALES, type SupportedLocale } from '@truelabel/i18n/lite';
 import { changeAppLocale } from './lib/i18n.js';
 import { ScanPage } from './pages/ScanPage.js';
 
@@ -43,8 +43,8 @@ const ScanLabelPage = lazy(() =>
 function PageFallback() {
   return (
     <div aria-busy="true" className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5">
-      <div className="h-6 w-1/2 animate-pulse rounded-lg bg-slate-200" />
-      <div className="h-24 animate-pulse rounded-2xl bg-slate-100" />
+      <div className="h-6 w-1/2 rounded-lg bg-slate-200" />
+      <div className="h-24 rounded-2xl bg-slate-100" />
     </div>
   );
 }
@@ -71,7 +71,7 @@ export function App() {
   return (
     <BrowserRouter>
       <div className="flex min-h-dvh flex-col bg-slate-50 text-slate-900">
-        <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
           <div className="mx-auto flex h-14 max-w-2xl items-center justify-between px-4">
             <NavLink to="/" className="flex items-center gap-2 font-extrabold text-teal-800">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-teal-700 text-white">

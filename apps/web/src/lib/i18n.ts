@@ -1,10 +1,11 @@
 import {
+  defaultEnResource,
+  loadLocaleBundle,
   LOCALE_METADATA,
   LOCALE_STORAGE_KEY,
   normalizeSupportedLocale,
-  resources,
   type SupportedLocale,
-} from '@truelabel/i18n';
+} from '@truelabel/i18n/lite';
 import i18next, { type i18n as I18nInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { loadUserProfile, saveUserProfile } from './profile-store.js';
@@ -32,15 +33,33 @@ export function applyDocumentLocale(locale: SupportedLocale): void {
 const initialLocale = getInitialAppLocale();
 export const appI18n: I18nInstance = i18next.createInstance();
 void appI18n.use(initReactI18next).init({
-  lng: initialLocale,
+  lng: 'en',
   fallbackLng: 'en',
   ns: ['common'],
   defaultNS: 'common',
-  resources,
+  resources: {
+    en: { common: defaultEnResource },
+  },
   interpolation: {
     escapeValue: false,
   },
 });
+
+export async function ensureLocaleLoaded(locale: SupportedLocale): Promise<void> {
+  if (locale === 'en' || appI18n.hasResourceBundle(locale, 'common')) return;
+  const bundle = await loadLocaleBundle(locale);
+  appI18n.addResourceBundle(locale, 'common', bundle, true, true);
+}
+
+export async function initInitialAppLocale(): Promise<SupportedLocale> {
+  if (initialLocale !== 'en') {
+    await ensureLocaleLoaded(initialLocale);
+    await appI18n.changeLanguage(initialLocale);
+  }
+  applyDocumentLocale(initialLocale);
+  return initialLocale;
+}
+
 applyDocumentLocale(initialLocale);
 
 export async function changeAppLocale(locale: SupportedLocale): Promise<void> {
@@ -51,6 +70,7 @@ export async function changeAppLocale(locale: SupportedLocale): Promise<void> {
       // Ignore storage quota errors cleanly.
     }
   }
+  await ensureLocaleLoaded(locale);
   applyDocumentLocale(locale);
   const currentProfile = loadUserProfile();
   if (currentProfile.language !== locale) {

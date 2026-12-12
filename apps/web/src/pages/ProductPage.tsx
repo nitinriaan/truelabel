@@ -31,9 +31,15 @@ import {
   StarRatingDisplay,
   TrafficLightGrid,
 } from '../components/ScoreBadges.js';
-import { recordCloudScan } from '../lib/account-sync.js';
 import { fetchAlternatives } from '../lib/api-client.js';
+import { isSupabaseAuthConfigured } from '../lib/auth-client.js';
 import { analyzeIngredientsInBrowser } from '../lib/kb-browser.js';
+import {
+  localizeAlternativeReason,
+  localizeClaimVerdict,
+  localizeIngredientWarningBanner,
+  localizeScoringNote,
+} from '../lib/localize-results.js';
 import { fetchProductWithOfflineFallback, type ProductFetchOutcome } from '../lib/offline-cache.js';
 import { evaluatePersonalizedWarnings } from '../lib/personalization.js';
 import { countActiveProfileRules, loadUserProfile } from '../lib/profile-store.js';
@@ -165,30 +171,24 @@ export function ProductPage() {
       setOutcome(result);
 
       if (result.status === 'ok') {
-        void recordCloudScan(result.data);
-        setAlternativesLoading(true);
-        const [alts] = await Promise.all([fetchAlternatives(result.data.product.barcode)]);
+        if (isSupabaseAuthConfigured()) {
+          void import('../lib/account-sync.js').then(({ recordCloudScan }) =>
+            recordCloudScan(result.data),
+          );
+        }
+        setAlternatives(null);
+        // Kick off off-thread Web Worker KB analysis in parallel with alternatives lookup.
+        const kbPromise = analyzeIngredientsInBrowser(result.data.product.ingredientsText).catch(
+          () => null,
+        );
+        const [alts, parsedResult] = await Promise.all([
+          fetchAlternatives(result.data.product.barcode),
+          kbPromise,
+        ]);
         if (!active) return;
         setAlternatives(alts);
         setAlternativesLoading(false);
-
-        // Defer client-side KB indexing cleanly until after initial paint & interactive window.
-        window.setTimeout(() => {
-          if (!active) return;
-          const runKb = () => {
-            if (!active) return;
-            void analyzeIngredientsInBrowser(result.data.product.ingredientsText)
-              .then((parsedResult) => {
-                if (active) setIngredientAnalysis(parsedResult);
-              })
-              .catch(() => null);
-          };
-          if (typeof window.requestIdleCallback === 'function') {
-            window.requestIdleCallback(runKb, { timeout: 1500 });
-          } else {
-            runKb();
-          }
-        }, 900);
+        setIngredientAnalysis(parsedResult);
       }
     });
 
@@ -199,8 +199,8 @@ export function ProductPage() {
 
   const personalizedWarnings = useMemo(() => {
     if (outcome?.status !== 'ok') return [];
-    return evaluatePersonalizedWarnings(outcome.data, profile, ingredientAnalysis);
-  }, [ingredientAnalysis, outcome, profile]);
+    return evaluatePersonalizedWarnings(outcome.data, profile, ingredientAnalysis, localeKey);
+  }, [ingredientAnalysis, localeKey, outcome, profile]);
 
   return (
     <div className="space-y-5">
@@ -232,11 +232,11 @@ export function ProductPage() {
           aria-label={t('product.loadingAria')}
           className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs"
         >
-          <div className="h-6 w-2/3 animate-pulse rounded-lg bg-slate-200" />
-          <div className="h-4 w-1/3 animate-pulse rounded-lg bg-slate-100" />
+          <div className="h-6 w-2/3 rounded-lg bg-slate-200" />
+          <div className="h-4 w-1/3 rounded-lg bg-slate-100" />
           <div className="mt-4 grid grid-cols-2 gap-3">
-            <div className="h-20 animate-pulse rounded-2xl bg-slate-100" />
-            <div className="h-20 animate-pulse rounded-2xl bg-slate-100" />
+            <div className="h-20 rounded-2xl bg-slate-100" />
+            <div className="h-20 rounded-2xl bg-slate-100" />
           </div>
         </div>
       )}
@@ -500,7 +500,7 @@ export function ProductPage() {
                             className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700"
                             aria-hidden="true"
                           />
-                          <span>{pro}</span>
+                          <span>{localizeScoringNote(pro, localeKey)}</span>
                         </li>
                       ))}
                     </ul>
@@ -515,12 +515,15 @@ export function ProductPage() {
                     </h3>
                     <ul className="mt-2 space-y-1.5 text-sm text-amber-950">
                       {outcome.data.score.cons.map((con) => (
-                        <li key={con}>• {con}</li>
+                        <li key={con}>• {localizeScoringNote(con, localeKey)}</li>
                       ))}
                       {outcome.data.score.stars.adjustments.map((adj) => (
                         <li key={`${adj.label}-${adj.reason}`} className="text-xs">
-                          • <span className="font-semibold">{adj.label}</span> ({adj.delta}★):{' '}
-                          {adj.reason}
+                          •{' '}
+                          <span className="font-semibold">
+                            {localizeScoringNote(adj.label, localeKey)}
+                          </span>{' '}
+                          ({adj.delta}★): {localizeScoringNote(adj.reason, localeKey)}
                         </li>
                       ))}
                     </ul>
@@ -547,7 +550,7 @@ export function ProductPage() {
                           “{flag.matchedClaim}” — {flag.ruleName}
                         </p>
                         <span className="rounded-full bg-red-700 px-2 py-0.5 text-[10px] font-bold uppercase text-white">
-                          {flag.verdict.replace(/_/g, ' ')}
+                          {localizeClaimVerdict(flag.verdict, localeKey)}
                         </span>
                       </div>
                       <p className="mt-1 text-xs leading-relaxed">{flag.message}</p>
@@ -624,12 +627,12 @@ export function ProductPage() {
               <div className="space-y-1.5 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950">
                 {outcome.data.ingredientSummary.sugarWarnings.map((w) => (
                   <p key={w} className="font-medium">
-                    • {w}
+                    • {localizeIngredientWarningBanner(w, localeKey)}
                   </p>
                 ))}
                 {outcome.data.ingredientSummary.fatWarnings.map((w) => (
                   <p key={w} className="font-medium">
-                    • {w}
+                    • {localizeIngredientWarningBanner(w, localeKey)}
                   </p>
                 ))}
               </div>
@@ -684,7 +687,9 @@ export function ProductPage() {
                   >
                     <Link to={`/product/${alt.barcode}`} className="min-w-0 flex-1">
                       <p className="truncate text-sm font-bold text-slate-900">{alt.name}</p>
-                      <p className="mt-0.5 text-xs text-slate-600">{alt.reason}</p>
+                      <p className="mt-0.5 text-xs text-slate-600">
+                        {localizeAlternativeReason(alt.reason, localeKey)}
+                      </p>
                     </Link>
                     <div className="flex shrink-0 items-center gap-2">
                       <span className="rounded-xl bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-900">

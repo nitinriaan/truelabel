@@ -215,7 +215,7 @@ export function ScanLabelPage() {
         <section className="space-y-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs">
           <div>
             <label htmlFor="ocr-barcode" className="block text-xs font-semibold text-slate-700">
-              Barcode (optional, used to link &amp; cache)
+              {t('scanLabel.barcodeOptionalLabel')}
             </label>
             <input
               id="ocr-barcode"
@@ -230,13 +230,8 @@ export function ScanLabelPage() {
 
           <div className="rounded-2xl border-2 border-dashed border-teal-300 bg-teal-50/50 p-6 text-center">
             <FileImage className="mx-auto h-10 w-10 text-teal-700" aria-hidden="true" />
-            <p className="mt-2 text-sm font-bold text-slate-900">
-              Capture or upload nutrition &amp; ingredients photo
-            </p>
-            <p className="mt-1 text-xs text-slate-600">
-              Images are automatically resized &amp; compressed before extraction. Supports English
-              &amp; Hindi labels.
-            </p>
+            <p className="mt-2 text-sm font-bold text-slate-900">{t('scanLabel.captureHeading')}</p>
+            <p className="mt-1 text-xs text-slate-600">{t('scanLabel.captureHint')}</p>
             <div className="mt-4 flex flex-wrap justify-center gap-2.5">
               <button
                 type="button"
@@ -251,7 +246,7 @@ export function ScanLabelPage() {
                 onClick={() => setStep('confirm')}
                 className="inline-flex min-h-11 items-center rounded-2xl border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-800 hover:bg-slate-50"
               >
-                Enter label manually
+                {t('scanLabel.manualEntryButton')}
               </button>
             </div>
             <input
@@ -274,9 +269,7 @@ export function ScanLabelPage() {
         >
           <Loader2 className="h-8 w-8 animate-spin text-teal-700" aria-hidden="true" />
           <p className="text-sm font-bold text-slate-900">{t('scanLabel.extracting')}</p>
-          <p className="text-xs text-slate-600">
-            Validating extracted fields with Zod schema before review.
-          </p>
+          <p className="text-xs text-slate-600">{t('scanLabel.extractingHint')}</p>
         </div>
       )}
 
@@ -303,16 +296,19 @@ export function ScanLabelPage() {
                 <div className="space-y-1">
                   <p className="font-bold">
                     {ocrResult.cached
-                      ? 'Loaded from image-hash OCR cache ($0.00)'
+                      ? t('scanLabel.cachedOcrBanner')
                       : ocrResult.provider === 'tesseract_fallback'
-                        ? 'Offline / Free Tesseract OCR Fallback (Lower Accuracy)'
-                        : `Vision OCR (${ocrResult.provider}) · Est. cost $${ocrResult.estimatedCostUsd.toFixed(4)}`}
+                        ? t('scanLabel.fallbackWarning')
+                        : t('scanLabel.visionOcrBanner', {
+                            provider: ocrResult.provider,
+                            cost: ocrResult.estimatedCostUsd.toFixed(4),
+                          })}
                   </p>
                   {ocrResult.notice && <p>{ocrResult.notice}</p>}
                   <p>
-                    Confidence:{' '}
-                    <strong>{Math.round(ocrResult.extraction.confidence.overall * 100)}%</strong> ·
-                    Please verify blank or highlighted fields below before scoring.
+                    {t('scanLabel.confidenceHint', {
+                      pct: Math.round(ocrResult.extraction.confidence.overall * 100),
+                    })}
                   </p>
                 </div>
               </div>
@@ -320,7 +316,7 @@ export function ScanLabelPage() {
           )}
 
           <section className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs">
-            <h2 className="text-base font-bold text-slate-900">1. Product details</h2>
+            <h2 className="text-base font-bold text-slate-900">{t('scanLabel.section1Title')}</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
                 <label
@@ -362,7 +358,7 @@ export function ScanLabelPage() {
                   htmlFor="confirm-basis"
                   className="block text-xs font-semibold text-slate-700"
                 >
-                  Nutrition basis
+                  {t('scanLabel.nutritionBasisLabel')}
                 </label>
                 <select
                   id="confirm-basis"
@@ -375,8 +371,8 @@ export function ScanLabelPage() {
                   }
                   className="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm"
                 >
-                  <option value="per_100g">Per 100 g / 100 ml</option>
-                  <option value="per_serving">Per serving</option>
+                  <option value="per_100g">{t('scanLabel.per100gOption')}</option>
+                  <option value="per_serving">{t('scanLabel.perServingOption')}</option>
                 </select>
               </div>
               <div>
@@ -384,7 +380,7 @@ export function ScanLabelPage() {
                   htmlFor="confirm-serving"
                   className="block text-xs font-semibold text-slate-700"
                 >
-                  Serving size (g/ml)
+                  {t('scanLabel.servingSizeLabel')}
                 </label>
                 <input
                   id="confirm-serving"
@@ -403,32 +399,72 @@ export function ScanLabelPage() {
                   onChange={(e) => setForm((f) => ({ ...f, isBeverage: e.target.checked }))}
                   className="h-4 w-4 accent-teal-700"
                 />
-                Beverage (per 100 ml)
+                {t('scanLabel.isBeverageLabel')}
               </label>
             </div>
           </section>
 
           <section className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs">
             <h2 className="text-base font-bold text-slate-900">
-              2. Nutrition values (
-              {form.nutritionBasis === 'per_100g' ? 'per 100 g/ml' : 'per serve'})
+              {t('scanLabel.section2Title', {
+                basis:
+                  form.nutritionBasis === 'per_100g'
+                    ? t('scanLabel.per100gOption')
+                    : t('scanLabel.perServingOption'),
+              })}
             </h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {[
-                { key: 'energyKcal', reviewKey: 'nutrition.energy_kcal', label: 'Energy (kcal)' },
-                { key: 'fatG', reviewKey: 'nutrition.fat_g', label: 'Total Fat (g)' },
-                { key: 'satFatG', reviewKey: 'nutrition.sat_fat_g', label: 'Saturated Fat (g)' },
-                { key: 'transFatG', reviewKey: 'nutrition.trans_fat_g', label: 'Trans Fat (g)' },
-                { key: 'sugarsG', reviewKey: 'nutrition.sugars_g', label: 'Total Sugars (g)' },
+                {
+                  key: 'energyKcal',
+                  reviewKey: 'nutrition.energy_kcal',
+                  label: t('scanLabel.nutrients.energyKcal'),
+                },
+                {
+                  key: 'fatG',
+                  reviewKey: 'nutrition.fat_g',
+                  label: t('scanLabel.nutrients.fatG'),
+                },
+                {
+                  key: 'satFatG',
+                  reviewKey: 'nutrition.sat_fat_g',
+                  label: t('scanLabel.nutrients.satFatG'),
+                },
+                {
+                  key: 'transFatG',
+                  reviewKey: 'nutrition.trans_fat_g',
+                  label: t('scanLabel.nutrients.transFatG'),
+                },
+                {
+                  key: 'sugarsG',
+                  reviewKey: 'nutrition.sugars_g',
+                  label: t('scanLabel.nutrients.sugarsG'),
+                },
                 {
                   key: 'addedSugarsG',
                   reviewKey: 'nutrition.added_sugars_g',
-                  label: 'Added Sugars (g)',
+                  label: t('scanLabel.nutrients.addedSugarsG'),
                 },
-                { key: 'fiberG', reviewKey: 'nutrition.fiber_g', label: 'Fiber (g)' },
-                { key: 'proteinG', reviewKey: 'nutrition.protein_g', label: 'Protein (g)' },
-                { key: 'sodiumMg', reviewKey: 'nutrition.sodium_mg', label: 'Sodium (mg)' },
-                { key: 'saltG', reviewKey: 'nutrition.salt_g', label: 'Salt (g)' },
+                {
+                  key: 'fiberG',
+                  reviewKey: 'nutrition.fiber_g',
+                  label: t('scanLabel.nutrients.fiberG'),
+                },
+                {
+                  key: 'proteinG',
+                  reviewKey: 'nutrition.protein_g',
+                  label: t('scanLabel.nutrients.proteinG'),
+                },
+                {
+                  key: 'sodiumMg',
+                  reviewKey: 'nutrition.sodium_mg',
+                  label: t('scanLabel.nutrients.sodiumMg'),
+                },
+                {
+                  key: 'saltG',
+                  reviewKey: 'nutrition.salt_g',
+                  label: t('scanLabel.nutrients.saltG'),
+                },
               ].map((field) => {
                 const needsReview = reviewSet.has(field.reviewKey);
                 const val = form[field.key as keyof EditableFormState] as string;
@@ -439,7 +475,11 @@ export function ScanLabelPage() {
                       className="flex items-center justify-between text-xs font-semibold text-slate-700"
                     >
                       <span>{field.label}</span>
-                      {needsReview && <span className="text-[10px] text-amber-800">Check</span>}
+                      {needsReview && (
+                        <span className="text-[10px] text-amber-800">
+                          {t('scanLabel.checkBadge')}
+                        </span>
+                      )}
                     </label>
                     <input
                       id={`confirm-${field.key}`}
@@ -461,7 +501,7 @@ export function ScanLabelPage() {
           </section>
 
           <section className="space-y-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-xs">
-            <h2 className="text-base font-bold text-slate-900">3. Ingredients &amp; claims</h2>
+            <h2 className="text-base font-bold text-slate-900">{t('scanLabel.section3Title')}</h2>
             <div>
               <label
                 htmlFor="confirm-ingredients"
@@ -489,7 +529,7 @@ export function ScanLabelPage() {
                   htmlFor="confirm-claims"
                   className="block text-xs font-semibold text-slate-700"
                 >
-                  Pack claims (comma-separated)
+                  {t('scanLabel.claimsLabel')}
                 </label>
                 <input
                   id="confirm-claims"
@@ -505,7 +545,7 @@ export function ScanLabelPage() {
                   htmlFor="confirm-allergens"
                   className="block text-xs font-semibold text-slate-700"
                 >
-                  Allergens (comma-separated)
+                  {t('scanLabel.allergensLabel')}
                 </label>
                 <input
                   id="confirm-allergens"
@@ -526,17 +566,14 @@ export function ScanLabelPage() {
                   onChange={(e) => setForm((f) => ({ ...f, saveToCommunity: e.target.checked }))}
                   className="mt-0.5 h-4 w-4 accent-teal-700"
                 />
-                <span>
-                  <strong>Save confirmed product to TrueLabel community database</strong> (marked as
-                  user-submitted / unverified so others can scan this barcode immediately).
-                </span>
+                <span>{t('scanLabel.saveCommunityLabel')}</span>
               </label>
             )}
           </section>
 
           <div className="flex items-center gap-2 text-xs text-slate-600">
             <ShieldAlert className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
-            <span>Scores are calculated deterministically only after you confirm above.</span>
+            <span>{t('scanLabel.deterministicNote')}</span>
           </div>
 
           <div className="flex gap-2.5">

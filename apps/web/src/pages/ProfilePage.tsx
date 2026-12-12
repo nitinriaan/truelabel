@@ -105,14 +105,14 @@ export function ProfilePage() {
       void saveCloudProfile(session.accessToken, next).then((ok) => {
         showSavedToast(
           next.localOnly
-            ? 'Saved on device only (cloud health data cleared)'
+            ? t('profile.savedLocalCleared')
             : ok
-              ? 'Profile synced to account'
-              : 'Saved locally (sync pending)',
+              ? t('profile.savedSynced')
+              : t('profile.savedSyncPending'),
         );
       });
     } else {
-      showSavedToast('Profile saved locally');
+      showSavedToast(t('profile.savedLocal'));
     }
   };
 
@@ -177,7 +177,7 @@ export function ProfilePage() {
     if (result.ok) {
       setAuthFeedback({
         kind: 'info',
-        message: 'Magic link sent! Open the link in your inbox on this device to sign in.',
+        message: t('profile.magicLinkSent'),
       });
       setMagicEmail('');
     } else {
@@ -200,16 +200,14 @@ export function ProfilePage() {
     setSession(null);
     setAuthFeedback({
       kind: 'info',
-      message: 'Signed out. Switched back to local guest mode.',
+      message: t('profile.signedOutNotice'),
     });
   };
 
   const handleExportData = async () => {
     const payload = await exportUserAccountData(session?.accessToken);
     triggerJsonDownload('truelabel-data-export.json', payload);
-    setExportNotice(
-      `Downloaded JSON export (${payload.scanHistory.length} scan${payload.scanHistory.length === 1 ? '' : 's'}).`,
-    );
+    setExportNotice(t('profile.exportDone', { count: payload.scanHistory.length }));
   };
 
   const handleConfirmDelete = async () => {
@@ -228,8 +226,8 @@ export function ProfilePage() {
     setConfirmDeleteOpen(false);
     setDeleteNotice(
       result.mode === 'authenticated'
-        ? 'Account, cloud profile, scan history, and device data permanently deleted.'
-        : 'All local profile preferences and cached scans cleared from this device.',
+        ? t('profile.deletedAccountDone')
+        : t('profile.deletedLocalDone'),
     );
   };
 
@@ -545,8 +543,8 @@ export function ProfilePage() {
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" aria-hidden="true" />
               <span>
                 {session
-                  ? 'This permanently deletes your Supabase account, cloud health profile, synced scan history, and local device cache. This cannot be undone.'
-                  : 'This permanently wipes your health profile and offline scan cache from this browser.'}
+                  ? t('profile.confirmDeleteWarningAccount')
+                  : t('profile.confirmDeleteWarningLocal')}
               </span>
             </p>
             <div className="flex flex-wrap gap-2">
