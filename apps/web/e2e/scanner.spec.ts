@@ -33,6 +33,13 @@ test.describe('Phase 5 PWA & barcode scanner E2E', () => {
       await expect(page.getByText('Nutri-Score A')).toBeVisible();
       await expect(page.getByText('Verified Fixture')).toBeVisible();
 
+      // Ensure the PWA service worker has finished installing before simulating offline navigation.
+      await page.evaluate(async () => {
+        if ('serviceWorker' in navigator) {
+          await navigator.serviceWorker.ready;
+        }
+      });
+
       // Verify offline cache renders the previously scanned product when offline.
       await context.setOffline(true);
       await page.goto('http://127.0.0.1:4173/history');

@@ -41,3 +41,12 @@ jobs:
 
       - name: Run unit tests
         run: pnpm test
+
+      - name: Build production bundles
+        run: pnpm build
+
+      - name: Install Chromium for E2E
+        run: pnpm --filter @truelabel/web exec playwright install --with-deps chromium
+
+      - name: Run Playwright E2E tests
+        run: pnpm --filter @truelabel/web test:e2e
